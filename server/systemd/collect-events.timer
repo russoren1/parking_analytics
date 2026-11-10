@@ -1,0 +1,10 @@
+[Unit]
+Description=Collect events of the event venues once a day
+
+[Timer]
+OnCalendar=*-*-* 04:40:00
+Persistent=true
+Unit=parking-notebook@01d_collect_event_data.service
+
+[Install]
+WantedBy=timers.target

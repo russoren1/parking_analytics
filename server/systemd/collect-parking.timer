@@ -1,0 +1,10 @@
+[Unit]
+Description=Collect parking garage data every 15 minutes
+
+[Timer]
+OnCalendar=*:00/15:00
+AccuracySec=1s
+Unit=parking-notebook@01a_collect_parking_data.service
+
+[Install]
+WantedBy=timers.target

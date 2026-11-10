@@ -1,0 +1,10 @@
+[Unit]
+Description=Collect hourly weather data of the previous day (MeteoSwiss) once a day
+
+[Timer]
+OnCalendar=*-*-* 07:10:00
+Persistent=true
+Unit=parking-notebook@01b_collect_weather_data.service
+
+[Install]
+WantedBy=timers.target

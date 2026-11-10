@@ -1,0 +1,11 @@
+city,venue,url,format,active,note
+zh,Hallenstadion,https://www.hallenstadion.ch/events,jsonld,1,to verify after the first run
+zh,Swiss Life Arena,https://www.swisslifearena.ch/events,jsonld,1,to verify after the first run
+bs,St. Jakobshalle,https://www.stjakobshalle.ch/events,jsonld,1,to verify after the first run
+bs,Messe Basel,https://www.messe-basel.com/messen-und-events,jsonld,1,to verify after the first run
+sg,Olma Messen,https://www.olma-messen.ch/veranstaltungen,jsonld,1,to verify after the first run
+be,Bernexpo,https://www.bernexpo.ch/veranstaltungen,jsonld,1,to verify after the first run
+be,PostFinance Arena,https://www.postfinance-arena.ch/events,jsonld,1,to verify after the first run
+lu,KKL Luzern,https://www.kkl-luzern.ch/de/programm,jsonld,1,to verify after the first run
+lu,Messe Luzern,https://www.messeluzern.ch/veranstaltungen,jsonld,1,to verify after the first run
+wi,Eulachhallen,https://www.eulachhallen.ch/veranstaltungen,jsonld,1,to verify after the first run

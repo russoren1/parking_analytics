@@ -1,0 +1,250 @@
+# Parking Analytics
+
+Data Analytics project at ZHAW: occupancy of parking garages in Swiss cities.
+
+**Research question:** Which factors explain the occupancy of parking garages in Zurich, St. Gallen, Basel, Bern, Lucerne and Winterthur, and does the influence of these factors (especially the weather) differ between the cities and between types of parking garages (city centre vs. periphery)?
+
+- **H1:** On Saturdays, the occupancy of city centre parking garages is significantly higher when it rains than when it is dry.
+- **H2:** This rain effect differs between the cities. In the city with the densest public transport (Zurich), it is weaker.
+
+## How the project works
+
+```
+ VPS (data collection, runs 24/7)                    GitHub Codespaces (analysis)
+ ┌───────────────────────────────────────┐          ┌──────────────────────────────┐
+ │ systemd timers start the notebooks    │          │ analysis/00 ... 09           │
+ │ in data_collection/ with papermill:   │          │ read the data with the       │
+ │  01a parking data   every 15 minutes  │          │ read-only user "analyst"     │
+ │  01b weather data   once a day        │  ─────►  │ (SQLAlchemy + pandas)        │
+ │  01c holidays       once a day        │  port    │                              │
+ │  01d events         once a day        │  5432    │                              │
+ │            ▼                          │          └──────────────────────────────┘
+ │ PostgreSQL 16 + pgAdmin (Docker)      │
+ └───────────────────────────────────────┘
+```
+
+The server only collects data and stores it in PostgreSQL. All analyses run in GitHub Codespaces, like in the course.
+
+## Folder Structure
+
+```
+parking_analytics/
+│
+├── .devcontainer/
+│   └── devcontainer.json              Codespaces (Python 3.11, like the course)
+├── .vscode/
+│   └── settings.json
+│
+├── data_collection/                   runs on the VPS
+│   ├── 01a_collect_parking_data.ipynb
+│   ├── 01b_collect_weather_data.ipynb
+│   ├── 01c_collect_holiday_data.ipynb
+│   ├── 01d_collect_event_data.ipynb
+│   ├── event_sources.csv              web pages of the event venues
+│   └── events_manual.csv              events entered manually
+│
+├── analysis/                          runs in GitHub Codespaces
+│   ├── 00_check_data_collection.ipynb
+│   ├── 02_data_preparation.ipynb
+│   ├── 03_data_enrichment.ipynb
+│   ├── 04_exploratory_data_analysis.ipynb
+│   ├── 05_map_parking_garages.ipynb
+│   ├── 06_t_tests_and_anova.ipynb
+│   ├── 07_regression.ipynb
+│   ├── 08_classification.ipynb
+│   └── 09_kmeans_clustering.ipynb
+│
+├── server/                            setup of the VPS
+│   ├── docker-compose.yml             PostgreSQL, pgAdmin, collector
+│   ├── Dockerfile                     image of the collector (python:3.11)
+│   ├── requirements.txt               libraries of the collector
+│   ├── .env.example                   passwords (template)
+│   ├── sql/                           tables, views, read-only user
+│   ├── pgadmin/servers.json           pre-registered database in pgAdmin
+│   ├── scripts/run_notebook.sh        runs one notebook with papermill
+│   └── systemd/                       timers of the data collection
+│
+├── .gitignore
+├── README.md
+└── requirements.txt                   libraries of the analysis (Codespaces)
+```
+
+## Data Sources
+
+| Data | Source | Notes |
+|---|---|---|
+| Parking Zurich | RSS feed of the parking guidance system, Open Data City of Zurich; capacity from the geodata «Öffentlich zugängliche Parkhäuser» | Some garages send no data for weeks (status `unknown`) |
+| Parking St. Gallen | Open Data API daten.stadt.sg.ch | Name the source; commercial use only with permission |
+| Parking Basel | Open Data API data.bs.ch (dataset 100088) | Coordinates included |
+| Parking Bern | XML interface of parking-bern.ch | Name the source www.bernparking.ch, do not sell the data. Garages are called P01, P02, ... |
+| Parking Lucerne | JSON interface of the website pls-luzern.ch | Not officially documented, may change |
+| Parking Winterthur | WFS service of the City of Winterthur (Open Data) | Coordinates included |
+| Weather | MeteoSwiss Open Data, SwissMetNet stations (hourly values) | Source: MeteoSwiss. Stations: SMA, STG, BAS, BER, LUZ and KLO (Kloten, closest to Winterthur) |
+| Holidays | OpenHolidays API (public and school holidays per canton) | School holidays per canton, not per municipality |
+| Events | Structured event data (schema.org JSON-LD, iCal) on the web pages of the venues, plus `events_manual.csv` | The sources in `event_sources.csv` must be checked after the first run |
+
+## Part 1: Setting up the VPS (once)
+
+Requirements: Debian with Docker and the Docker Compose plugin, git.
+
+**1. Clone the repository to the server**
+
+```bash
+sudo git clone https://github.com/<YOUR-ACCOUNT>/parking_analytics.git /opt/parking_analytics
+sudo chown -R $USER /opt/parking_analytics
+cd /opt/parking_analytics/server
+```
+
+For a private repository, use a deploy key or a personal access token (read-only).
+
+**2. Set the passwords**
+
+```bash
+cp .env.example .env
+sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 24)/" .env
+sed -i "s/^ANALYST_PASSWORD=.*/ANALYST_PASSWORD=$(openssl rand -hex 24)/" .env
+sed -i "s/^PGADMIN_PASSWORD=.*/PGADMIN_PASSWORD=$(openssl rand -hex 16)/" .env
+nano .env        # set PGADMIN_EMAIL (your e-mail address for the pgAdmin login)
+chmod 600 .env
+```
+
+**3. Start the database and pgAdmin, build the collector**
+
+```bash
+docker compose up -d db pgadmin
+docker compose build collector
+docker compose ps        # db should be "healthy"
+```
+
+The tables are created automatically when the database starts for the first time (`server/sql/`).
+
+**4. Run each data collection notebook once**
+
+```bash
+docker compose run --rm -T collector 01a_collect_parking_data
+docker compose run --rm -T collector 01b_collect_weather_data
+docker compose run --rm -T collector 01c_collect_holiday_data
+docker compose run --rm -T collector 01d_collect_event_data
+```
+
+The executed notebooks are saved in `data_collection/runs/`. Check the log table at the end of each notebook:
+all six cities should be `ok` in 01a. In 01b, the line "Stations not found" should be empty.
+In 01d, sources without events or with errors must be replaced in `event_sources.csv` (see "Events" below).
+
+**5. Activate the timers**
+
+```bash
+sudo cp systemd/parking-notebook@.service systemd/collect-*.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now collect-parking.timer collect-weather.timer collect-holidays.timer collect-events.timer
+systemctl list-timers 'collect-*'                                   # next runs
+journalctl -u 'parking-notebook@01a_collect_parking_data' -n 30     # output of the last runs
+```
+
+If the repository is not in `/opt/parking_analytics`, change `WorkingDirectory` in `parking-notebook@.service`.
+
+**6. Open port 5432 for the analysis in Codespaces**
+
+Only the read-only user `analyst` can log in from outside (with password). The admin user `parking` is only allowed from inside the server.
+
+```bash
+sudo ufw allow 5432/tcp        # if ufw is used
+```
+
+**7. pgAdmin**
+
+pgAdmin listens only on the server itself (`127.0.0.1:5050`). Access via SSH tunnel:
+
+```bash
+ssh -L 5050:localhost:5050 user@<VPS-IP>
+# then open http://localhost:5050 and log in with PGADMIN_EMAIL / PGADMIN_PASSWORD
+```
+
+Or via Caddy (for the group, without own domain with a self-signed certificate, the browser shows a warning once):
+
+```
+https://<VPS-IP>:8443 {
+    tls internal
+    reverse_proxy 127.0.0.1:5050
+}
+```
+
+The database is already registered in pgAdmin («Parking DB (admin)» and «Parking DB (read-only)»). The password is asked when connecting.
+
+**8. Backup (daily)**
+
+```bash
+mkdir -p /opt/parking_analytics/server/backups
+crontab -e
+# add:
+30 3 * * * cd /opt/parking_analytics/server && docker compose exec -T db pg_dump -U parking -Fc parking > backups/parking_$(date +\%F).dump
+```
+
+**Updating the server**
+
+```bash
+cd /opt/parking_analytics && git pull
+```
+
+The notebooks are read at each run, a rebuild is only needed if `server/requirements.txt` or the `Dockerfile` changes (`docker compose build collector`).
+
+## Part 2: Working in GitHub Codespaces (every group member)
+
+**1. Access to the repository:** the owner adds all group members as collaborators.
+
+**2. Codespaces secrets:** GitHub → repository → Settings → Secrets and variables → Codespaces → New repository secret:
+
+| Name | Value |
+|---|---|
+| `PG_HOST` | IP address of the VPS |
+| `PG_PASSWORD` | `ANALYST_PASSWORD` from `server/.env` |
+
+(Alternatively, each member creates the two secrets in the personal settings: GitHub → Settings → Codespaces → Secrets, with access to this repository.)
+
+**3. Create a Codespace:** Code → Codespaces → Create codespace. The libraries are installed automatically (`requirements.txt`). Wait until the postCreateCommand has finished.
+
+**4. Run the notebooks in this order:**
+
+| Notebook | Content | Output |
+|---|---|---|
+| `00_check_data_collection` | Is the data collection running? Plausibility checks | – |
+| `02_data_preparation` | Remove unusable observations, hourly values, full (0/1), garage types | `parking_data_prepared.csv`, `garage_info.csv` |
+| `03_data_enrichment` | Merge weather, holidays and events | `parking_data_enriched.csv` |
+| `04_exploratory_data_analysis` | Statistics, pivot tables, daily profiles, heatmap, correlations | – |
+| `05_map_parking_garages` | Map of the garages (folium) | `parking_garages_map.html` |
+| `06_t_tests_and_anova` | H1 (t-test rain vs. dry), ANOVA between cities and garage types | – |
+| `07_regression` | Factors of the occupancy (OLS, random forest), H2 (interaction city × rain) | – |
+| `08_classification` | When is a garage full? (decision tree, random forest, ROC) | – |
+| `09_kmeans_clustering` | Garage types by daily profile (elbow, silhouette) | `garage_clusters.csv` |
+
+**5. Garage types:** `02_data_preparation` creates the file `analysis/garage_info.csv`. Fill in the column `garage_type` (`centre` or `periphery`) and missing coordinates (St. Gallen, Bern, Lucerne), then commit the file. The clusters of `09_kmeans_clustering` can help to decide.
+
+**Tips for working in the group**
+
+- Commit and push often. Pull before you start working.
+- To avoid merge conflicts, do not edit the same notebook at the same time. Copy a notebook for experiments (e.g. `07_regression_renato.ipynb`).
+- Always keep the footer cell at the end of each notebook.
+
+## Data Model (PostgreSQL)
+
+| Table / View | Content |
+|---|---|
+| `parking_garages` | one row per garage (city, id, name, coordinates, first/last seen) |
+| `parking_observations` | one row per garage and run every 15 minutes (free spaces, capacity, status, time of the source) |
+| `zurich_garage_capacity` | capacity and coordinates of the garages in Zurich (geodata) |
+| `weather_stations` | station used per city |
+| `weather_hourly` | hourly weather per station (temperature, precipitation, sunshine, humidity, wind) |
+| `holidays` | public and school holidays per canton (and school type group) |
+| `events` | events per city and venue |
+| `collection_log` | success or error of each source in each run |
+| `v_parking_occupancy` | view: occupancy (0-1), local time and data age per observation |
+
+## Events
+
+There is no common open source for events. `01d_collect_event_data` reads the structured event data that many websites embed for search engines (schema.org JSON-LD) or calendar files (iCal). The entries in `event_sources.csv` are candidates and must be checked after the first run:
+
+1. Look at the log at the end of `data_collection/runs/01d_collect_event_data_last_run.ipynb`.
+2. For sources with an error or with 0 events, search the website of the venue for an events page or an iCal link and replace the URL, or set `active` to `0`.
+3. Large events without a usable web page (e.g. football matches, fairs) can be entered in `events_manual.csv` (local time, format `2026-11-08 16:30`).
+
+Before scraping a website, check its terms of use and robots.txt. The notebook requests each page only once a day.

@@ -1,0 +1,11 @@
+[Unit]
+Description=Parking analytics: run notebook %i
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/parking_analytics/server
+ExecStart=/usr/bin/docker compose run --rm -T collector %i
+TimeoutStartSec=900

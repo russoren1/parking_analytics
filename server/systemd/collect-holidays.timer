@@ -1,0 +1,10 @@
+[Unit]
+Description=Collect public and school holidays once a day
+
+[Timer]
+OnCalendar=*-*-* 03:20:00
+Persistent=true
+Unit=parking-notebook@01c_collect_holiday_data.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,18 @@
+# Python and Jupyter
+__pycache__/
+.ipynb_checkpoints/
+
+# Passwords of the server (never commit)
+server/.env
+server/backups/
+
+# Executed notebooks of the data collection on the server
+data_collection/runs/
+
+# Large data files and outputs created by the analysis notebooks
+analysis/parking_data_prepared.csv
+analysis/parking_data_enriched.csv
+analysis/parking_garages_map.html
+
+# macOS
+.DS_Store

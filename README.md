@@ -27,8 +27,8 @@ Data Analytics project at ZHAW: occupancy of parking garages in Swiss cities.
 
 **Research question:** Which factors explain the occupancy of parking garages in Zurich, St. Gallen, Basel, Bern, Lucerne and Winterthur, and does the influence of these factors (especially the weather) differ between the cities and between types of parking garages (city centre vs. periphery)?
 
-- **H1:** On Saturdays, the occupancy of city centre parking garages is significantly higher when it rains than when it is dry.
-- **H2:** This rain effect differs between the cities. In the city with the densest public transport (Zurich), it is weaker.
+- **H1:** On rainy days, city-centre garages have higher mean occupancy than on dry days. The comparison covers Monday to Saturday, 10:00–18:00. A rainy day has at least 1 mm of precipitation in that window.
+- **H2:** The association between rain and city-centre garage occupancy differs across cities.
 
 ## How the project works
 
@@ -231,16 +231,18 @@ The notebooks are read at each run, a rebuild is only needed if `server/requirem
 | Notebook | Content | Output |
 |---|---|---|
 | `00_check_data_collection` | Is the data collection running? Plausibility checks | – |
-| `02_data_preparation` | Remove unusable observations, hourly values, full (0/1), garage types | `parking_data_prepared.csv`, `garage_info.csv` |
-| `03_data_enrichment` | Merge weather, holidays and events | `parking_data_enriched.csv` |
-| `04_exploratory_data_analysis` | Statistics, pivot tables, daily profiles, heatmap, correlations | – |
+| `02_data_preparation` | Audit the observation filters, calculate hourly occupancy and assign geographic garage types | `parking_data_prepared.csv` |
+| `03_data_enrichment` | Align hourly weather, derive daily rain and join calendar and event coverage | `parking_data_enriched.csv` |
+| `04_exploratory_data_analysis` | Descriptive statistics, daily profiles and balanced profile for the presentation | `fig4_daily_profile.png` |
 | `05_map_parking_garages` | Map of the garages (folium) | `parking_garages_map.html` |
-| `06_t_tests_and_anova` | H1 (t-test rain vs. dry), ANOVA between cities and garage types | – |
-| `07_regression` | Factors of the occupancy (OLS, random forest), H2 (interaction city × rain) | – |
-| `08_classification` | When is a garage full? (decision tree, random forest, ROC) | – |
-| `09_kmeans_clustering` | Garage types by daily profile (elbow, silhouette) | `garage_clusters.csv` |
+| `06_t_tests_and_anova` | Paired rain comparison (H1), OLS check and city × type comparison | – |
+| `07_regression` | Hourly OLS and joint test of the city × rain interaction (H2) | – |
+| `08_classification` | Detect full hours against a historical baseline using date-level holdout | – |
+| `09_kmeans_clustering` | Cluster normalised daily profiles and test association with geographic type | `garage_clusters.csv` |
 
-**5. Garage types:** `02_data_preparation` creates the file `analysis/garage_info.csv`. Fill in the column `garage_type` (`centre` or `periphery`) and missing coordinates (St. Gallen, Bern, Lucerne), then commit the file. The clusters of `09_kmeans_clustering` can help to decide.
+**5. Analysis window:** Work from the `analysis` directory. The shared SQL in `analysis/sql/usable_observations.sql` starts at midnight in Zurich on 27 October 2026. Its default exclusive end is 28 November 2026. Set the optional `PARKING_END_DATE` environment variable to extend the window, then rerun from Notebook 02. Notebook 04 reads the same cohort and the two query fragments in `analysis/slide_09_data_overview.sql`.
+
+**6. Garage types:** `analysis/garage_info.csv` contains reviewed coordinates and their sources. Notebook 02 classifies a garage as `centre` within 800 m of the city's main railway station, using great-circle distance. The map also shows located facilities outside the usable occupancy cohort.
 
 **Tips for working in the group**
 

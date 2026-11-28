@@ -1,0 +1,110 @@
+city,garage_id,name,lat,lon,garage_type,coord_source
+be,City West Parking Mu,City West Parking Mu,46.9469884,7.4348152,centre,https://www.bernparking.ch/d/index.php#parking_P04
+be,Kurzparking Bahnhof,SBB Kurzparking,46.9499100,7.4377600,centre,https://www.bernparking.ch/d/index.php#parking_P01b
+be,P+R,Park + Ride Neufeld,46.9634289,7.4321008,periphery,https://www.bernparking.ch/d/index.php
+be,P01,Bahnhof,46.9497130,7.4385273,centre,https://www.bernparking.ch/d/index.php
+be,P02,Metro,46.9495665,7.4442887,centre,https://www.bernparking.ch/d/index.php
+be,P03,Rathaus,46.9491490,7.4520350,periphery,https://www.bernparking.ch/d/index.php
+be,P04,City West,46.9469884,7.4348152,centre,https://www.bernparking.ch/d/index.php
+be,P05,Mobiliar,46.9452159,7.4377871,centre,https://www.bernparking.ch/d/index.php
+be,P06,Casino,46.9468858,7.4478078,centre,https://www.bernparking.ch/d/index.php
+be,P08,expo Parking,46.9571023,7.4677420,periphery,https://www.bernparking.ch/d/index.php
+be,P09,Parkplatz BERNEXPO,46.9607709,7.4670392,periphery,https://www.bernparking.ch/d/index.php
+be,P10,Kursaal Parking,46.9529430,7.4480150,periphery,https://www.bernparking.ch/d/index.php
+bs,None,,,,,
+bs,aeschen,Aeschen,47.5504299,7.5943046,centre,https://data.bs.ch/explore/dataset/100088/
+bs,anfos,Anfos,47.5515968,7.5935120,centre,https://data.bs.ch/explore/dataset/100088/
+bs,badbahnhof,Bad. Bahnhof,47.5651794,7.6089067,periphery,https://data.bs.ch/explore/dataset/100088/
+bs,bahnhofsued,Bahnhof Süd,47.5458851,7.5884556,centre,https://data.bs.ch/explore/dataset/100088/
+bs,centralbahn,Centralbahn,47.5472990,7.5922975,centre,https://data.bs.ch/explore/dataset/100088/
+bs,city,City,47.5611010,7.5824076,periphery,https://data.bs.ch/explore/dataset/100088/
+bs,clarahuus,Clarahuus,47.5622725,7.5917937,periphery,https://data.bs.ch/explore/dataset/100088/
+bs,claramatte,Claramatte,47.5639644,7.5946604,periphery,https://data.bs.ch/explore/dataset/100088/
+bs,elisabethen,Elisabethen,47.5506254,7.5874932,centre,https://data.bs.ch/explore/dataset/100088/
+bs,europe,Europe,47.5630411,7.5967098,periphery,https://data.bs.ch/explore/dataset/100088/
+bs,kunstmuseum,Kunstmuseum,47.5545146,7.5927014,periphery,https://data.bs.ch/explore/dataset/100088/
+bs,messe,Messe,47.5632410,7.6021750,periphery,https://data.bs.ch/explore/dataset/100088/
+bs,postbasel,Post Basel,47.5468617,7.5929374,centre,https://data.bs.ch/explore/dataset/100088/
+bs,rebgasse,Rebgasse,47.5607142,7.5942630,periphery,https://data.bs.ch/explore/dataset/100088/
+bs,steinen,Steinen,47.5524554,7.5858936,centre,https://data.bs.ch/explore/dataset/100088/
+bs,storchen,Storchen,47.5592347,7.5865800,periphery,https://data.bs.ch/explore/dataset/100088/
+lu,AP01,Parkhaus Sportgebäude,47.0315100,8.3065519,periphery,https://www.pls-luzern.ch/de/Map
+lu,AP02,Parkplatz Sportgebäude,47.0312814,8.3042425,periphery,https://www.pls-luzern.ch/de/Map
+lu,AP04,Allmend/Messe P2,47.0335209,8.3034968,periphery,https://www.pls-luzern.ch/de/Map
+lu,NP07,Schweizerhof,47.0541125,8.3099127,centre,https://www.pls-luzern.ch/de/Map
+lu,NP08,Casino-Palace,47.0551614,8.3179995,periphery,https://www.pls-luzern.ch/de/Map
+lu,NP11,City Parking,47.0578686,8.3097249,periphery,https://www.pls-luzern.ch/de/Map
+lu,NP12,Löwencenter,47.0571587,8.3101246,centre,https://www.pls-luzern.ch/de/Map
+lu,NP13,Nationalhof,47.0550463,8.3157156,centre,https://www.pls-luzern.ch/de/Map
+lu,PKF,Parkhaus Flora,47.0502749,8.3076751,centre,https://www.openstreetmap.org/node/1485039687
+lu,SP01,am Gütsch,47.0533340,8.2929531,periphery,https://www.pls-luzern.ch/de/Map
+lu,SP02,Altstadt,47.0520657,8.2987413,periphery,https://www.pls-luzern.ch/de/Map
+lu,SP03,Kesselturm,47.0498563,8.3025956,centre,https://www.pls-luzern.ch/de/Map
+lu,SP04,Kantonalbank,47.0495255,8.3058116,centre,https://www.pls-luzern.ch/de/Map
+lu,SP05,Bahnhofparking P1+P2,47.0506385,8.3112243,centre,https://www.pls-luzern.ch/de/Map
+lu,SP06,Bahnhofparking P3,47.0486117,8.3115917,centre,https://www.pls-luzern.ch/de/Map
+lu,SP09,Hirzenmatt,47.0469705,8.3067477,centre,https://www.pls-luzern.ch/de/Map
+sg,21,Parkhaus Neumarkt,47.4218000,9.3709020,centre,https://daten.stadt.sg.ch/explore/dataset/freie-parkplatze-in-der-stadt-stgallen-pls/
+sg,22,Parkhaus Rathaus,47.4244530,9.3712210,centre,https://daten.stadt.sg.ch/explore/dataset/freie-parkplatze-in-der-stadt-stgallen-pls/
+sg,23,Parkhaus Manor,47.4237930,9.3727050,centre,https://daten.stadt.sg.ch/explore/dataset/freie-parkplatze-in-der-stadt-stgallen-pls/
+sg,24,Cityparking Bahnhof,47.4227750,9.3671270,centre,https://daten.stadt.sg.ch/explore/dataset/freie-parkplatze-in-der-stadt-stgallen-pls/
+sg,25,Parkhaus Kreuzbleiche,47.4202320,9.3624060,centre,https://daten.stadt.sg.ch/explore/dataset/freie-parkplatze-in-der-stadt-stgallen-pls/
+sg,31,Parkhaus Oberer Graben,47.4222230,9.3746460,centre,https://daten.stadt.sg.ch/explore/dataset/freie-parkplatze-in-der-stadt-stgallen-pls/
+sg,32,Parkgarage Raiffeisenzentrum,47.4208100,9.3723350,centre,https://daten.stadt.sg.ch/explore/dataset/freie-parkplatze-in-der-stadt-stgallen-pls/
+sg,33,Parkhaus Einstein,47.4217700,9.3742200,centre,https://daten.stadt.sg.ch/explore/dataset/freie-parkplatze-in-der-stadt-stgallen-pls/
+sg,42,Cityparking Burggraben,47.4253960,9.3792880,centre,https://daten.stadt.sg.ch/explore/dataset/freie-parkplatze-in-der-stadt-stgallen-pls/
+sg,43,Parkhaus Spisertor,47.4240390,9.3792770,centre,https://daten.stadt.sg.ch/explore/dataset/freie-parkplatze-in-der-stadt-stgallen-pls/
+sg,44,Cityparking Brühltor,47.4271180,9.3779660,centre,https://daten.stadt.sg.ch/explore/dataset/freie-parkplatze-in-der-stadt-stgallen-pls/
+sg,51,Cityparking Stadtpark/AZSG,47.4301770,9.3847830,periphery,https://daten.stadt.sg.ch/explore/dataset/freie-parkplatze-in-der-stadt-stgallen-pls/
+sg,52,Parkplatz Spelteriniplatz,47.4293030,9.3804630,periphery,https://daten.stadt.sg.ch/explore/dataset/freie-parkplatze-in-der-stadt-stgallen-pls/
+sg,central,Parkhaus Central,47.4283218,9.3751983,centre,https://daten.stadt.sg.ch/explore/dataset/freie-parkplatze-in-der-stadt-stgallen-pls/
+wi,1f34eff4-a09e-48dc-8c74-75526ed930aa,Bahnhof,47.5010662,8.7235421,centre,https://stadtplan.winterthur.ch/
+wi,2dc2a1da-d1c0-46ce-9ca8-d6c0e3caf06a,Schützenwiese,47.5020556,8.7168178,centre,https://stadtplan.winterthur.ch/
+wi,3c71237d-37e1-4999-998a-8b3a84454be1,Stadtgarten,47.5011831,8.7265529,centre,https://stadtplan.winterthur.ch/
+wi,5fa44e5e-2763-49a6-afa8-4e98dfb3a0f5,Neuwiesen,47.4992733,8.7203346,centre,https://stadtplan.winterthur.ch/
+wi,6fcb1b6e-3289-47ca-afc8-bde918b2cce8,Archhöfe,47.4981099,8.7247530,centre,https://stadtplan.winterthur.ch/
+wi,781f4929-2482-448a-99a8-40bd63f1e5b9,Lokwerk,47.4949646,8.7138308,periphery,https://stadtplan.winterthur.ch/
+wi,80381244-02e5-4f08-80c5-79fe825de699,Teuchelweiher,47.4964638,8.7329220,periphery,https://stadtplan.winterthur.ch/
+wi,9723f910-a07b-445c-841a-396b6107facc,Rosenberg,47.5190837,8.7194595,periphery,https://stadtplan.winterthur.ch/
+wi,b9bc8782-ee72-401d-a09e-b3783fa60150,Eulachpassage,47.4974678,8.7261871,centre,https://stadtplan.winterthur.ch/
+wi,c6099445-1952-420a-bc3c-d958c85d0ff0,Theater,47.5015715,8.7280224,centre,https://stadtplan.winterthur.ch/
+wi,cc65d60b-26cd-44a5-8f68-4a5f08c79b60,Kesselhaus,47.4975899,8.7200650,centre,https://stadtplan.winterthur.ch/
+wi,deaf9e37-6fc5-421f-9b1d-e72d21a0dcb8,Winterthur,47.5015086,8.7336621,centre,https://stadtplan.winterthur.ch/
+wi,f91572c4-717b-443d-9d82-d571be31ae8c,Technikum,47.4976274,8.7299917,centre,https://stadtplan.winterthur.ch/
+zh,accu,Parkhaus Accu,47.4148530,8.5405910,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,albisriederplatz,Parkhaus Albisriederplatz,47.3793930,8.5081200,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,bleicherweg,Parkhaus Bleicherweg,47.3673720,8.5356960,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,center_11,Parkhaus Center Eleven,47.4128260,8.5402750,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,cityport,Parkhaus Cityport,47.4108750,8.5408950,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,cp,Parkhaus City Parking,47.3756900,8.5354960,centre,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,crowne_plaza,Parkhaus Crowne Plaza,47.3811530,8.5068670,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,dorflinde,Parkhaus Dorflinde,47.4075950,8.5487510,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,feldegg,Parkhaus Feldegg,47.3603830,8.5535270,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,globus,Parkhaus Globus,47.3760550,8.5377170,centre,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,hafen_enge,Parkhaus Hafen Enge,47.3602306,8.5357667,periphery,https://www.openstreetmap.org/way/11565927
+zh,hardau,Parkhaus Hardau II,47.3816780,8.5094220,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,hb,Parkhaus Hauptbahnhof,47.3815630,8.5375980,centre,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,helvetia,Parkhaus Helvetiaplatz,47.3764100,8.5269680,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,jelmoli,Parkhaus Jelmoli,47.3738410,8.5365010,centre,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,jungholz,Parkhaus Jungholz,47.4129410,8.5438320,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,max_bill_platz,Parkhaus Max-Bill-Platz,47.4142330,8.5391000,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,messe,Parkhaus Messe Zürich AG,47.4138940,8.5533970,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,nordhaus,Parkhaus Nordhaus,47.4120860,8.5474920,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,octavo,Parkhaus Octavo,47.4136030,8.5364880,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,opera,Parkhaus Opéra,47.3652030,8.5470990,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,p_west,Parkhaus P West,47.3920390,8.5108360,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,park_hyatt,Parkhaus Park Hyatt,47.3659100,8.5361200,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,parkside,Parkhaus Parkside,47.4124310,8.5391270,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,pfingstweid,Parkhaus Pfingstweid,47.3875720,8.5177850,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,promenade,Parkhaus Hohe Promenade,47.3687000,8.5480100,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,puls5,Puls 5 Parkgarage,47.3909020,8.5175610,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,stampfenbach,Parkhaus Stampfenbach,47.3866450,8.5394270,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,talgarten,Parkhaus Talgarten,47.3721460,8.5360120,centre,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,theater_11,Parkplatz Theater 11,47.4100335,8.5492178,periphery,https://www.openstreetmap.org/way/10665878
+zh,uni_irchel,Parkhaus Uni Irchel,47.3981580,8.5465020,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,unispital_nord,Parkhaus USZ Nord,47.3789080,8.5497710,centre,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,unispital_sued,Parkplatz USZ Süd,47.3750907,8.5505299,periphery,https://www.usz.ch/aufenthalt/parkplaetze/
+zh,urania,Parkhaus Urania,47.3743720,8.5407520,centre,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,utoquai,Parkhaus Utoquai,47.3617350,8.5485260,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,zueri11,Parkhaus Züri 11 Shopping,47.4108120,8.5451140,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser
+zh,zuerichhorn,Parkhaus Zürichhorn,47.3554020,8.5530730,periphery,https://data.stadt-zuerich.ch/dataset/geo_oeffentlich_zugaengliche_parkhaeuser

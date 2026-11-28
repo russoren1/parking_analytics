@@ -13,6 +13,7 @@ data_collection/runs/
 analysis/parking_data_prepared.csv
 analysis/parking_data_enriched.csv
 analysis/parking_garages_map.html
+analysis/garage_clusters.csv
 
 # macOS
 .DS_Store

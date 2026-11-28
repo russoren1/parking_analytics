@@ -234,15 +234,19 @@ The notebooks are read at each run, a rebuild is only needed if `server/requirem
 | `02_data_preparation` | Audit the observation filters, calculate hourly occupancy and assign geographic garage types | `parking_data_prepared.csv` |
 | `03_data_enrichment` | Align hourly weather, derive daily rain and join calendar and event coverage | `parking_data_enriched.csv` |
 | `04_exploratory_data_analysis` | Descriptive statistics, daily profiles and balanced profile for the presentation | `fig4_daily_profile.png` |
-| `05_map_parking_garages` | Map of the garages (folium) | `parking_garages_map.html` |
+| `05_map_parking_garages` | City maps of occupancy and interactive occupancy/cluster layers (run after 09) | `fig_map_occupancy.png`, `parking_garages_map.html` |
 | `06_t_tests_and_anova` | Paired rain comparison (H1), OLS check and city × type comparison | – |
 | `07_regression` | Hourly OLS and joint test of the city × rain interaction (H2) | – |
 | `08_classification` | Detect full hours against a historical baseline using date-level holdout | – |
-| `09_kmeans_clustering` | Cluster normalised daily profiles and test association with geographic type | `garage_clusters.csv` |
+| `09_kmeans_clustering` | Cluster normalised daily profiles, map their locations and test association with geographic type | `garage_clusters.csv`, `fig_cluster_profiles.png`, `fig_clusters_map.png` |
 
 **5. Analysis window:** Work from the `analysis` directory. The shared SQL in `analysis/sql/usable_observations.sql` starts at midnight in Zurich on 27 October 2026. Its default exclusive end is 28 November 2026. Set the optional `PARKING_END_DATE` environment variable to extend the window, then rerun from Notebook 02. Notebook 04 reads the same cohort and the two query fragments in `analysis/slide_09_data_overview.sql`.
 
-**6. Garage types:** `analysis/garage_info.csv` contains reviewed coordinates and their sources. Notebook 02 classifies a garage as `centre` within 800 m of the city's main railway station, using great-circle distance. The map also shows located facilities outside the usable occupancy cohort.
+**6. Garage types:** `analysis/garage_info.csv` contains reviewed coordinates and their sources. Notebook 02 classifies a garage as `centre` within 800 m of the city's main railway station, using great-circle distance.
+
+**7. GIS and presentation figures.** Install `requirements.txt`, open Jupyter in `analysis` with the read-only `PG_*` settings above, and run Notebook 09 before Notebook 05. Both use the fixed 27 October to 27 November 2026 presentation window. Notebook 09 creates the cluster assignments used by Notebook 05. The three PNGs export at 200 dpi. `contextily` fetches basemap tiles and `pyproj` transforms WGS84 coordinates to Web Mercator. Set `CARTO_API_KEY` to use [CARTO Positron](https://carto.com/basemaps/apikey) for the static maps. With no key, the static maps use the grey swisstopo National Map. Rendering either basemap requires internet access. Matplotlib uses Inter when available, with DejaVu Sans as fallback. To use an Inter font from a separate directory, set `PARKING_FONT_DIR` to the folder with its TTF file.
+
+Include the generated `analysis/parking_garages_map.html` in the Moodle ZIP. Git ignores this export. Open the HTML in a browser with internet access for Leaflet and the public swisstopo basemap. This makes the Moodle export usable without sharing a basemap key.
 
 **Tips for working in the group**
 

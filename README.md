@@ -27,8 +27,26 @@ Data Analytics project at ZHAW: occupancy of parking garages in Swiss cities.
 
 **Research question:** Which factors explain the occupancy of parking garages in Zurich, St. Gallen, Basel, Bern, Lucerne and Winterthur, and does the influence of these factors (especially the weather) differ between the cities and between types of parking garages (city centre vs. periphery)?
 
-- **H1:** On rainy days, city-centre garages have higher mean occupancy than on dry days. The comparison covers Monday to Saturday, 10:00–18:00. A rainy day has at least 1 mm of precipitation in that window.
-- **H2:** The association between rain and city-centre garage occupancy differs across cities.
+- **H1 · Time beats weather.** Hour and weekday explain occupancy far better than weather. Commuting routines and opening hours give a reason to expect recurring time patterns. The hourly weather block includes rain (at least 0.1 mm) and temperature.
+- **H2 · Rain hits the centre harder.** On rainy days, centre garages fill up more than peripheral ones, and the association differs between cities. Shopping and leisure trips to the centre are flexible. Public transport is a possible explanation for city differences and is discussed qualitatively. A rainy day has at least 1 mm of station precipitation between 10:00 and 18:00, Monday to Saturday, after aligning the hourly MeteoSwiss intervals.
+
+### Autumn snapshot results
+
+From 27 October to 27 November 2026, **292,204 of 332,145 raw measurements were usable (88.0%)**, covering **98 garages**. The balanced weekday/Saturday profile includes **97 garages**.
+
+| H1 block | ΔR² added to garage effects | p | ΔR² added after the other block | p |
+|---|---:|---:|---:|---:|
+| Time | 0.24196 | <1e−300 | 0.23731 | <1e−300 |
+| Weather | 0.00468 | 1.21e−69 | 0.00002 | 0.302 |
+
+H1 is supported in the snapshot of 40,413 garage-hours. Time explains substantially more variation than weather. Repeated observations and shared weather readings make the conventional partial F-test p-values optimistic.
+
+| H2 outcome | Rain × garage type, F(1, 2569) | p | Rain × city, F(5, 2569) | p |
+|---|---:|---:|---:|---:|
+| Mean occupancy | 10.890 | 0.000980 | 0.452 | 0.812 |
+| Full-hour share | 5.437 | 0.0198 | 0.151 | 0.980 |
+
+H2 has no support in this snapshot. The adjusted rain-minus-dry difference in mean occupancy is **−1.36 pp** for centre garages (95% CI −2.68 to −0.04) and **+2.57 pp** for periphery garages (95% CI +0.51 to +4.63), opposite to the proposed direction. The six city intervals include zero. The model uses 2,683 garage-days from 63 centre and 35 periphery garages across 165 city-days. Each city has 6–7 qualifying rainy days in this window, and the short observation period limits inference. See [Notebook 07](analysis/07_regression.ipynb).
 
 ## How the project works
 
@@ -235,14 +253,14 @@ The notebooks are read at each run, a rebuild is only needed if `server/requirem
 | `03_data_enrichment` | Align hourly weather, derive daily rain and join calendar and event coverage | `parking_data_enriched.csv` |
 | `04_exploratory_data_analysis` | Descriptive statistics, daily profiles and balanced profile for the presentation | `fig4_daily_profile.png` |
 | `05_map_parking_garages` | City maps of occupancy and interactive occupancy/cluster layers (run after 09) | `fig_map_occupancy.png`, `parking_garages_map.html` |
-| `06_t_tests_and_anova` | Paired rain comparison (H1), OLS check and city × type comparison | – |
-| `07_regression` | Hourly OLS and joint test of the city × rain interaction (H2) | – |
+| `06_t_tests_and_anova` | H2 first check, descriptive Saturday rain counts and additive two-factor ANOVA | – |
+| `07_regression` | H1 time and weather blocks, H2 garage-day rain interactions and full-hour robustness check | `fig_h1_delta_r2.png`, `fig_h2_rain_effects.png` |
 | `08_classification` | Detect full hours against a historical baseline using date-level holdout | – |
 | `09_kmeans_clustering` | Cluster normalised daily profiles, map their locations and test association with geographic type | `garage_clusters.csv`, `fig_cluster_profiles.png`, `fig_clusters_map.png` |
 
 **5. Analysis window:** Work from the `analysis` directory. The shared SQL in `analysis/sql/usable_observations.sql` starts at midnight in Zurich on 27 October 2026. Its default exclusive end is 28 November 2026. Set the optional `PARKING_END_DATE` environment variable to extend the window, then rerun from Notebook 02. Notebook 04 reads the same cohort and the two query fragments in `analysis/slide_09_data_overview.sql`.
 
-**6. Garage types:** `analysis/garage_info.csv` contains reviewed coordinates and their sources. Notebook 02 classifies a garage as `centre` within 800 m of the city's main railway station, using great-circle distance.
+**6. Garage types.** Notebook 02 classifies a garage as `centre` within 1,000 m great-circle distance of the local shopping core. [shopping_centres.csv](analysis/shopping_centres.csv) records the six fixed address anchors and their sources. [garage_info.csv](analysis/garage_info.csv) records the reviewed garage coordinates, sources and types used in the clustering analysis.
 
 **7. GIS and presentation figures.** Install `requirements.txt`, open Jupyter in `analysis` with the read-only `PG_*` settings above, and run Notebook 09 before Notebook 05. Both use the fixed 27 October to 27 November 2026 presentation window. Notebook 09 creates the cluster assignments used by Notebook 05. The three PNGs export at 200 dpi. `contextily` fetches basemap tiles and `pyproj` transforms WGS84 coordinates to Web Mercator. Set `CARTO_API_KEY` to use [CARTO Positron](https://carto.com/basemaps/apikey) for the static maps. With no key, the static maps use the grey swisstopo National Map. Rendering either basemap requires internet access. Matplotlib uses Inter when available, with DejaVu Sans as fallback. To use an Inter font from a separate directory, set `PARKING_FONT_DIR` to the folder with its TTF file.
 

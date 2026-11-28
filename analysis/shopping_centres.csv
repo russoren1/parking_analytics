@@ -1,0 +1,7 @@
+city,shopping_reference,lat,lon,coord_source,shopping_source
+be,Bärenplatz 2,46.947922,7.443437,https://api3.geo.admin.ch/rest/services/ech/MapServer/ch.swisstopo.amtliches-gebaeudeadressverzeichnis/101162571,https://www.bern.ch/en/visiting-bern/shopping-and-markets/
+bs,Marktplatz 2,47.558632,7.587831,https://api3.geo.admin.ch/rest/services/ech/MapServer/ch.swisstopo.amtliches-gebaeudeadressverzeichnis/101012811,https://www.basel.com/de/shopping
+lu,Schwanenplatz 7,47.053688,8.308471,https://api3.geo.admin.ch/rest/services/ech/MapServer/ch.swisstopo.amtliches-gebaeudeadressverzeichnis/100207696,https://www.luzern.com/de/poi/altstadt
+sg,Multergasse 15,47.424370,9.375731,https://api3.geo.admin.ch/rest/services/ech/MapServer/ch.swisstopo.amtliches-gebaeudeadressverzeichnis/101067970,https://www.stadt.sg.ch/news/stsg_wirtschaftsstandort/2025/02/gewerbeobjekt-der-woche--multergasse-14.html
+wi,Neumarkt 1,47.498333,8.726246,https://api3.geo.admin.ch/rest/services/ech/MapServer/ch.swisstopo.amtliches-gebaeudeadressverzeichnis/101015441,https://winterthur.com/winterthur-entdecken/genuss-einkaufen/altstadtlaeden.html
+zh,Paradeplatz 11,47.369705,8.538877,https://api3.geo.admin.ch/rest/services/ech/MapServer/ch.swisstopo.amtliches-gebaeudeadressverzeichnis/101169036,https://www.zuerich.com/de/besuchen/sehenswuerdigkeiten/paradeplatz

@@ -32,28 +32,31 @@ Data Analytics project at ZHAW: occupancy of parking garages in Swiss cities.
 
 ### Autumn snapshot results
 
-From 27 October to 27 November 2026, **292,204 of 332,145 raw measurements were usable (88.0%)**, covering **98 garages**. The balanced weekday/Saturday profile includes **97 garages**.
+From 27 October to 27 November 2026, **292,204 of 332,145 raw measurements were usable (88.0%)**, covering **98 garages**. The balanced weekday/Saturday profile includes **97 garages**. The collector logged **3,072 of 3,072 scheduled slots (100%)**.
 
-| H1 block | ΔR² added to garage effects | p | ΔR² added after the other block | p |
-|---|---:|---:|---:|---:|
-| Time | 0.24196 | <1e−300 | 0.23731 | <1e−300 |
-| Weather | 0.00468 | 1.21e−69 | 0.00002 | 0.302 |
+| H1 block | ΔR² added to garage effects | ΔR² added after the other block | Date-clustered p, alone / after |
+|---|---:|---:|---:|
+| Time | 0.24196 | 0.23731 | — / — |
+| Weather | 0.00468 | 0.00002 | 0.0172 / 0.7707 |
 
-H1 is supported in the snapshot of 40,413 garage-hours. Time explains substantially more variation than weather. Repeated observations and shared weather readings make the conventional partial F-test p-values optimistic.
+H1 is supported by the ΔR² comparison across 40,413 garage-hours. The time block has 37 joint restrictions and the covariance clustered over 28 dates has rank 27, so the full-block Wald tests for time are unavailable.
 
-| H2 outcome | Rain × garage type, F(1, 2569) | p | Rain × city, F(5, 2569) | p |
-|---|---:|---:|---:|---:|
-| Mean occupancy | 10.890 | 0.000980 | 0.452 | 0.812 |
-| Full-hour share | 5.437 | 0.0198 | 0.151 | 0.980 |
+| H2 outcome | Rain × type p, naive / clustered | Rain × city p, naive / clustered |
+|---|---:|---:|
+| Mean occupancy | 0.00098 / 0.00267 | 0.812 / 0.648 |
+| Full-hour share at 95% | 0.0198 / 0.0547 | 0.980 / 0.958 |
+| Full-hour share at 90% | 0.0159 / 0.0299 | 0.839 / 0.620 |
 
-H2 has no support in this snapshot. The adjusted rain-minus-dry difference in mean occupancy is **−1.36 pp** for centre garages (95% CI −2.68 to −0.04) and **+2.57 pp** for periphery garages (95% CI +0.51 to +4.63), opposite to the proposed direction. The six city intervals include zero. The model uses 2,683 garage-days from 63 centre and 35 periphery garages across 165 city-days. Each city has 6–7 qualifying rainy days in this window, and the short observation period limits inference. See [Notebook 07](analysis/07_regression.ipynb).
+H2 is **not supported**. The point estimates go in the opposite direction. Estimated occupancy on rainy days is **1.36 pp lower in centre garages** (city-date-clustered 95% CI −2.75 to +0.04) and **2.57 pp higher in periphery garages** (95% CI +0.33 to +4.80). All six city intervals include zero. The direction of the type difference persists across 750, 1,000 and 1,250 m and both full-hour thresholds. The strength of evidence varies with those definitions. The model covers 2,683 garage-days from 98 garages and 6–7 rainy days per city. The analysis will be repeated with data through the final submission. See [Notebook 07](analysis/07_regression.ipynb).
+
+One possible explanation for discussion is that rain shifts some hospital, university, park-and-ride and commuting trips at peripheral facilities toward cars, while some shopping trips to the centre are postponed or cancelled. The data contain no trip-purpose or mode-switch information to assess this conjecture.
 
 ## How the project works
 
 ```
  VPS (data collection, runs 24/7)                    GitHub Codespaces (analysis)
  ┌───────────────────────────────────────┐          ┌──────────────────────────────┐
- │ systemd timers start the notebooks    │          │ analysis/00 ... 09           │
+ │ systemd timers start the notebooks    │          │ analysis/00 ... 10           │
  │ in data_collection/ with papermill:   │          │ read the data with the       │
  │  01a parking data   every 15 minutes  │          │ read-only user "analyst"     │
  │  01b weather data   once a day        │  ─────►  │ (SQLAlchemy + pandas)        │
@@ -93,7 +96,8 @@ parking_analytics/
 │   ├── 06_t_tests_and_anova.ipynb
 │   ├── 07_regression.ipynb
 │   ├── 08_classification.ipynb
-│   └── 09_kmeans_clustering.ipynb
+│   ├── 09_kmeans_clustering.ipynb
+│   └── 10_sql_queries_postgres.ipynb
 │
 ├── server/                            setup of the VPS
 │   ├── docker-compose.yml             PostgreSQL, pgAdmin, collector
@@ -253,10 +257,11 @@ The notebooks are read at each run, a rebuild is only needed if `server/requirem
 | `03_data_enrichment` | Align hourly weather, derive daily rain and join calendar and event coverage | `parking_data_enriched.csv` |
 | `04_exploratory_data_analysis` | Descriptive statistics, daily profiles and balanced profile for the presentation | `fig4_daily_profile.png` |
 | `05_map_parking_garages` | City maps of occupancy and interactive occupancy/cluster layers (run after 09) | `fig_map_occupancy.png`, `parking_garages_map.html` |
-| `06_t_tests_and_anova` | H2 first check, descriptive Saturday rain counts and additive two-factor ANOVA | – |
-| `07_regression` | H1 time and weather blocks, H2 garage-day rain interactions and full-hour robustness check | `fig_h1_delta_r2.png`, `fig_h2_rain_effects.png` |
-| `08_classification` | Detect full hours against a historical baseline using date-level holdout | – |
+| `06_t_tests_and_anova` | H2 first check, descriptive Saturday rain counts and ANOVA with radius and distance sensitivity | – |
+| `07_regression` | H1 and H2 with clustered inference and radius, distance and full-hour sensitivity | `fig_h1_delta_r2.png`, `fig_h2_rain_effects.png` |
+| `08_classification` | Compare full-hour classification at 95% and 90% against a historical baseline on held-out dates | – |
 | `09_kmeans_clustering` | Cluster normalised daily profiles, map their locations and test association with geographic type | `garage_clusters.csv`, `fig_cluster_profiles.png`, `fig_clusters_map.png` |
+| [`10_sql_queries_postgres`](analysis/10_sql_queries_postgres.ipynb) | Query PostgreSQL from Python, with a schema audit, joins, aggregations and a window function | SQL and result tables in the notebook |
 
 **5. Analysis window:** Work from the `analysis` directory. The shared SQL in `analysis/sql/usable_observations.sql` starts at midnight in Zurich on 27 October 2026. Its default exclusive end is 28 November 2026. Set the optional `PARKING_END_DATE` environment variable to extend the window, then rerun from Notebook 02. Notebook 04 reads the same cohort and the two query fragments in `analysis/slide_09_data_overview.sql`.
 

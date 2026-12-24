@@ -1,9 +1,8 @@
--- Shared observation cohort. Local-date bounds are inclusive/exclusive.
+-- Shared observation cohort. Local-date bounds are inclusive/exclusive and come from config.py.
 WITH period AS (
     SELECT
-        CAST(DATE '2026-10-27' AS timestamp) AT TIME ZONE 'Europe/Zurich' AS starts_at,
-        CAST(COALESCE(CAST(:end_date AS date), DATE '2026-11-28') AS timestamp)
-            AT TIME ZONE 'Europe/Zurich' AS ends_at
+        CAST(CAST(:start_date AS date) AS timestamp) AT TIME ZONE 'Europe/Zurich' AS starts_at,
+        CAST(CAST(:end_date AS date) AS timestamp) AT TIME ZONE 'Europe/Zurich' AS ends_at
 ),
 raw_observations AS (
     SELECT v.fetched_at, v.time_local, v.city, v.garage_id, v.name,

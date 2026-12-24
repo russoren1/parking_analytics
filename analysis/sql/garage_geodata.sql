@@ -1,4 +1,4 @@
--- Append to usable_observations.sql. Keep one row per usable garage.
+-- Append to usable_observations.sql and ordinary_days.sql. Keep one row per usable garage.
 , garage_geodata AS (
     SELECT city,
            garage_id,
@@ -7,7 +7,7 @@
                AS mean_occupancy_pct,
            100 * AVG((occupancy_max >= 0.95)::integer)
                FILTER (WHERE weekday < 6 AND hour BETWEEN 10 AND 17) AS full_hours_pct
-    FROM garage_hours
+    FROM ordinary_hours
     GROUP BY city, garage_id
 )
 SELECT g.*,

@@ -40,6 +40,7 @@ They count only once it is documented that they took place and how many people c
 
 **10. Long seasonal events.** Seasonal events that last more than 14 days, such as Christmas markets, are kept separately as `seasonal_event`.
 They run almost in parallel with the calendar weeks and can hardly be separated from the week effect.
+`seasonal_event` only appears in descriptions and in one sensitivity check, never in the main models. It therefore needs a documented event (`held`) but no visitor number: hardly any Christmas market publishes one.
 
 **11. Basel Autumn Fair (Herbstmesse).** The fair lasts more than 14 days, but it is a city event and not a seasonal event in the sense of decision 10. It therefore counts in `event_day` and `event_hour`.
 Reason: it takes place in one city only, so the week effect that all cities share does not absorb it.

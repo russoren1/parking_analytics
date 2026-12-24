@@ -60,3 +60,19 @@ A sensitivity check moves it to `seasonal_event`. This decision was committed be
 **14. Split by time.** The split that trains on the earlier 80% of the days and tests on the last 20% runs without the calendar week, because a model cannot know the effect of a week it has never seen. Columns without variation in the training days are dropped and printed.
 
 **15. PostgreSQL.** The project uses PostgreSQL instead of SQLite: it serves the same purpose, and it allows the collection around the clock on the server and shared access for the group.
+
+## Limits used in the notebooks
+
+These limits put the rules into code. They were written when the notebooks were rebuilt on 24 December 2026. The November results were already known then, so they are not a pre-registration. We checked that no verdict lies close to a limit.
+
+**16. H1, "far better".** Time counts as far better than weather if its ΔR² is at least 5 times as large in both comparisons (alone and after the other block). The measured factor is about 100, so the exact limit does not matter.
+
+**17. Prediction of later days.** Time predicts well if it removes at least 10% of the squared error of the garage mean on the last days. This statement is additional and does not decide H1.
+
+**18. Classification.** A model beats the baseline only if recall, F1 and AUC at the 95% limit are each at least 0.01 higher in both splits.
+
+**19. Names of the usage profiles.** The names follow from two ratios of the cluster profile: Saturday compared with weekdays (0.8 and 1.1) and evening compared with daytime (0.8). These limits were chosen after looking at the profiles. They only give names and never change the groups. The number of clusters follows the existing silhouette rule.
+
+**20. Nearly constant feeds.** Two sensitivity checks leave out garages whose most frequent hourly value covers at least 95% or 90% of their hours. The main analysis keeps them.
+
+**21. Rendez-vous Bundesplatz (Bern).** The light show lasts 36 days. Like the Basel Autumn Fair (decision 11) it is a city event in one city and counts in `event_day` and `event_hour`. Because the window starts two hours before the show at 19:00, every day until 21 November is an event day in Bern. This explains 32 event days in Bern. The models without calendar and event controls lead to the same verdicts.

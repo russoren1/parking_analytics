@@ -20,6 +20,13 @@ The research covers 27 October 2026 to 10 January 2027. Events without a documen
 
 Postponed or moved, therefore not listed: swiss interior expo Bern (9-11 November), Baloise Session of 27 October (moved to 15 October).
 
+## Data quality that stays in the analysis
+
+- **Two garages with a nearly constant feed:** Parkhaus Kreuzbleiche (St. Gallen) shows the same number of free spaces for the whole window, Rebgasse (Basel) for more than 54 days. The source reports them as current, so they pass all filters. They stay in the main analysis, because the filters were fixed before. Notebook 07 shows a sensitivity check without them. The full-hour share of Rebgasse is therefore not a real peak. Shorter constant phases are listed in Notebook 00. The order of the city means also depends on these two garages: without them Basel falls from 70.4% to 68.3% and St. Gallen rises from 69.9% to 73.7%. "Basel is the fullest city" is therefore not a finding.
+- **Parkhaus Messe Zürich** (1,839 spaces) is no longer part of the analysis. Only 45.5% of its measurements are usable in the longer window, and the limit is 50%.
+- **Evening events:** the time window of an event starts two hours before the event. Events that start before 20:00 therefore touch the hour from 17:00 to 18:00 and set `event_day` to 1. This is the case for 29 city-days, mostly ice hockey. The rule was fixed before the models ran and stays as it is.
+- **Few calendar days:** only one city-day from Monday to Saturday is a public holiday (Lucerne, 8 December), and 17 are school holidays. The coefficients of these variables are controls and not results.
+
 ## Figures to treat with care
 
 - Zibelemärit: 80,000 is the usual expected scale ("up to"), not a count.

@@ -264,5 +264,1733 @@
     },
     "ids_in_two_cities": 1,
     "rows_without_garage_id": 3313
+  },
+  "04": {
+    "garages_usable": 97,
+    "garage_ids_seen": 109,
+    "total_capacity_spaces": 27216,
+    "measurements_raw": 603957,
+    "measurements_usable": 527399,
+    "usable_share_pct": 87.323932,
+    "logged_slots": 5568,
+    "scheduled_slots": 5568,
+    "run_coverage_pct": 100.0,
+    "hourly_rows": 132328,
+    "saturdays": 8,
+    "panel_garages": 96,
+    "weekday_peak_hour": 14,
+    "weekday_peak_pct": 70.746671,
+    "saturday_peak_hour": 15,
+    "saturday_peak_pct": 72.301083,
+    "saturday_above_weekday_from_hour": 14,
+    "profile_weekday_pct": {
+      "6": 19.329422,
+      "7": 25.499805,
+      "8": 38.649918,
+      "9": 54.417805,
+      "10": 64.158296,
+      "11": 67.057392,
+      "12": 67.905905,
+      "13": 69.324409,
+      "14": 70.746671,
+      "15": 68.723694,
+      "16": 62.324892,
+      "17": 54.838848,
+      "18": 53.886798,
+      "19": 54.350148,
+      "20": 49.614784,
+      "21": 41.015845
+    },
+    "profile_saturday_pct": {
+      "6": 17.516613,
+      "7": 18.592006,
+      "8": 24.028363,
+      "9": 37.085601,
+      "10": 50.9433,
+      "11": 60.390133,
+      "12": 65.747412,
+      "13": 69.1081,
+      "14": 71.658491,
+      "15": 72.301083,
+      "16": 68.66958,
+      "17": 61.627779,
+      "18": 59.713949,
+      "19": 62.453078,
+      "20": 61.753612,
+      "21": 57.412391
+    },
+    "full_hours_07_20_pct": 15.08043,
+    "mean_occupancy_by_city_pct": {
+      "Winterthur": 61.506327,
+      "Zurich": 62.343528,
+      "Bern": 66.698166,
+      "Lucerne": 68.671851,
+      "St. Gallen": 69.915684,
+      "Basel": 70.355054
+    },
+    "public_holiday_city_days": 3,
+    "public_holiday_max_diff_weekday_pp": 0.080983,
+    "public_holiday_max_diff_saturday_pp": 0.0,
+    "event_and_school_holiday_days": {
+      "event_day": {
+        "city_days": 64,
+        "cities": 6,
+        "saturdays": 18,
+        "other_city_days": 235,
+        "mean_pct": 65.763262,
+        "other_mean_pct": 66.853599,
+        "difference_same_city_and_day_type_pp": -1.5761173
+      },
+      "school_holiday": {
+        "city_days": 17,
+        "cities": 5,
+        "saturdays": 2,
+        "other_city_days": 282,
+        "mean_pct": 67.213374,
+        "other_mean_pct": 66.584458,
+        "difference_same_city_and_day_type_pp": 0.0099753117
+      }
+    }
+  },
+  "05": {
+    "garages": 97,
+    "total_capacity_spaces": 27216,
+    "garages_by_city": {
+      "Zurich": 31,
+      "Winterthur": 13,
+      "St. Gallen": 13,
+      "Basel": 14,
+      "Bern": 11,
+      "Lucerne": 15
+    },
+    "capacity_by_city_spaces": {
+      "Zurich": 6886,
+      "Winterthur": 3385,
+      "St. Gallen": 3045,
+      "Basel": 4924,
+      "Bern": 4927,
+      "Lucerne": 4049
+    },
+    "mean_occupancy_by_city_pct": {
+      "Zurich": 62.343528,
+      "Winterthur": 61.506327,
+      "St. Gallen": 69.915684,
+      "Basel": 70.355054,
+      "Bern": 66.698166,
+      "Lucerne": 68.671851
+    },
+    "capacity_weighted_occupancy_by_city_pct": {
+      "Zurich": 64.61494,
+      "Winterthur": 64.573353,
+      "St. Gallen": 63.057915,
+      "Basel": 71.258751,
+      "Bern": 61.196056,
+      "Lucerne": 69.934023
+    },
+    "lowest_city": "Winterthur",
+    "lowest_city_pct": 61.506327,
+    "highest_city": "Basel",
+    "highest_city_pct": 70.355054,
+    "lowest_garage_pct": 16.474065,
+    "highest_garage_pct": 96.970455,
+    "public_holiday_diff_by_city_pp": {
+      "Zurich": 0.0,
+      "Winterthur": 0.0,
+      "St. Gallen": 0.0,
+      "Basel": 0.0,
+      "Bern": 0.0,
+      "Lucerne": -0.166078
+    },
+    "garages_without_cluster": 1,
+    "event_venues": 17,
+    "event_venue_days": 103
+  },
+  "06": {
+    "calendar_city_days": {
+      "public_holiday": {
+        "monday_to_saturday": 1,
+        "sunday": 2
+      },
+      "school_holiday": {
+        "monday_to_saturday": 17,
+        "sunday": 3
+      },
+      "event_day": {
+        "monday_to_saturday": 64,
+        "sunday": 16
+      }
+    },
+    "city_saturdays": 48,
+    "rainy_city_saturdays": 5,
+    "first_check_h2": {
+      "garages": 63,
+      "mean_difference_pp": -1.9382645,
+      "ci_low_pp": -3.2501812,
+      "ci_high_pp": -0.62634781,
+      "t": -2.9533396,
+      "p_one_sided_increase": 0.99778178,
+      "direction_as_expected": false
+    },
+    "anova": {
+      "garages": 97,
+      "weekday_hours": 36254,
+      "f_city": 0.67055437,
+      "p_city": 0.64677974,
+      "f_type": 13.42817,
+      "p_type": 0.00041853865,
+      "p_city_hc3": 0.73387784,
+      "p_type_hc3": 0.00076115022,
+      "type_gap_pp": 18.342916,
+      "type_gap_ci_low_pp": 8.3983306,
+      "type_gap_ci_high_pp": 28.287502,
+      "paired_rain_difference_pp": -1.9382645,
+      "text_uses_hc3": false
+    },
+    "anova_including_public_holidays": {
+      "weekday_hours": 36389,
+      "f_city": 0.67209641,
+      "p_city": 0.64562585,
+      "f_type": 13.405222,
+      "p_type": 0.00042301355,
+      "p_city_hc3": 0.73119526,
+      "p_type_hc3": 0.0007756522,
+      "type_gap_pp": 18.314338,
+      "type_gap_ci_low_pp": 8.3767512,
+      "type_gap_ci_high_pp": 28.251926,
+      "paired_rain_difference_pp": -1.8935831
+    },
+    "conclusions_same_including_public_holidays": true,
+    "levene": {
+      "city": {
+        "groups": 6,
+        "f": 0.95041034,
+        "p": 0.452586
+      },
+      "garage_type": {
+        "groups": 2,
+        "f": 3.0601873,
+        "p": 0.083461903
+      },
+      "city_by_type": {
+        "groups": 9,
+        "f": 2.0230536,
+        "p": 0.05344443
+      }
+    },
+    "group_means_pct": {
+      "be_centre": {
+        "garages": 9.0,
+        "mean_pct": 67.5804
+      },
+      "be_periphery": {
+        "garages": 2.0,
+        "mean_pct": 54.056502
+      },
+      "bs_centre": {
+        "garages": 10.0,
+        "mean_pct": 71.012123
+      },
+      "bs_periphery": {
+        "garages": 4.0,
+        "mean_pct": 64.380512
+      },
+      "lu_centre": {
+        "garages": 12.0,
+        "mean_pct": 73.395185
+      },
+      "lu_periphery": {
+        "garages": 3.0,
+        "mean_pct": 39.135014
+      },
+      "sg_centre": {
+        "garages": 12.0,
+        "mean_pct": 73.702614
+      },
+      "sg_periphery": {
+        "garages": 1.0,
+        "mean_pct": 24.25876
+      },
+      "wi_centre": {
+        "garages": 11.0,
+        "mean_pct": 59.505802
+      },
+      "wi_periphery": {
+        "garages": 2.0,
+        "mean_pct": 62.368271
+      },
+      "zh_centre": {
+        "garages": 9.0,
+        "mean_pct": 75.734617
+      },
+      "zh_periphery": {
+        "garages": 22.0,
+        "mean_pct": 55.775534
+      }
+    },
+    "location_sensitivity": {
+      "radius_750_m": {
+        "gap_pp_or_slope_pp_per_km": 16.058686,
+        "ci_low": 6.7190222,
+        "ci_high": 25.398349,
+        "p_location": 0.00095571871,
+        "p_city": 0.57413173
+      },
+      "radius_1000_m": {
+        "gap_pp_or_slope_pp_per_km": 18.342916,
+        "ci_low": 8.3983306,
+        "ci_high": 28.287502,
+        "p_location": 0.00041853865,
+        "p_city": 0.64677974
+      },
+      "radius_1250_m": {
+        "gap_pp_or_slope_pp_per_km": 14.939851,
+        "ci_low": 3.9112037,
+        "ci_high": 25.968499,
+        "p_location": 0.0084871011,
+        "p_city": 0.77570633
+      },
+      "distance_per_km": {
+        "gap_pp_or_slope_pp_per_km": -8.6938238,
+        "ci_low": -12.374453,
+        "ci_high": -5.0131946,
+        "p_location": 9.5893925e-06,
+        "p_city": 0.29604011
+      }
+    }
+  },
+  "07": {
+    "calendar_city_days": {
+      "public_holiday": {
+        "Bern": 0,
+        "Basel": 0,
+        "Lucerne": 1,
+        "St. Gallen": 0,
+        "Winterthur": 0,
+        "Zurich": 0,
+        "All city-days": 1
+      },
+      "school_holiday": {
+        "Bern": 0,
+        "Basel": 4,
+        "Lucerne": 4,
+        "St. Gallen": 3,
+        "Winterthur": 3,
+        "Zurich": 3,
+        "All city-days": 17
+      },
+      "event_hour": {
+        "Bern": 34,
+        "Basel": 12,
+        "Lucerne": 4,
+        "St. Gallen": 4,
+        "Winterthur": 2,
+        "Zurich": 14,
+        "All city-days": 70
+      },
+      "event_day": {
+        "Bern": 32,
+        "Basel": 12,
+        "Lucerne": 3,
+        "St. Gallen": 3,
+        "Winterthur": 1,
+        "Zurich": 13,
+        "All city-days": 64
+      },
+      "seasonal_event": {
+        "Bern": 0,
+        "Basel": 24,
+        "Lucerne": 29,
+        "St. Gallen": 24,
+        "Winterthur": 0,
+        "Zurich": 30,
+        "All city-days": 107
+      }
+    },
+    "calendar_city_days_total": 300,
+    "correlation": {
+      "city_days": 296,
+      "pairs": {
+        "week_number__temperature": {
+          "r": -0.44142596,
+          "p": 1.5136226e-15
+        },
+        "week_number__rain_mm": {
+          "r": -0.020631333,
+          "p": 0.72372066
+        },
+        "week_number__saturday": {
+          "r": -0.064095889,
+          "p": 0.27167557
+        },
+        "week_number__public_holiday": {
+          "r": 0.05129899,
+          "p": 0.37917034
+        },
+        "week_number__school_holiday": {
+          "r": 0.40832785,
+          "p": 2.5393305e-13
+        },
+        "week_number__event_day": {
+          "r": -0.34279646,
+          "p": 1.384664e-09
+        },
+        "week_number__seasonal_event": {
+          "r": 0.58286051,
+          "p": 2.5029184e-28
+        },
+        "temperature__rain_mm": {
+          "r": 0.134422,
+          "p": 0.020700272
+        },
+        "temperature__saturday": {
+          "r": -0.11946446,
+          "p": 0.039974806
+        },
+        "temperature__public_holiday": {
+          "r": -0.079065191,
+          "p": 0.17488989
+        },
+        "temperature__school_holiday": {
+          "r": -0.042521659,
+          "p": 0.46612122
+        },
+        "temperature__event_day": {
+          "r": 0.18598515,
+          "p": 0.0013073533
+        },
+        "temperature__seasonal_event": {
+          "r": -0.38221858,
+          "p": 9.8717517e-12
+        },
+        "rain_mm__saturday": {
+          "r": -0.12313799,
+          "p": 0.034204916
+        },
+        "rain_mm__public_holiday": {
+          "r": -0.023634966,
+          "p": 0.6855015
+        },
+        "rain_mm__school_holiday": {
+          "r": -0.071944858,
+          "p": 0.2171475
+        },
+        "rain_mm__event_day": {
+          "r": -0.12050429,
+          "p": 0.038263743
+        },
+        "rain_mm__seasonal_event": {
+          "r": -0.047411158,
+          "p": 0.41639113
+        },
+        "saturday__public_holiday": {
+          "r": -0.025614375,
+          "p": 0.66073851
+        },
+        "saturday__school_holiday": {
+          "r": -0.029810894,
+          "p": 0.60947049
+        },
+        "saturday__event_day": {
+          "r": 0.16969094,
+          "p": 0.0034072562
+        },
+        "saturday__seasonal_event": {
+          "r": 0.01550012,
+          "p": 0.79057675
+        },
+        "public_holiday__school_holiday": {
+          "r": -0.014371806,
+          "p": 0.80550543
+        },
+        "public_holiday__event_day": {
+          "r": -0.030579824,
+          "p": 0.60027043
+        },
+        "public_holiday__seasonal_event": {
+          "r": 0.077949415,
+          "p": 0.18107454
+        },
+        "school_holiday__event_day": {
+          "r": -0.094376668,
+          "p": 0.10513219
+        },
+        "school_holiday__seasonal_event": {
+          "r": 0.23962416,
+          "p": 3.0990862e-05
+        },
+        "event_day__seasonal_event": {
+          "r": -0.23825033,
+          "p": 3.4510031e-05
+        }
+      },
+      "vif": {
+        "week_number": 2.059214,
+        "temperature": 1.385628,
+        "rain_mm": 1.0579108,
+        "saturday": 1.0724734,
+        "public_holiday": 1.0116165,
+        "school_holiday": 1.2503198,
+        "event_day": 1.1918614,
+        "seasonal_event": 1.5731349
+      },
+      "vif_temperature_full_h1_model": 3.2907242,
+      "left_out_constant": []
+    },
+    "h1": {
+      "garage_hours": 71677,
+      "garages": 97,
+      "dates": 50,
+      "controls": [
+        "public_holiday",
+        "school_holiday",
+        "event_hour"
+      ],
+      "constant_feed_garages": {
+        "limit_95": [
+          "sg:25"
+        ],
+        "limit_90": [
+          "sg:25",
+          "bs:rebgasse"
+        ]
+      },
+      "r2_model_0": 0.39492008,
+      "r2_model_t": 0.62984369,
+      "r2_model_w": 0.3971418,
+      "r2_model_tw": 0.62999498,
+      "delta_r2_time_alone": 0.23492361,
+      "delta_r2_weather_alone": 0.0022217123,
+      "delta_r2_time_after_weather": 0.23285318,
+      "delta_r2_weather_after_time": 0.00015128806,
+      "factor_alone": 105.73989,
+      "factor_after_other_block": 1539.1379,
+      "rule_minimum_factor": 5,
+      "verdict": "supported",
+      "wald_by_date": {
+        "time_alone": {
+          "restrictions": 41,
+          "rank": 38,
+          "f": null,
+          "p_clustered": null
+        },
+        "weather_alone": {
+          "restrictions": 2,
+          "rank": 2,
+          "f": 3.2400749,
+          "p_clustered": 0.047690532
+        },
+        "time_after_weather": {
+          "restrictions": 41,
+          "rank": 39,
+          "f": null,
+          "p_clustered": null
+        },
+        "weather_after_time": {
+          "restrictions": 2,
+          "rank": 2,
+          "f": 1.3676931,
+          "p_clustered": 0.26424418
+        }
+      },
+      "sensitivity": {
+        "main": {
+          "label": "Main model",
+          "n": 71677,
+          "controls": [
+            "public_holiday",
+            "school_holiday",
+            "event_hour"
+          ],
+          "time_alone": 0.23492361,
+          "weather_alone": 0.0022217123,
+          "time_after_weather": 0.23285318,
+          "weather_after_time": 0.00015128806,
+          "verdict": "supported"
+        },
+        "no_calendar_controls": {
+          "label": "No calendar controls",
+          "n": 71677,
+          "controls": [],
+          "time_alone": 0.23548872,
+          "weather_alone": 0.0027116844,
+          "time_after_weather": 0.23291253,
+          "weather_after_time": 0.00013549155,
+          "verdict": "supported"
+        },
+        "without_public_and_school_holidays": {
+          "label": "Without public and school holidays",
+          "n": 67184,
+          "controls": [
+            "event_hour"
+          ],
+          "time_alone": 0.23585299,
+          "weather_alone": 0.0016847557,
+          "time_after_weather": 0.23427041,
+          "weather_after_time": 0.00010217518,
+          "verdict": "supported"
+        },
+        "time_block_without_week": {
+          "label": "Time block without calendar week",
+          "n": 71677,
+          "controls": [
+            "public_holiday",
+            "school_holiday",
+            "event_hour"
+          ],
+          "time_alone": 0.23047983,
+          "weather_alone": 0.0022217123,
+          "time_after_weather": 0.23038361,
+          "weather_after_time": 0.0021254963,
+          "verdict": "supported"
+        },
+        "alternative_event_column": {
+          "label": "Alternative event column",
+          "n": 71677,
+          "controls": [
+            "public_holiday",
+            "school_holiday",
+            "event_hour_alt"
+          ],
+          "time_alone": 0.23502151,
+          "weather_alone": 0.002267396,
+          "time_after_weather": 0.23290806,
+          "weather_after_time": 0.00015395143,
+          "verdict": "supported"
+        },
+        "seasonal_event_added": {
+          "label": "Seasonal events added",
+          "n": 71677,
+          "controls": [
+            "public_holiday",
+            "school_holiday",
+            "event_hour",
+            "seasonal_event"
+          ],
+          "time_alone": 0.2312377,
+          "weather_alone": 0.0071640246,
+          "time_after_weather": 0.22421696,
+          "weather_after_time": 0.00014328282,
+          "verdict": "supported"
+        },
+        "fair_as_seasonal_event": {
+          "label": "Fair as seasonal event",
+          "n": 71677,
+          "controls": [
+            "public_holiday",
+            "school_holiday",
+            "event_hour_alt",
+            "seasonal_event_alt"
+          ],
+          "time_alone": 0.23187997,
+          "weather_alone": 0.00634261,
+          "time_after_weather": 0.22567807,
+          "weather_after_time": 0.00014070201,
+          "verdict": "supported"
+        },
+        "without_constant_feed_95": {
+          "label": "Without constant feed (95%)",
+          "n": 70950,
+          "controls": [
+            "public_holiday",
+            "school_holiday",
+            "event_hour"
+          ],
+          "time_alone": 0.24068681,
+          "weather_alone": 0.0022795407,
+          "time_after_weather": 0.23856403,
+          "weather_after_time": 0.0001567617,
+          "verdict": "supported"
+        },
+        "without_constant_feed_90": {
+          "label": "Without constant feed (90%)",
+          "n": 70215,
+          "controls": [
+            "public_holiday",
+            "school_holiday",
+            "event_hour"
+          ],
+          "time_alone": 0.2487383,
+          "weather_alone": 0.0025041933,
+          "time_after_weather": 0.246401,
+          "weather_after_time": 0.00016689619,
+          "verdict": "supported"
+        }
+      },
+      "holdout": {
+        "random_days": {
+          "train_days": 40,
+          "test_days": 10,
+          "test_rows": 14168,
+          "first_test_day": "2026-11-11",
+          "last_test_day": "2026-12-22",
+          "calendar_week_in_model": true,
+          "controls": [
+            "public_holiday",
+            "school_holiday",
+            "event_hour"
+          ],
+          "models": {
+            "garage_mean_only": {
+              "r2": 0.44124002,
+              "rmse_pp": 20.527433,
+              "mae_pp": 16.136537,
+              "gain_over_benchmark": 0.0
+            },
+            "ols_0": {
+              "r2": 0.43804911,
+              "rmse_pp": 20.585963,
+              "mae_pp": 16.198338,
+              "gain_over_benchmark": -0.0057106998
+            },
+            "ols_t": {
+              "r2": 0.65525017,
+              "rmse_pp": 16.124046,
+              "mae_pp": 12.502359,
+              "gain_over_benchmark": 0.38300909
+            },
+            "ols_w": {
+              "r2": 0.43064848,
+              "rmse_pp": 20.721073,
+              "mae_pp": 16.335157,
+              "gain_over_benchmark": -0.018955432
+            },
+            "ols_tw": {
+              "r2": 0.65506432,
+              "rmse_pp": 16.128391,
+              "mae_pp": 12.506205,
+              "gain_over_benchmark": 0.38267649
+            },
+            "forest": {
+              "r2": 0.2225189,
+              "rmse_pp": 24.214021,
+              "mae_pp": 19.901963,
+              "gain_over_benchmark": -0.3914402
+            },
+            "forest_garage_mean": {
+              "r2": 0.7718649,
+              "rmse_pp": 13.116503,
+              "mae_pp": 9.5462392,
+              "gain_over_benchmark": 0.59171182
+            }
+          }
+        },
+        "last_days": {
+          "train_days": 40,
+          "test_days": 10,
+          "test_rows": 14392,
+          "first_test_day": "2026-12-12",
+          "last_test_day": "2026-12-23",
+          "calendar_week_in_model": false,
+          "controls": [
+            "public_holiday",
+            "event_hour"
+          ],
+          "models": {
+            "garage_mean_only": {
+              "r2": 0.36854399,
+              "rmse_pp": 23.271431,
+              "mae_pp": 18.609109,
+              "gain_over_benchmark": 0.0
+            },
+            "ols_0": {
+              "r2": 0.36887448,
+              "rmse_pp": 23.26534,
+              "mae_pp": 18.621214,
+              "gain_over_benchmark": 0.00052338391
+            },
+            "ols_t": {
+              "r2": 0.59298893,
+              "rmse_pp": 18.683346,
+              "mae_pp": 14.842547,
+              "gain_over_benchmark": 0.35544035
+            },
+            "ols_w": {
+              "r2": 0.37418841,
+              "rmse_pp": 23.167189,
+              "mae_pp": 18.528917,
+              "gain_over_benchmark": 0.0089387356
+            },
+            "ols_tw": {
+              "r2": 0.59112616,
+              "rmse_pp": 18.726051,
+              "mae_pp": 14.896733,
+              "gain_over_benchmark": 0.35249039
+            },
+            "forest": {
+              "r2": 0.22012444,
+              "rmse_pp": 25.862124,
+              "mae_pp": 21.605515,
+              "gain_over_benchmark": -0.23504337
+            },
+            "forest_garage_mean": {
+              "r2": 0.69757074,
+              "rmse_pp": 16.105101,
+              "mae_pp": 12.185411,
+              "gain_over_benchmark": 0.52106044
+            }
+          }
+        }
+      },
+      "time_predicts_well_on_last_days": true,
+      "forest_permutation_importance_r2": {
+        "event_hour": -0.00023603486,
+        "hour": 0.44777609,
+        "public_holiday": 0.0,
+        "rain": 1.0051741e-05,
+        "saturday": 0.0,
+        "school_holiday": 3.8087413e-06,
+        "temperature": 0.0027616034,
+        "week": 0.0028286327,
+        "weekday": 0.03471553
+      }
+    },
+    "h2": {
+      "garage_days": 4787,
+      "garages": 97,
+      "city_days": 297,
+      "centre_garages": 63,
+      "periphery_garages": 34,
+      "constant_feed_garages": {
+        "limit_95": [
+          "sg:25"
+        ],
+        "limit_90": [
+          "sg:25",
+          "bs:rebgasse"
+        ]
+      },
+      "rainy_days_by_city": {
+        "be": 10,
+        "bs": 10,
+        "lu": 9,
+        "sg": 10,
+        "wi": 11,
+        "zh": 12
+      },
+      "dry_days_by_city": {
+        "be": 40,
+        "bs": 40,
+        "lu": 40,
+        "sg": 39,
+        "wi": 38,
+        "zh": 38
+      },
+      "missing_rain_days_by_city": {
+        "be": 0,
+        "bs": 0,
+        "lu": 1,
+        "sg": 1,
+        "wi": 1,
+        "zh": 0
+      },
+      "controls": [
+        "public_holiday",
+        "school_holiday",
+        "event_day"
+      ],
+      "centre_effect_pp": -2.5616084,
+      "periphery_effect_pp": 0.40120931,
+      "type_gap_pp": -2.9628177,
+      "type_gap_ci_low_pp": -5.8477977,
+      "type_gap_ci_high_pp": -0.07783773,
+      "p_type_clustered": 0.044168468,
+      "p_city_clustered": 0.1638226,
+      "verdict": "not supported",
+      "effects": [
+        {
+          "outcome": "Mean occupancy",
+          "label": "Centre",
+          "effect_pp": -2.5616084,
+          "ci_low_pp": -3.7543202,
+          "ci_high_pp": -1.3688966,
+          "p_clustered": 3.1621949e-05
+        },
+        {
+          "outcome": "Mean occupancy",
+          "label": "Periphery",
+          "effect_pp": 0.40120931,
+          "ci_low_pp": -2.2627342,
+          "ci_high_pp": 3.0651529,
+          "p_clustered": 0.76713496
+        },
+        {
+          "outcome": "Mean occupancy",
+          "label": "Centre − periphery",
+          "effect_pp": -2.9628177,
+          "ci_low_pp": -5.8477977,
+          "ci_high_pp": -0.07783773,
+          "p_clustered": 0.044168468
+        },
+        {
+          "outcome": "Mean occupancy",
+          "label": "Bern",
+          "effect_pp": 0.14223617,
+          "ci_low_pp": -1.9785627,
+          "ci_high_pp": 2.2630351,
+          "p_clustered": 0.89508259
+        },
+        {
+          "outcome": "Mean occupancy",
+          "label": "Basel",
+          "effect_pp": -2.9652337,
+          "ci_low_pp": -5.953745,
+          "ci_high_pp": 0.023277601,
+          "p_clustered": 0.051799608
+        },
+        {
+          "outcome": "Mean occupancy",
+          "label": "Lucerne",
+          "effect_pp": 0.4680315,
+          "ci_low_pp": -1.6989957,
+          "ci_high_pp": 2.6350587,
+          "p_clustered": 0.67111035
+        },
+        {
+          "outcome": "Mean occupancy",
+          "label": "St. Gallen",
+          "effect_pp": -0.63897805,
+          "ci_low_pp": -3.4920877,
+          "ci_high_pp": 2.2141316,
+          "p_clustered": 0.65971379
+        },
+        {
+          "outcome": "Mean occupancy",
+          "label": "Winterthur",
+          "effect_pp": -1.1763236,
+          "ci_low_pp": -3.6698755,
+          "ci_high_pp": 1.3172282,
+          "p_clustered": 0.35395573
+        },
+        {
+          "outcome": "Mean occupancy",
+          "label": "Zurich",
+          "effect_pp": -2.3109296,
+          "ci_low_pp": -3.9964462,
+          "ci_high_pp": -0.62541291,
+          "p_clustered": 0.0073708074
+        },
+        {
+          "outcome": "Full hours ≥95%",
+          "label": "Centre",
+          "effect_pp": -3.1338189,
+          "ci_low_pp": -5.3358209,
+          "ci_high_pp": -0.93181693,
+          "p_clustered": 0.0054330257
+        },
+        {
+          "outcome": "Full hours ≥95%",
+          "label": "Periphery",
+          "effect_pp": 0.81132227,
+          "ci_low_pp": -3.2580292,
+          "ci_high_pp": 4.8806738,
+          "p_clustered": 0.69506732
+        },
+        {
+          "outcome": "Full hours ≥95%",
+          "label": "Centre − periphery",
+          "effect_pp": -3.9451412,
+          "ci_low_pp": -8.9295088,
+          "ci_high_pp": 1.0392264,
+          "p_clustered": 0.12037618
+        },
+        {
+          "outcome": "Full hours ≥90%",
+          "label": "Centre",
+          "effect_pp": -3.8357339,
+          "ci_low_pp": -6.0817059,
+          "ci_high_pp": -1.5897619,
+          "p_clustered": 0.00087849194
+        },
+        {
+          "outcome": "Full hours ≥90%",
+          "label": "Periphery",
+          "effect_pp": 0.75732686,
+          "ci_low_pp": -3.6058217,
+          "ci_high_pp": 5.1204754,
+          "p_clustered": 0.73289848
+        },
+        {
+          "outcome": "Full hours ≥90%",
+          "label": "Centre − periphery",
+          "effect_pp": -4.5930608,
+          "ci_low_pp": -9.5438044,
+          "ci_high_pp": 0.35768289,
+          "p_clustered": 0.068883978
+        }
+      ],
+      "joint_tests": [
+        {
+          "outcome": "Mean occupancy",
+          "terms": "Rain × garage type",
+          "p_naive": 0.0032926667,
+          "f_clustered": 4.0848788,
+          "p_clustered": 0.044168468
+        },
+        {
+          "outcome": "Mean occupancy",
+          "terms": "Rain × city",
+          "p_naive": 0.19269189,
+          "f_clustered": 1.5860158,
+          "p_clustered": 0.1638226
+        },
+        {
+          "outcome": "Full hours ≥95%",
+          "terms": "Rain × garage type",
+          "p_naive": 0.01833446,
+          "f_clustered": 2.4263861,
+          "p_clustered": 0.12037618
+        },
+        {
+          "outcome": "Full hours ≥95%",
+          "terms": "Rain × city",
+          "p_naive": 0.76928739,
+          "f_clustered": 0.61904362,
+          "p_clustered": 0.68538751
+        },
+        {
+          "outcome": "Full hours ≥90%",
+          "terms": "Rain × garage type",
+          "p_naive": 0.014409838,
+          "f_clustered": 3.3336379,
+          "p_clustered": 0.068883978
+        },
+        {
+          "outcome": "Full hours ≥90%",
+          "terms": "Rain × city",
+          "p_naive": 0.77963063,
+          "f_clustered": 0.63699645,
+          "p_clustered": 0.67164606
+        }
+      ],
+      "observed_full_hours_pct": {
+        "95": 21.13473,
+        "90": 27.184718
+      },
+      "location_sensitivity": [
+        {
+          "definition": "750 m",
+          "centre_garages": 54,
+          "periphery_garages": 43,
+          "centre_effect_pp": -2.6527398,
+          "periphery_effect_pp": -0.25265612,
+          "gap_pp_or_slope_pp_per_km": -2.4000837,
+          "ci_low": -4.8016977,
+          "ci_high": 0.0015302773,
+          "p_type_or_distance": 0.050145213,
+          "p_city": 0.13704231
+        },
+        {
+          "definition": "1,000 m",
+          "centre_garages": 63,
+          "periphery_garages": 34,
+          "centre_effect_pp": -2.5616084,
+          "periphery_effect_pp": 0.40120931,
+          "gap_pp_or_slope_pp_per_km": -2.9628177,
+          "ci_low": -5.8477977,
+          "ci_high": -0.07783773,
+          "p_type_or_distance": 0.044168468,
+          "p_city": 0.1638226
+        },
+        {
+          "definition": "1,250 m",
+          "centre_garages": 69,
+          "periphery_garages": 28,
+          "centre_effect_pp": -2.4920098,
+          "periphery_effect_pp": 0.986568,
+          "gap_pp_or_slope_pp_per_km": -3.4785778,
+          "ci_low": -6.8641865,
+          "ci_high": -0.092969074,
+          "p_type_or_distance": 0.044070233,
+          "p_city": 0.13103591
+        },
+        {
+          "definition": "Distance (per km)",
+          "centre_garages": null,
+          "periphery_garages": null,
+          "centre_effect_pp": null,
+          "periphery_effect_pp": null,
+          "gap_pp_or_slope_pp_per_km": 1.1223867,
+          "ci_low": -0.1805832,
+          "ci_high": 2.4253565,
+          "p_type_or_distance": 0.091078242,
+          "p_city": 0.091511044
+        }
+      ],
+      "sensitivity": {
+        "main": {
+          "label": "Main model",
+          "garage_days": 4787,
+          "city_days": 297,
+          "controls": [
+            "public_holiday",
+            "school_holiday",
+            "event_day"
+          ],
+          "centre_effect_pp": -2.5616084,
+          "periphery_effect_pp": 0.40120931,
+          "type_gap_pp": -2.9628177,
+          "type_gap_ci_low_pp": -5.8477977,
+          "type_gap_ci_high_pp": -0.07783773,
+          "p_type_clustered": 0.044168468,
+          "p_city_clustered": 0.1638226,
+          "verdict": "not supported"
+        },
+        "no_calendar_controls": {
+          "label": "No calendar controls",
+          "garage_days": 4787,
+          "city_days": 297,
+          "controls": [],
+          "centre_effect_pp": -2.5185862,
+          "periphery_effect_pp": 0.44370659,
+          "type_gap_pp": -2.9622928,
+          "type_gap_ci_low_pp": -5.8463143,
+          "type_gap_ci_high_pp": -0.078271276,
+          "p_type_clustered": 0.044135829,
+          "p_city_clustered": 0.076389579,
+          "verdict": "not supported"
+        },
+        "without_public_and_school_holidays": {
+          "label": "Without public and school holidays",
+          "garage_days": 4487,
+          "city_days": 279,
+          "controls": [
+            "event_day"
+          ],
+          "centre_effect_pp": -2.6387405,
+          "periphery_effect_pp": 1.1076548,
+          "type_gap_pp": -3.7463954,
+          "type_gap_ci_low_pp": -6.4403734,
+          "type_gap_ci_high_pp": -1.0524173,
+          "p_type_clustered": 0.0065890773,
+          "p_city_clustered": 0.14708791,
+          "verdict": "not supported"
+        },
+        "autumn_window": {
+          "label": "Autumn window",
+          "garage_days": 2665,
+          "city_days": 165,
+          "controls": [
+            "event_day"
+          ],
+          "centre_effect_pp": -1.5165425,
+          "periphery_effect_pp": 2.4039333,
+          "type_gap_pp": -3.9204758,
+          "type_gap_ci_low_pp": -6.480463,
+          "type_gap_ci_high_pp": -1.3604886,
+          "p_type_clustered": 0.0028971737,
+          "p_city_clustered": 0.66084909,
+          "verdict": "not supported"
+        },
+        "alternative_event_column": {
+          "label": "Alternative event column",
+          "garage_days": 4787,
+          "city_days": 297,
+          "controls": [
+            "public_holiday",
+            "school_holiday",
+            "event_day_alt"
+          ],
+          "centre_effect_pp": -2.5700107,
+          "periphery_effect_pp": 0.39275547,
+          "type_gap_pp": -2.9627662,
+          "type_gap_ci_low_pp": -5.84771,
+          "type_gap_ci_high_pp": -0.077822452,
+          "p_type_clustered": 0.044169484,
+          "p_city_clustered": 0.1527396,
+          "verdict": "not supported"
+        },
+        "seasonal_event_added": {
+          "label": "Seasonal events added",
+          "garage_days": 4787,
+          "city_days": 297,
+          "controls": [
+            "public_holiday",
+            "school_holiday",
+            "event_day",
+            "seasonal_event"
+          ],
+          "centre_effect_pp": -2.473298,
+          "periphery_effect_pp": 0.48965242,
+          "type_gap_pp": -2.9629504,
+          "type_gap_ci_low_pp": -5.8485385,
+          "type_gap_ci_high_pp": -0.077362351,
+          "p_type_clustered": 0.04420341,
+          "p_city_clustered": 0.15330046,
+          "verdict": "not supported"
+        },
+        "fair_as_seasonal_event": {
+          "label": "Fair as seasonal event",
+          "garage_days": 4787,
+          "city_days": 297,
+          "controls": [
+            "public_holiday",
+            "school_holiday",
+            "event_day_alt",
+            "seasonal_event_alt"
+          ],
+          "centre_effect_pp": -2.479202,
+          "periphery_effect_pp": 0.48350919,
+          "type_gap_pp": -2.9627112,
+          "type_gap_ci_low_pp": -5.8481753,
+          "type_gap_ci_high_pp": -0.077247201,
+          "p_type_clustered": 0.044211359,
+          "p_city_clustered": 0.16912781,
+          "verdict": "not supported"
+        },
+        "without_constant_feed_95": {
+          "label": "Without constant feed (95%)",
+          "garage_days": 4738,
+          "city_days": 297,
+          "controls": [
+            "public_holiday",
+            "school_holiday",
+            "event_day"
+          ],
+          "centre_effect_pp": -2.5706081,
+          "periphery_effect_pp": 0.4672201,
+          "type_gap_pp": -3.0378282,
+          "type_gap_ci_low_pp": -6.0835571,
+          "type_gap_ci_high_pp": 0.007900714,
+          "p_type_clustered": 0.050593393,
+          "p_city_clustered": 0.16921357,
+          "verdict": "not supported"
+        },
+        "without_constant_feed_90": {
+          "label": "Without constant feed (90%)",
+          "garage_days": 4688,
+          "city_days": 297,
+          "controls": [
+            "public_holiday",
+            "school_holiday",
+            "event_day"
+          ],
+          "centre_effect_pp": -2.7172924,
+          "periphery_effect_pp": 0.47914044,
+          "type_gap_pp": -3.1964328,
+          "type_gap_ci_low_pp": -6.2727858,
+          "type_gap_ci_high_pp": -0.12007979,
+          "p_type_clustered": 0.041756025,
+          "p_city_clustered": 0.13432662,
+          "verdict": "not supported"
+        }
+      }
+    }
+  },
+  "08": {
+    "full_hours_pct": {
+      "threshold_95": 15.08043,
+      "threshold_90": 19.26721
+    },
+    "full_hours_pct_by_city_threshold_95": {
+      "be": 18.653475,
+      "bs": 19.804878,
+      "lu": 13.368889,
+      "sg": 15.801424,
+      "wi": 8.0680744,
+      "zh": 15.122516
+    },
+    "calendar_city_days": {
+      "public_holiday": 3,
+      "school_holiday": 20,
+      "event_hour": 86
+    },
+    "splits": {
+      "random_days": {
+        "train_days": 46,
+        "test_days": 12,
+        "train_rows": 57174,
+        "test_rows": 14754,
+        "first_test_day": "2026-10-27",
+        "last_test_day": "2026-12-18",
+        "features_left_out": []
+      },
+      "last_days": {
+        "train_days": 46,
+        "test_days": 12,
+        "train_rows": 56983,
+        "test_rows": 14945,
+        "first_test_day": "2026-12-12",
+        "last_test_day": "2026-12-23",
+        "features_left_out": [
+          "school_holiday"
+        ]
+      }
+    },
+    "random_days": {
+      "threshold_95": {
+        "baseline": {
+          "accuracy": 0.91527721,
+          "precision": 0.71672355,
+          "recall": 0.68723703,
+          "f1": 0.70167064,
+          "auc": 0.93638993,
+          "true_positive": 1470,
+          "false_positive": 581,
+          "false_negative": 669,
+          "true_negative": 12034
+        },
+        "tree": {
+          "accuracy": 0.92313949,
+          "precision": 0.78056951,
+          "recall": 0.65357644,
+          "f1": 0.71145038,
+          "auc": 0.93580968,
+          "true_positive": 1398,
+          "false_positive": 393,
+          "false_negative": 741,
+          "true_negative": 12222
+        },
+        "forest": {
+          "accuracy": 0.92286837,
+          "precision": 0.78389109,
+          "recall": 0.64609631,
+          "f1": 0.70835469,
+          "auc": 0.94620938,
+          "true_positive": 1382,
+          "false_positive": 381,
+          "false_negative": 757,
+          "true_negative": 12234
+        }
+      },
+      "threshold_90": {
+        "baseline": {
+          "accuracy": 0.90172157,
+          "precision": 0.72996707,
+          "recall": 0.7369782,
+          "f1": 0.73345588,
+          "auc": 0.93464368,
+          "true_positive": 1995,
+          "false_positive": 738,
+          "false_negative": 712,
+          "true_negative": 11309
+        },
+        "tree": {
+          "accuracy": 0.91087163,
+          "precision": 0.80287206,
+          "recall": 0.68156631,
+          "f1": 0.73726274,
+          "auc": 0.93864975,
+          "true_positive": 1845,
+          "false_positive": 453,
+          "false_negative": 862,
+          "true_negative": 11594
+        },
+        "forest": {
+          "accuracy": 0.91161719,
+          "precision": 0.79388354,
+          "recall": 0.70003694,
+          "f1": 0.74401256,
+          "auc": 0.94612506,
+          "true_positive": 1895,
+          "false_positive": 492,
+          "false_negative": 812,
+          "true_negative": 11555
+        }
+      }
+    },
+    "last_days": {
+      "threshold_95": {
+        "baseline": {
+          "accuracy": 0.89447976,
+          "precision": 0.82038835,
+          "recall": 0.55009042,
+          "f1": 0.65858411,
+          "auc": 0.91857412,
+          "true_positive": 1521,
+          "false_positive": 333,
+          "false_negative": 1244,
+          "true_negative": 11847
+        },
+        "tree": {
+          "accuracy": 0.88825694,
+          "precision": 0.83733826,
+          "recall": 0.4915009,
+          "f1": 0.61941659,
+          "auc": 0.91698358,
+          "true_positive": 1359,
+          "false_positive": 264,
+          "false_negative": 1406,
+          "true_negative": 11916
+        },
+        "forest": {
+          "accuracy": 0.88972901,
+          "precision": 0.85192187,
+          "recall": 0.48896926,
+          "f1": 0.62132353,
+          "auc": 0.92130505,
+          "true_positive": 1352,
+          "false_positive": 235,
+          "false_negative": 1413,
+          "true_negative": 11945
+        }
+      },
+      "threshold_90": {
+        "baseline": {
+          "accuracy": 0.87735028,
+          "precision": 0.81269968,
+          "recall": 0.5987055,
+          "f1": 0.68947993,
+          "auc": 0.91323761,
+          "true_positive": 2035,
+          "false_positive": 469,
+          "false_negative": 1364,
+          "true_negative": 11077
+        },
+        "tree": {
+          "accuracy": 0.87380395,
+          "precision": 0.83817613,
+          "recall": 0.55163283,
+          "f1": 0.66536551,
+          "auc": 0.91112439,
+          "true_positive": 1875,
+          "false_positive": 362,
+          "false_negative": 1524,
+          "true_negative": 11184
+        },
+        "forest": {
+          "accuracy": 0.86644363,
+          "precision": 0.81842941,
+          "recall": 0.53045013,
+          "f1": 0.64369868,
+          "auc": 0.91621945,
+          "true_positive": 1803,
+          "false_positive": 400,
+          "false_negative": 1596,
+          "true_negative": 11146
+        }
+      }
+    },
+    "random_days_threshold_95_without_calendar_features": {
+      "baseline": {
+        "accuracy": 0.91527721,
+        "precision": 0.71672355,
+        "recall": 0.68723703,
+        "f1": 0.70167064,
+        "auc": 0.93638993,
+        "true_positive": 1470,
+        "false_positive": 581,
+        "false_negative": 669,
+        "true_negative": 12034
+      },
+      "tree": {
+        "accuracy": 0.92313949,
+        "precision": 0.78056951,
+        "recall": 0.65357644,
+        "f1": 0.71145038,
+        "auc": 0.93582845,
+        "true_positive": 1398,
+        "false_positive": 393,
+        "false_negative": 741,
+        "true_negative": 12222
+      },
+      "forest": {
+        "accuracy": 0.92374949,
+        "precision": 0.78451178,
+        "recall": 0.65357644,
+        "f1": 0.7130834,
+        "auc": 0.94381269,
+        "true_positive": 1398,
+        "false_positive": 384,
+        "false_negative": 741,
+        "true_negative": 12231
+      }
+    },
+    "verdict": "not better than the baseline",
+    "models_that_beat_the_baseline": {
+      "tree": [],
+      "forest": []
+    },
+    "rule_minimum_margin": 0.01
+  },
+  "09": {
+    "usable_garages": 97,
+    "clustered_garages": 96,
+    "public_holiday_city_days_left_out": 1,
+    "chosen_k": 2,
+    "silhouette": 0.2918558,
+    "silhouette_by_k": {
+      "2": 0.2918558,
+      "3": 0.26539979,
+      "4": 0.26735932,
+      "5": 0.25233446,
+      "6": 0.24561655,
+      "7": 0.23706763,
+      "8": 0.23531105
+    },
+    "inertia_by_k": {
+      "1": 123.27254,
+      "2": 92.166537,
+      "3": 69.865296,
+      "4": 56.030652,
+      "5": 48.09767,
+      "6": 43.271921,
+      "7": 39.559031,
+      "8": 37.086184
+    },
+    "clusters": {
+      "All-day demand": {
+        "garages": 72,
+        "saturday_ratio": 1.0785024,
+        "evening_share": 0.93231907,
+        "morning_share": 0.60130008
+      },
+      "Commuter (weekday)": {
+        "garages": 24,
+        "saturday_ratio": 0.72289051,
+        "evening_share": 0.55938429,
+        "morning_share": 0.67001204
+      }
+    },
+    "clusters_by_city": {
+      "All-day demand": {
+        "Zurich": 25,
+        "Winterthur": 8,
+        "St. Gallen": 7,
+        "Basel": 8,
+        "Bern": 10,
+        "Lucerne": 14,
+        "Total": 72
+      },
+      "Commuter (weekday)": {
+        "Zurich": 6,
+        "Winterthur": 5,
+        "St. Gallen": 6,
+        "Basel": 5,
+        "Bern": 1,
+        "Lucerne": 1,
+        "Total": 24
+      },
+      "Unclassified": {
+        "Zurich": 0,
+        "Winterthur": 0,
+        "St. Gallen": 0,
+        "Basel": 1,
+        "Bern": 0,
+        "Lucerne": 0,
+        "Total": 1
+      }
+    },
+    "other_solutions": {
+      "k_3": {
+        "All-day demand": {
+          "garages": 49,
+          "saturday_ratio": 1.0262818,
+          "evening_share": 0.87972206,
+          "morning_share": 0.62856387
+        },
+        "Shopping & evening": {
+          "garages": 27,
+          "saturday_ratio": 1.2303704,
+          "evening_share": 1.0274911,
+          "morning_share": 0.5159945
+        },
+        "Commuter (weekday)": {
+          "garages": 20,
+          "saturday_ratio": 0.6619635,
+          "evening_share": 0.53162292,
+          "morning_share": 0.69179035
+        }
+      },
+      "k_4": {
+        "All-day demand, earlier start": {
+          "garages": 13,
+          "saturday_ratio": 0.92652634,
+          "evening_share": 1.0215886,
+          "morning_share": 0.8589225
+        },
+        "All-day demand, later start": {
+          "garages": 42,
+          "saturday_ratio": 1.0722965,
+          "evening_share": 0.7767191,
+          "morning_share": 0.53479582
+        },
+        "Shopping & evening": {
+          "garages": 26,
+          "saturday_ratio": 1.2442941,
+          "evening_share": 1.0485073,
+          "morning_share": 0.51896337
+        },
+        "Commuter (weekday)": {
+          "garages": 15,
+          "saturday_ratio": 0.52277267,
+          "evening_share": 0.57751716,
+          "morning_share": 0.74368288
+        }
+      }
+    },
+    "chi_squared": {
+      "statistic": 4.9184061,
+      "df": 1,
+      "p": 0.026572021,
+      "smallest_expected_count": 8.5,
+      "p_permutation": null,
+      "p_fisher_2x2": 0.046979661,
+      "other_k": {
+        "k_3": {
+          "p": 0.11984442,
+          "smallest_expected_count": 7.0833333
+        },
+        "k_4": {
+          "p": 0.0085650736,
+          "smallest_expected_count": 4.6041667
+        }
+      },
+      "counts": {
+        "All-day demand": {
+          "centre": 51,
+          "periphery": 21
+        },
+        "Commuter (weekday)": {
+          "centre": 11,
+          "periphery": 13
+        }
+      }
+    },
+    "including_public_holidays": {
+      "chosen_k": 2,
+      "silhouette": 0.29215076,
+      "garages_changing_cluster": 0,
+      "garages_compared": 96,
+      "adjusted_rand_index": 1.0,
+      "clusters": {
+        "All-day demand": {
+          "garages": 72,
+          "saturday_ratio": 1.0789804,
+          "evening_share": 0.93216576,
+          "morning_share": 0.60065703
+        },
+        "Commuter (weekday)": {
+          "garages": 24,
+          "saturday_ratio": 0.72308191,
+          "evening_share": 0.55941761,
+          "morning_share": 0.67001634
+        }
+      }
+    }
+  },
+  "10": {
+    "measurements_raw": 603957,
+    "measurements_usable": 527399,
+    "usable_share_pct": 87.323932,
+    "usable_share_by_city_pct": {
+      "Bern": {
+        "usable_pct": 91.6,
+        "mean_occupancy_pct": 40.5
+      },
+      "Basel": {
+        "usable_pct": 79.1,
+        "mean_occupancy_pct": 45.2
+      },
+      "Lucerne": {
+        "usable_pct": 92.6,
+        "mean_occupancy_pct": 44.2
+      },
+      "St. Gallen": {
+        "usable_pct": 90.0,
+        "mean_occupancy_pct": 39.9
+      },
+      "Winterthur": {
+        "usable_pct": 96.9,
+        "mean_occupancy_pct": 35.0
+      },
+      "Zurich": {
+        "usable_pct": 83.0,
+        "mean_occupancy_pct": 43.3
+      }
+    },
+    "rain_by_city": {
+      "Bern": {
+        "rainy_days": 10,
+        "dry_days": 40,
+        "days_with_incomplete_weather": 0,
+        "rainy_occupancy_pct": 66.8,
+        "dry_occupancy_pct": 66.6
+      },
+      "Basel": {
+        "rainy_days": 10,
+        "dry_days": 40,
+        "days_with_incomplete_weather": 0,
+        "rainy_occupancy_pct": 67.7,
+        "dry_occupancy_pct": 71.1
+      },
+      "Lucerne": {
+        "rainy_days": 9,
+        "dry_days": 39,
+        "days_with_incomplete_weather": 1,
+        "rainy_occupancy_pct": 69.3,
+        "dry_occupancy_pct": 68.5
+      },
+      "St. Gallen": {
+        "rainy_days": 10,
+        "dry_days": 39,
+        "days_with_incomplete_weather": 1,
+        "rainy_occupancy_pct": 68.6,
+        "dry_occupancy_pct": 70.2
+      },
+      "Winterthur": {
+        "rainy_days": 11,
+        "dry_days": 38,
+        "days_with_incomplete_weather": 1,
+        "rainy_occupancy_pct": 60.1,
+        "dry_occupancy_pct": 62.3
+      },
+      "Zurich": {
+        "rainy_days": 12,
+        "dry_days": 38,
+        "days_with_incomplete_weather": 0,
+        "rainy_occupancy_pct": 61.3,
+        "dry_occupancy_pct": 62.7
+      }
+    },
+    "public_holiday_canton_days": 1,
+    "school_holiday_canton_days": 14,
+    "highest_full_hours_garage": "Rebgasse",
+    "highest_full_hours_city": "Basel",
+    "highest_full_hours_pct": 92.9,
+    "events_by_city": {
+      "Bern": {
+        "event_days": 32,
+        "event_saturdays": 6,
+        "other_days": 18,
+        "event_occupancy_pct": 65.9,
+        "other_occupancy_pct": 68.2
+      },
+      "Basel": {
+        "event_days": 12,
+        "event_saturdays": 3,
+        "other_days": 38,
+        "event_occupancy_pct": 69.0,
+        "other_occupancy_pct": 70.8
+      },
+      "Lucerne": {
+        "event_days": 3,
+        "event_saturdays": 1,
+        "other_days": 47,
+        "event_occupancy_pct": 70.0,
+        "other_occupancy_pct": 68.4
+      },
+      "St. Gallen": {
+        "event_days": 3,
+        "event_saturdays": 2,
+        "other_days": 47,
+        "event_occupancy_pct": 68.0,
+        "other_occupancy_pct": 70.0
+      },
+      "Winterthur": {
+        "event_days": 1,
+        "event_saturdays": 1,
+        "other_days": 49,
+        "event_occupancy_pct": 67.4,
+        "other_occupancy_pct": 61.7
+      },
+      "Zurich": {
+        "event_days": 13,
+        "event_saturdays": 5,
+        "other_days": 37,
+        "event_occupancy_pct": 61.1,
+        "other_occupancy_pct": 62.8
+      }
+    },
+    "event_check_against_csv": "equal"
   }
 }

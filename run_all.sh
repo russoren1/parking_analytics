@@ -37,6 +37,9 @@ if ! command -v jupyter >/dev/null; then
     echo "ERROR: jupyter not found. Activate the Python environment first." >&2; exit 1
 fi
 
+# Two threads per numerical library: more threads make the many small models slower, not faster
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-2}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-2}" VECLIB_MAXIMUM_THREADS="${VECLIB_MAXIMUM_THREADS:-2}"
+
 cd "$FOLDER/analysis"
 
 # Start with an empty results file, but keep the old one until all notebooks have finished

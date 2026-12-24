@@ -93,7 +93,7 @@ Keys are paths in `analysis/results_summary.json`. «Centre» and «Periphery» 
 | 14 notes | «All-day demand … stays higher in the evening and on Saturdays» | `09.clusters`: `evening_share` of `All-day demand` and `Commuter (weekday)` | the first value is below 0.8, or the second is 0.8 or higher |
 | 14 notes | «much emptier on Saturdays» (commuter garages) | `09.clusters.Commuter (weekday).saturday_ratio` | the value is above 0.8 |
 | 15 title, box, notes; 17 table, notes | «Our models do not beat the simple baseline» / «not better» | `08.verdict` | the verdict is not `not better than the baseline` |
-| 17 table, notes | «Partly: good ranking, but only about half of the full hours found» | `08.last_days.threshold_95.forest`: `auc`, `recall` | AUC is 0.8 or lower, or recall is not between 0.4 and 0.6 |
+| 17 table, notes | «Partly: good ranking, but only about half of the full hours found on the last 12 days» | `08.last_days.threshold_95.forest`: `auc`, `recall` | AUC is 0.8 or lower, or recall is not between 0.4 and 0.6 |
 | 16, 18 | «H1 and H2 have the same verdict without these two garages» / «we checked our hypotheses without them» | `07.h1.sensitivity.without_constant_feed_90.verdict`, the same key in `07.h2` | one of the two verdicts is different from the main verdict |
 | 15 notes, 26 | «the random forest only …» / «Its warnings are a bit more precise» / «warns less often» | `08.last_days.threshold_95`: `recall` and `precision` of `baseline` and `forest` | the forest has the higher recall or the lower precision |
 | 26 | «Weather does not lower it further.» | `07.h1.holdout.last_days.models`: `rmse_pp` of `ols_t` and `ols_tw` | the model with weather is at least 0.1 pp better |
@@ -113,7 +113,7 @@ Keys are paths in `analysis/results_summary.json`. «Centre» and «Periphery» 
 | 18 | «Listed 159 events with a source» | rows in `events_manual.csv` | you add or delete events |
 | 16, 18, notes | «Two garages sent almost the same value for weeks» / «two garages almost all the time» | `07.h2.constant_feed_garages.limit_90` | the list does not have exactly two garages any more |
 | 18, notes | «One looked like the fullest garage of all» (Rebgasse) | `10.highest_full_hours_garage` | never. It describes what happened during the work |
-| 22 | «Four of ten event pages failed in every run. We added these events by hand.» | log table in Notebook 00, cell [12] | one of these pages works, or another one fails in every run |
+| 22 | «Four of ten event pages failed in every run. We researched events for these venues separately, with AI. Some may be missing.» | log table in Notebook 00, cell [12] | one of these pages works, or another one fails in every run |
 | 21 | «Open: Gemini entry in AI_USAGE.md» | no key | the group has completed the entry |
 | 10, 13, 15, 25, 27 | Alternative texts of the pictures (right click > View Alt Text), for example «The baseline has the highest recall» | same keys as the slide | the picture shows another pattern |
 | 21 to 27 | Cell numbers such as «Notebook 07, cell [9]» | execution numbers in the notebooks | you add or delete code cells |

@@ -343,7 +343,7 @@
   {
    "slide": "conclusions",
    "shape": "Table 0",
-   "text": "Partly: good ranking (AUC {08/last_days/threshold_95/forest/auc|f2}), but only about half of the full hours found; not better than the garage’s history",
+   "text": "Partly: good ranking (AUC {08/last_days/threshold_95/forest/auc|f2}), but only about half of the full hours found on the last {08/splits/last_days/test_days|int} days; not better than the garage’s history",
    "cell": [
     "Bottlenecks",
     "We found"

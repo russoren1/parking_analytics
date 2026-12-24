@@ -551,9 +551,14 @@ def main():
             print("   ", line)
 
     if options.check:
-        wrong = report["changed"] or report["not_found"] or report["missing"]
-        print("The deck does NOT match the results." if wrong else "The deck matches the results.")
-        sys.exit(1 if wrong else 0)
+        # Only wrong numbers, old pictures and missing results are errors. The warnings need a person.
+        if report["changed"] or report["missing"]:
+            print("The deck does NOT match the results.")
+            sys.exit(1)
+        warnings = len(report["not_found"]) + len(report["statements"])
+        print("All numbers match." if not warnings else
+              f"All numbers that were found match. {warnings} warnings: check these sentences by hand.")
+        return
     if not report["changed"]:
         print("Nothing to change, the deck was not saved.")
         return

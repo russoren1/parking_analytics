@@ -69,7 +69,7 @@
   {
    "slide": "flow",
    "shape": "Join result",
-   "text": "{03/events_counted|int} large events count (at least 5,000 visitors per day). Period: {meta/start_date|day} – {meta/last_day|day_year}."
+   "text": "We use {03/events_counted|int} large events (at least 5,000 visitors per day). Period: {meta/start_date|day} – {meta/last_day|day_year}."
   },
   {
    "slide": "flow",
@@ -139,7 +139,7 @@
   {
    "slide": "map",
    "shape": "notes",
-   "text": "The city averages are similar, between {derived/city_min|int} and {derived/city_max|int} percent, so about two thirds full. But the average hides the bottlenecks: in about {04/full_hours_07_20_pct|int} percent of the daytime hours, a garage is full."
+   "text": "The city averages are similar, between {derived/city_min|int} and {derived/city_max|int} percent, so about two thirds full. But the average hides the bottlenecks: on average, a garage is full in about {04/full_hours_07_20_pct|int} percent of its daytime hours."
   },
   {
    "slide": "h1",
@@ -159,7 +159,7 @@
   {
    "slide": "h1",
    "shape": "Text 13",
-   "text": "Error (RMSE, pp) on the last {07/h1/holdout/last_days/test_days|int} days: time vs. garage average"
+   "text": "Error (RMSE, pp), last {07/h1/holdout/last_days/test_days|int} days"
   },
   {
    "slide": "h1",
@@ -343,7 +343,7 @@
   {
    "slide": "conclusions",
    "shape": "Table 0",
-   "text": "Yes (AUC {08/last_days/threshold_95/forest/auc|f2}), but not better than the history of the garage",
+   "text": "Partly: good ranking (AUC {08/last_days/threshold_95/forest/auc|f2}), but only about half of the full hours found; not better than the garage’s history",
    "cell": [
     "Bottlenecks",
     "We found"
@@ -357,7 +357,7 @@
   {
    "slide": "ev_collect",
    "shape": "Proof",
-   "text": "Complete: the collector ran in {00/slots_collected|int} of {00/slots_expected|int} time slots."
+   "text": "Complete (parking): the collector ran in {00/slots_collected|int} of {00/slots_expected|int} time slots."
   },
   {
    "slide": "ev_join",
@@ -643,7 +643,7 @@
   {
    "slide": "ev_models",
    "shape": "Caption 1",
-   "text": "Tab. 10: Prediction of the last {07/h1/holdout/last_days/test_days|int} days (Mon–Sat, 07–21 h). Notebook 07, cell [9]."
+   "text": "Tab. 10: Prediction of the last {07/h1/holdout/last_days/test_days|int} days (Mon–Sat, 07–21 h), time without calendar week. Notebook 07, cell [9]."
   },
   {
    "slide": "ev_models",
@@ -1120,9 +1120,9 @@
    "source": "cells",
    "box": [
     65,
-    274,
+    282,
     410,
-    190
+    182
    ],
    "parts": [
     {
@@ -1485,6 +1485,24 @@
    "slides": [
     "types"
    ],
+   "says": "Notes: all-day demand stays higher in the evening than commuter garages",
+   "if": [
+    [
+     "09/clusters/All-day demand/evening_share",
+     ">=",
+     0.8
+    ],
+    [
+     "09/clusters/Commuter (weekday)/evening_share",
+     "<",
+     0.8
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "types"
+   ],
    "says": "Notes: commuter garages are much emptier on Saturdays",
    "if": [
     [
@@ -1510,16 +1528,24 @@
   },
   {
    "slides": [
-    "predict",
-    "conclusions",
-    "ev_models"
+    "conclusions"
    ],
-   "says": "Full hours are predictable (AUC clearly above 0.5)",
+   "says": "Full hours are partly predictable: good ranking, but only about half of the full hours found",
    "if": [
     [
      "08/last_days/threshold_95/forest/auc",
      ">",
      0.8
+    ],
+    [
+     "08/last_days/threshold_95/forest/recall",
+     ">=",
+     0.4
+    ],
+    [
+     "08/last_days/threshold_95/forest/recall",
+     "<=",
+     0.6
     ]
    ]
   },
@@ -1583,6 +1609,38 @@
      "meta/days",
      "<",
      100
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "limits",
+    "ai"
+   ],
+   "says": "Without the two frozen garages, H1 and H2 have the same verdict",
+   "if": [
+    [
+     "07/h1/sensitivity/without_constant_feed_90/verdict",
+     "==",
+     "supported"
+    ],
+    [
+     "07/h2/sensitivity/without_constant_feed_90/verdict",
+     "==",
+     "not supported"
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "conclusions"
+   ],
+   "says": "Operators: a weather feature adds little",
+   "if": [
+    [
+     "07/h1/verdict",
+     "==",
+     "supported"
     ]
    ]
   }

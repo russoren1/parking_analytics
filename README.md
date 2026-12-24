@@ -128,7 +128,8 @@ parking_analytics/
 ├── docs/
 │   ├── DECISIONS.md                   decisions and their reasons
 │   ├── FINAL_UPDATE.md                steps and texts for the final data
-│   └── OPEN_POINTS.md                 gaps in the data and open work
+│   ├── OPEN_POINTS.md                 gaps in the data and open work
+│   └── QUESTIONS.md                   short answers to likely questions
 │
 ├── presentation/                      the PPTX and PDF stay outside of Git
 │   ├── update_presentation.py         writes new numbers and figures into the deck

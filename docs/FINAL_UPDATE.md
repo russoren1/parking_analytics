@@ -34,8 +34,8 @@ State: 24 December 2026, provisional window 27 October to 23 December 2026. The 
 
 7. **Read the warnings of the script and go through the tables in section 3.** Rewrite the sentences that no longer fit.
 8. **Look at every slide and export the PDF** in PowerPoint (File > Export, format PDF) as `presentation/presentation_group_07.pdf`. The script does not create the PDF.
-9. **Practise once with a clock.** The notes have about 1,800 spoken words, which is about 14 minutes at 130 words per minute. The limit is 15 minutes.
-10. `python presentation/update_presentation.py --check` must end with «The deck matches the results.» Then check `git diff` and commit. The deck and the PDF are not in Git. Upload them to Moodle.
+9. **Practise once with a clock.** The notes have about 1,850 spoken words, which is about 14 minutes at 130 words per minute. The limit is 15 minutes.
+10. `python presentation/update_presentation.py --check` must end with «All numbers match.» or «All numbers that were found match. N warnings: check these sentences by hand.» Only wrong numbers, old pictures and missing results are errors. Warnings do not block, but read each one. Then check `git diff` and commit. The deck and the PDF are not in Git. Upload them to Moodle.
 
 The deck exists only on the computers of the group. Copy it to the other members before you edit it, and work on one copy only.
 
@@ -55,7 +55,15 @@ The script finds slides, shapes and sentences with the list in `presentation/sli
 - **no value in the results:** the key does not exist in `results_summary.json`. Check whether all notebooks ran.
 - **statement no longer fits the results:** the sentence must be rewritten by hand (section 3.1).
 
-If something goes wrong, use the backup `presentation/presentation_group_07_backup_<date>_<time>.pptx`.
+**After you rewrite a sentence**, adapt its entry in `presentation/slide_bindings.json`, so that the warning disappears and the number is still updated next time:
+
+- *The sentence still has a number:* find the old sentence under `texts` and copy your new sentence into `text`. Keep the placeholders in braces, for example `{04/garages_usable|int} garages have usable data`.
+- *The sentence has no number any more:* delete the whole entry from `{` to `}`, with its comma.
+- *A statement has changed*, for example a verdict: under `statements`, change `says` and the condition in `if`, or delete the entry.
+
+Run `--check` again. If you have made a mistake in the file, Python reports the line. Restore the file with `git checkout presentation/slide_bindings.json`.
+
+If something goes wrong with the deck, use the backup `presentation/presentation_group_07_backup_<date>_<time>.pptx`.
 
 ## 3. Sentences that depend on the result or the period
 
@@ -82,12 +90,15 @@ Keys are paths in `analysis/results_summary.json`. «Centre» and «Periphery» 
 | 14 title, text, notes; 17 table, notes; 21 | «two profiles» / «no separate shopping profile» | `09.chosen_k`, `09.clusters` | k is not 2, or a profile has another name |
 | 14 | «The separation is weak» / «The groups overlap» | `09.silhouette` | the value is 0.5 or higher |
 | 14, 27 | «this depends on the number of clusters» / «the chi-squared result is not stable» | `09.chi_squared.p`, `09.chi_squared.other_k.k_3.p` | both p-values are on the same side of 0.05 |
+| 14 notes | «All-day demand … stays higher in the evening and on Saturdays» | `09.clusters`: `evening_share` of `All-day demand` and `Commuter (weekday)` | the first value is below 0.8, or the second is 0.8 or higher |
 | 14 notes | «much emptier on Saturdays» (commuter garages) | `09.clusters.Commuter (weekday).saturday_ratio` | the value is above 0.8 |
 | 15 title, box, notes; 17 table, notes | «Our models do not beat the simple baseline» / «not better» | `08.verdict` | the verdict is not `not better than the baseline` |
-| 17 table, notes | «Full hours are predictable: yes» | `08.last_days.threshold_95.forest.auc` | the value is 0.8 or lower |
+| 17 table, notes | «Partly: good ranking, but only about half of the full hours found» | `08.last_days.threshold_95.forest`: `auc`, `recall` | AUC is 0.8 or lower, or recall is not between 0.4 and 0.6 |
+| 16, 18 | «H1 and H2 have the same verdict without these two garages» / «we checked our hypotheses without them» | `07.h1.sensitivity.without_constant_feed_90.verdict`, the same key in `07.h2` | one of the two verdicts is different from the main verdict |
 | 15 notes, 26 | «the random forest only …» / «Its warnings are a bit more precise» / «warns less often» | `08.last_days.threshold_95`: `recall` and `precision` of `baseline` and `forest` | the forest has the higher recall or the lower precision |
 | 26 | «Weather does not lower it further.» | `07.h1.holdout.last_days.models`: `rmse_pp` of `ols_t` and `ols_tw` | the model with weather is at least 0.1 pp better |
 | 27 | «It got colder over the weeks» | `07.correlation.pairs.week_number__temperature` | r is 0 or higher, or p is 0.05 or higher |
+| 17 use, notes | «Operators: could test prices by hour and weekday. A weather feature adds little.» | `07.h1.verdict` | H1 is no longer supported |
 | 16 table, notes | «One season only» / «few holidays» | `meta.days` | the window has 100 days or more |
 
 ### 3.2 Slides and notes: check by hand, no warning
@@ -98,10 +109,12 @@ Keys are paths in `analysis/results_summary.json`. «Centre» and «Periphery» 
 | 14 text, notes | «In the concept we saw three profiles. More data changed this.» | `09.chosen_k` | k is 3 again |
 | 15 box | «0.92 vs. 0.92» | `08.last_days.threshold_95.baseline.auc`, `…forest.auc` | never by hand. But if one number is clearly higher, explain the difference in the notes |
 | 16 table, notes | «few holidays», «We do not interpret the results for holidays and events» | `03.mon_sat_city_days.public_holiday.all` | the wording can stay with a window up to 27 December: 25 and 26 December add only a few city-days |
-| 17 use | «Operators: set prices by hour and weekday. A weather feature adds little.» | `07.h1.verdict` | H1 is no longer supported |
 | 3 notes; 8 | St. Gallen example; example row Parkhaus Manor, 21 November, 14:00 | `analysis/parking_data_enriched.csv` | only if the cleaning rules change. A longer window does not change the row |
 | 18 | «Listed 159 events with a source» | rows in `events_manual.csv` | you add or delete events |
-| 18, notes | «Two garages with a constant data feed» | `07.h2.constant_feed_garages.limit_90` | never. This describes an error that happened during the work |
+| 16, 18, notes | «Two garages sent almost the same value for weeks» / «two garages almost all the time» | `07.h2.constant_feed_garages.limit_90` | the list does not have exactly two garages any more |
+| 18, notes | «One looked like the fullest garage of all» (Rebgasse) | `10.highest_full_hours_garage` | never. It describes what happened during the work |
+| 22 | «Four of ten event pages failed in every run. We added these events by hand.» | log table in Notebook 00, cell [12] | one of these pages works, or another one fails in every run |
+| 21 | «Open: Gemini entry in AI_USAGE.md» | no key | the group has completed the entry |
 | 10, 13, 15, 25, 27 | Alternative texts of the pictures (right click > View Alt Text), for example «The baseline has the highest recall» | same keys as the slide | the picture shows another pattern |
 | 21 to 27 | Cell numbers such as «Notebook 07, cell [9]» | execution numbers in the notebooks | you add or delete code cells |
 | 21 | «Material on Moodle: Open: upload by the group» | no key | after the upload |

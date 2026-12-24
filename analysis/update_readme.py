@@ -29,6 +29,8 @@ def results_section(r):
     gap = next(row for label, row in effect.items() if label.startswith("Centre −"))
     events, calendar = r["03"]["events_counted_by_city"], r["03"]["mon_sat_city_days"]
     holdout = h1["holdout"]["last_days"]["models"]
+    chi = r["09"]["chi_squared"]
+    k_matters = len({value < 0.05 for value in [chi["p"], *(other["p"] for other in chi["other_k"].values())]}) > 1
     status = "Provisional results" if meta["provisional"] else "Final results"
 
     def interval(row):
@@ -64,7 +66,8 @@ def results_section(r):
         "",
         f"Joint tests: rain × type {p_text(h2['p_type_clustered'])}, rain × city {p_text(h2['p_city_clustered'])}. "
         + ("The difference between centre and periphery is borderline: it depends on the definition and the clustering "
-           f"(p < 0.05 in {h2['difference_checks']['below_0_05']} of {h2['difference_checks']['checks']} checks). "
+           f"(p < 0.05 in {h2['difference_checks']['below_0_05']} of {h2['difference_checks']['checks']} overlapping checks of the mean "
+           f"occupancy, {p_text(h2['clustered_by_date']['difference']['p'])} with errors clustered by date). "
            if h2["difference_checks"]["borderline"] else "") +
         f"Rainy days per city: {', '.join(f'{CITIES[c]} {n:.0f}' for c, n in h2['rainy_days_by_city'].items())}.",
         "",
@@ -79,7 +82,7 @@ def results_section(r):
         f"- **Usage profiles (k-means):** k = {r['09']['chosen_k']}: "
         + ", ".join(f"{name} ({values['garages']} garages)" for name, values in r["09"]["clusters"].items())
         + f". Link with the garage type: {p_text(r['09']['chi_squared']['p'])} "
-        "(chi-squared), but this depends on the number of clusters. The names describe the shape of the profile, not the purpose of a trip.",
+        "(chi-squared)" + (", but this depends on the number of clusters" if k_matters else "") + ". The names describe the shape of the profile, not the purpose of a trip.",
         f"- **Events:** {r['03']['events_counted']} large events count "
         f"({', '.join(f'{CITIES[c]} {n}' for c, n in events.items())}). From Monday to Saturday, "
         f"{calendar['event_day']['all']} of {calendar['mon_sat_days']['all']} city-days have a large event, "

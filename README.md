@@ -53,7 +53,7 @@ On the last 10 days, which the models have not seen, time lowers the RMSE from 2
 | Periphery | +0.40 pp | -2.26 to +3.07 | p = 0.767 |
 | Centre minus periphery | -2.96 pp | -5.85 to -0.08 | p = 0.044 |
 
-Joint tests: rain × type p = 0.044, rain × city p = 0.164. The difference between centre and periphery is borderline: it depends on the definition and the clustering (p < 0.05 in 9 of 13 checks). Rainy days per city: Bern 10, Basel 10, Lucerne 9, St. Gallen 10, Winterthur 11, Zurich 12.
+Joint tests: rain × type p = 0.044, rain × city p = 0.164. The difference between centre and periphery is borderline: it depends on the definition and the clustering (p < 0.05 in 9 of 13 overlapping checks of the mean occupancy, p = 0.100 with errors clustered by date). Rainy days per city: Bern 10, Basel 10, Lucerne 9, St. Gallen 10, Winterthur 11, Zurich 12.
 
 **Other results**
 

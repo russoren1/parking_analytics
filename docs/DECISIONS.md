@@ -33,7 +33,7 @@ If no visitor number is documented, `attendance` stays empty, `size_class` is `u
 The capacity of a venue is only given as a marked upper bound and never makes an event `large`.
 
 **8. Planned events.** Events are researched up to 10 January 2027. Events that have not taken place yet have the status `planned`.
-They count only once it is documented that they took place and a visitor number is published. Zibelemärit is the only counting event with an expected number (80,000) instead of a reported one. Until then they are ignored by Notebook 03.
+They count only once it is documented that they took place and a visitor number is published. Until then they are ignored by Notebook 03. Zibelemärit is the only counting event with an expected number (80,000) instead of a reported one.
 
 **9. Time window of an event.** `event_hour` is 1 from two hours before the start until the end of a large event. Without a known end time, 3 hours are assumed.
 `event_day` is 1 if this window overlaps with 10:00–18:00 on that day. For multi-day events the start and end times of the row are the daily opening hours, and the event counts on each day.
@@ -69,7 +69,7 @@ These limits put the rules into code. They were written when the notebooks were 
 
 **17. Prediction of later days.** Time predicts well if it removes at least 10% of the squared error of the garage mean on the last days. This statement is additional and does not decide H1.
 
-**18. Classification.** A model beats the baseline only if recall, F1 and AUC at the 95% limit are each at least 0.01 higher in both splits.
+**18. Classification.** A model beats the baseline only if recall, F1 and AUC at the 95% limit are each at least 0.01 higher in both splits. The concept presentation named "AUC clearly above 0.5, good recall". The comparison with the baseline is stricter.
 
 **19. Names of the usage profiles.** The names follow from two ratios of the cluster profile: Saturday compared with weekdays (0.8 and 1.1) and evening compared with daytime (0.8). These limits were chosen after looking at the profiles. They only give names and never change the groups. The number of clusters follows the existing silhouette rule.
 

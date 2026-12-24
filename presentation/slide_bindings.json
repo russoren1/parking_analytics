@@ -1,0 +1,1590 @@
+{
+ "about": "Bindings between the presentation and results_summary.json. Read by update_presentation.py. Placeholders: {path|format}.",
+ "slides": {
+  "title": 256,
+  "outline": 257,
+  "problem": 258,
+  "question": 259,
+  "hypotheses": 260,
+  "sources": 261,
+  "flow": 262,
+  "row": 263,
+  "methods": 265,
+  "daily": 264,
+  "map": 269,
+  "h1": 271,
+  "h2": 272,
+  "types": 270,
+  "predict": 273,
+  "limits": 274,
+  "conclusions": 275,
+  "ai": 276,
+  "end": 267,
+  "refs": 268,
+  "ev_overview": 277,
+  "ev_collect": 278,
+  "ev_join": 279,
+  "ev_sql": 280,
+  "ev_eda": 281,
+  "ev_models": 282,
+  "ev_tests": 283
+ },
+ "label": {
+  "slides": [
+   "title",
+   "flow",
+   "daily",
+   "map",
+   "h1",
+   "h2",
+   "types",
+   "predict",
+   "conclusions",
+   "ev_collect",
+   "ev_join",
+   "ev_sql",
+   "ev_eda",
+   "ev_models",
+   "ev_tests"
+  ],
+  "shape": "Provisional label",
+  "text": "Provisional results, data up to {meta/last_day|day_year}"
+ },
+ "texts": [
+  {
+   "slide": "outline",
+   "shape": "notes",
+   "text": "Our presentation has six parts. We start with the problem, followed by our objective, research question and hypotheses. Then we present our data and methods. The main part is our results. We end with the limitations, our conclusions and how we used AI. All results are provisional: they include the data up to {meta/last_day|day_long}."
+  },
+  {
+   "slide": "flow",
+   "shape": "Row counts",
+   "text": "{02/rows_after_step/raw|int} raw rows → {02/rows_after_step/garage_quality|int} usable → {02/rows_after_step/garage_hours|int} hourly rows"
+  },
+  {
+   "slide": "flow",
+   "shape": "Join result",
+   "text": "Joins with weather, holidays and events: {02/garage_hours|int} rows before, {03/garage_hours|int} rows after. No row is lost."
+  },
+  {
+   "slide": "flow",
+   "shape": "Join result",
+   "text": "{03/events_counted|int} large events count (at least 5,000 visitors per day). Period: {meta/start_date|day} – {meta/last_day|day_year}."
+  },
+  {
+   "slide": "flow",
+   "shape": "notes",
+   "text": "[Point to the numbers.] We start with about {02/rows_after_step/raw|thousand} raw rows. About {02/rows_after_step/garage_quality|thousand} are usable, because we remove closed garages and old values. They become about {02/rows_after_step/garage_hours|thousand} hourly rows, and the joins do not lose a single one."
+  },
+  {
+   "slide": "daily",
+   "shape": "Text 4",
+   "text": "Fig. 4: Mean occupancy (%) by hour, Mon–Fri vs. Saturday, {meta/start_date|day} – {meta/last_day|day_year}, without public holidays; {04/panel_garages|int} of {04/garages_usable|int} garages (data in every hour 06–21), {04/saturdays|int} Saturdays. Source: collected data."
+  },
+  {
+   "slide": "daily",
+   "shape": "Takeaway",
+   "text": "Weekdays reach {04/weekday_peak_pct|int} % at {04/weekday_peak_hour|hour}, Saturdays {04/saturday_peak_pct|int} % at {04/saturday_peak_hour|hour}. From {04/saturday_above_weekday_from_hour|hour} on, garages are fuller on Saturdays than on weekdays."
+  },
+  {
+   "slide": "daily",
+   "shape": "Text 6",
+   "text": "{04/garages_usable|int}"
+  },
+  {
+   "slide": "daily",
+   "shape": "Text 9",
+   "text": "{04/run_coverage_pct|int} %"
+  },
+  {
+   "slide": "daily",
+   "shape": "Text 12",
+   "text": "{04/usable_share_pct|int} %"
+  },
+  {
+   "slide": "daily",
+   "shape": "notes",
+   "text": "On weekdays, garages fill up early and reach their peak at {04/weekday_peak_hour|hour} with about {04/weekday_peak_pct|int} percent. On Saturdays they fill up later, peak at {04/saturday_peak_hour|hour} with about {04/saturday_peak_pct|int} percent and stay fuller in the evening."
+  },
+  {
+   "slide": "daily",
+   "shape": "notes",
+   "text": "[Point to the boxes.] We use {04/garages_usable|int} garages, and about {04/usable_share_pct|int} percent of our measurements are usable. But where are the garages, and how full do they get?"
+  },
+  {
+   "slide": "map",
+   "shape": "Text 4",
+   "text": "{meta/start_date|day} – {meta/last_day|day_year} ({05/garages|int} garages). Source: collected data; basemap © swisstopo."
+  },
+  {
+   "slide": "map",
+   "shape": "Text 6",
+   "text": "{05/total_capacity_spaces|int}"
+  },
+  {
+   "slide": "map",
+   "shape": "Text 7",
+   "text": "Parking spaces in {05/garages|int} garages"
+  },
+  {
+   "slide": "map",
+   "shape": "Text 9",
+   "text": "{derived/city_min|int}–{derived/city_max|int} %"
+  },
+  {
+   "slide": "map",
+   "shape": "Text 12",
+   "text": "{04/full_hours_07_20_pct|f1} %"
+  },
+  {
+   "slide": "map",
+   "shape": "notes",
+   "text": "The city averages are similar, between {derived/city_min|int} and {derived/city_max|int} percent, so about two thirds full. But the average hides the bottlenecks: in about {04/full_hours_07_20_pct|int} percent of the daytime hours, a garage is full."
+  },
+  {
+   "slide": "h1",
+   "shape": "Text 4",
+   "text": "Fig. 6: Increase in R² (percentage points) when time or weather is added to the regression. Mon–Sat, 07–21 h, {07/h1/garage_hours|int} garage-hours, {meta/start_date|day} – {meta/last_day|day_year}. Source: collected data, MeteoSwiss."
+  },
+  {
+   "slide": "h1",
+   "shape": "Text 9",
+   "text": "{07/h1/delta_r2_time_alone|x100_1} vs. {07/h1/delta_r2_weather_alone|x100_1}"
+  },
+  {
+   "slide": "h1",
+   "shape": "Text 12",
+   "text": "{07/h1/holdout/last_days/models/ols_t/rmse_pp|f1} vs. {07/h1/holdout/last_days/models/garage_mean_only/rmse_pp|f1}"
+  },
+  {
+   "slide": "h1",
+   "shape": "Text 13",
+   "text": "Error (RMSE, pp) on the last {07/h1/holdout/last_days/test_days|int} days: time vs. garage average"
+  },
+  {
+   "slide": "h1",
+   "shape": "Takeaway",
+   "text": "R² rises from {07/h1/r2_model_0|f2} (average of each garage and controls) to {07/h1/r2_model_t|f2} with time. After that, weather adds only {07/h1/delta_r2_weather_after_time|f4}."
+  },
+  {
+   "slide": "h1",
+   "shape": "notes",
+   "text": "Time adds about {07/h1/delta_r2_time_alone|x100_1} percentage points, weather only {07/h1/delta_r2_weather_alone|x100_1}. With only the garage averages and our controls, the model explains {07/h1/r2_model_0|x100_0} percent of the variation. With time, it explains {07/h1/r2_model_t|x100_0} percent."
+  },
+  {
+   "slide": "h1",
+   "shape": "notes",
+   "text": "[Point to the last box.] We also tested the last {07/h1/holdout/last_days/test_days|int} days, which the model had not seen. The RMSE is the typical error. It is {07/h1/holdout/last_days/models/ols_t/rmse_pp|f1} points with time and {07/h1/holdout/last_days/models/garage_mean_only/rmse_pp|f1} points with only the garage average. That is better, but far from perfect."
+  },
+  {
+   "slide": "h2",
+   "shape": "Text 4",
+   "text": "Fig. 7: Difference in mean occupancy, rainy minus dry days (pp = percentage points, 95% CI), Mon–Sat 10–18 h, {07/h2/garage_days|int} garage-days, {meta/start_date|day} – {meta/last_day|day_year}. Source: collected data, MeteoSwiss."
+  },
+  {
+   "slide": "h2",
+   "shape": "Text 9",
+   "text": "{effects/Centre/effect_pp|s1} pp"
+  },
+  {
+   "slide": "h2",
+   "shape": "Text 10",
+   "text": "(95% CI {effects/Centre/ci_low_pp|s1} to {effects/Centre/ci_high_pp|s1})"
+  },
+  {
+   "slide": "h2",
+   "shape": "Text 12",
+   "text": "{effects/Periphery/effect_pp|s1} pp"
+  },
+  {
+   "slide": "h2",
+   "shape": "Text 13",
+   "text": "(95% CI {effects/Periphery/ci_low_pp|s1} to {effects/Periphery/ci_high_pp|s1})"
+  },
+  {
+   "slide": "h2",
+   "shape": "Takeaway",
+   "text": "Rain × type: {07/h2/p_type_clustered|p}, but in the opposite direction and borderline (p < 0.05 in {07/h2/difference_checks/below_0_05|int} of {07/h2/difference_checks/checks|int} checks)."
+  },
+  {
+   "slide": "h2",
+   "shape": "Takeaway",
+   "text": "Rain × city: {07/h2/p_city_clustered|p}, not significant.  Our conjecture, not tested: perhaps people postpone shopping when it rains."
+  },
+  {
+   "slide": "h2",
+   "shape": "notes",
+   "text": "In the centre, occupancy is about {effects/Centre/effect_pp|abs1} percentage points lower on rainy days, not higher. In the periphery, we see no clear change."
+  },
+  {
+   "slide": "h2",
+   "shape": "notes",
+   "text": "The test for rain and garage type is just significant, but in the opposite direction. This difference is borderline: it holds in {07/h2/difference_checks/below_0_05|int} of {07/h2/difference_checks/checks|int} checks. Our verdict rests on the wrong direction in the centre."
+  },
+  {
+   "slide": "types",
+   "shape": "Text 4",
+   "text": "Fig. 9: Clusters by location. k-means, k = {09/chosen_k|int}, {09/clustered_garages|int} garages, {meta/start_date|day} – {meta/last_day|day_year}. Source: collected data; basemap © swisstopo."
+  },
+  {
+   "slide": "types",
+   "shape": "Table ANOVA",
+   "text": "{06/anova/type_gap_pp|s1} pp ({06/anova/type_gap_ci_low_pp|f1} to {06/anova/type_gap_ci_high_pp|f1})",
+   "cell": [
+    "Centre vs. periphery",
+    "Difference in occupancy"
+   ]
+  },
+  {
+   "slide": "types",
+   "shape": "Table ANOVA",
+   "text": "{06/anova/p_type|p}",
+   "cell": [
+    "Centre vs. periphery",
+    "p-value"
+   ]
+  },
+  {
+   "slide": "types",
+   "shape": "Table ANOVA",
+   "text": "{06/anova/p_city|p}",
+   "cell": [
+    "Between the 6 cities",
+    "p-value"
+   ]
+  },
+  {
+   "slide": "types",
+   "shape": "Caption ANOVA",
+   "text": "Tab. 4: Two-way ANOVA of {06/anova/garages|int} garage means, Mon–Fri 9–18 h (95% CI in brackets)"
+  },
+  {
+   "slide": "types",
+   "shape": "Cluster description",
+   "text": "Two profiles: {09/clusters/All-day demand/garages|int} garages with all-day demand, {09/clusters/Commuter (weekday)/garages|int} commuter garages. The separation is weak (silhouette {09/silhouette|f2})."
+  },
+  {
+   "slide": "types",
+   "shape": "Cluster description",
+   "text": "Garage type: {09/chi_squared/p|p} (chi-squared), but this depends on the number of clusters. In the concept we saw three profiles. More data changed this."
+  },
+  {
+   "slide": "types",
+   "shape": "notes",
+   "text": "Next, we compare cities and garage types. [Point to the table.] Centre garages are about {06/anova/type_gap_pp|int} percentage points fuller than periphery garages, and this is significant. Between the cities, we find no clear difference."
+  },
+  {
+   "slide": "predict",
+   "shape": "Text 4",
+   "text": "Fig. 10: Prediction of full hours (max ≥ 95 %), 07–20 h, on days the models have not seen: {08/splits/random_days/test_days|int} random days and the last {08/splits/last_days/test_days|int} days. {meta/start_date|day} – {meta/last_day|day_year}. Source: collected data, MeteoSwiss."
+  },
+  {
+   "slide": "predict",
+   "shape": "Text 9",
+   "text": "{08/last_days/threshold_95/baseline/recall|f2} vs. {08/last_days/threshold_95/forest/recall|f2}"
+  },
+  {
+   "slide": "predict",
+   "shape": "Text 10",
+   "text": "Recall on the last {08/splits/last_days/test_days|int} days: baseline vs. random forest"
+  },
+  {
+   "slide": "predict",
+   "shape": "Text 12",
+   "text": "{08/last_days/threshold_95/baseline/auc|f2} vs. {08/last_days/threshold_95/forest/auc|f2}"
+  },
+  {
+   "slide": "predict",
+   "shape": "Text 13",
+   "text": "AUC on the last {08/splits/last_days/test_days|int} days: baseline vs. random forest"
+  },
+  {
+   "slide": "predict",
+   "shape": "notes",
+   "text": "[Point to the chart.] Grey is this baseline, yellow the classification tree and blue-green the random forest. On the left are random test days, on the right the last {08/splits/last_days/test_days|int} days."
+  },
+  {
+   "slide": "predict",
+   "shape": "notes",
+   "text": "On the last days, the baseline finds {08/last_days/threshold_95/baseline/recall|x100_0} percent of the full hours, the random forest only {08/last_days/threshold_95/forest/recall|x100_0}. Its warnings are a bit more precise, but overall our models do not beat the baseline."
+  },
+  {
+   "slide": "limits",
+   "shape": "Table 0",
+   "text": "We measured from {meta/start_date|day} to {meta/last_day|day_year}."
+  },
+  {
+   "slide": "conclusions",
+   "shape": "Table 0",
+   "text": "Supported. R² points added: time {07/h1/delta_r2_time_alone|x100_1}, weather {07/h1/delta_r2_weather_alone|x100_1}",
+   "cell": [
+    "H1",
+    "We found"
+   ]
+  },
+  {
+   "slide": "conclusions",
+   "shape": "Table 0",
+   "text": "Not supported. Centre {effects/Centre/effect_pp|s1} pp on rainy days; no clear difference between cities",
+   "cell": [
+    "H2",
+    "We found"
+   ]
+  },
+  {
+   "slide": "conclusions",
+   "shape": "Table 0",
+   "text": "No clear difference ({06/anova/p_city|p})",
+   "cell": [
+    "Cities",
+    "We found"
+   ]
+  },
+  {
+   "slide": "conclusions",
+   "shape": "Table 0",
+   "text": "Yes (AUC {08/last_days/threshold_95/forest/auc|f2}), but not better than the history of the garage",
+   "cell": [
+    "Bottlenecks",
+    "We found"
+   ]
+  },
+  {
+   "slide": "refs",
+   "shape": "Events",
+   "text": "{03/events_listed|int} events from venue feeds (event_sources.csv) and our researched list (events_manual.csv, one source URL per event)."
+  },
+  {
+   "slide": "ev_collect",
+   "shape": "Proof",
+   "text": "Complete: the collector ran in {00/slots_collected|int} of {00/slots_expected|int} time slots."
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Table integration",
+   "text": "{02/rows_after_step/raw|int} → {02/rows_after_step/operational_status|int}",
+   "cell": [
+    "Closed or unknown status",
+    "Rows before → after"
+   ]
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Table integration",
+   "text": "{derived/lost/operational_status|int}",
+   "cell": [
+    "Closed or unknown status",
+    "Lost"
+   ]
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Table integration",
+   "text": "{02/rows_after_step/operational_status|int} → {02/rows_after_step/source_age|int}",
+   "cell": [
+    "Outdated source time",
+    "Rows before → after"
+   ]
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Table integration",
+   "text": "{derived/lost/source_age|int}",
+   "cell": [
+    "Outdated source time",
+    "Lost"
+   ]
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Table integration",
+   "text": "{02/rows_after_step/source_age|int} → {02/rows_after_step/positive_capacity|int}",
+   "cell": [
+    "No capacity",
+    "Rows before → after"
+   ]
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Table integration",
+   "text": "{derived/lost/positive_capacity|int}",
+   "cell": [
+    "No capacity",
+    "Lost"
+   ]
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Table integration",
+   "text": "{02/rows_after_step/non_negative_free_spaces|int} → {02/rows_after_step/effective_capacity|int}",
+   "cell": [
+    "More free spaces than capacity",
+    "Rows before → after"
+   ]
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Table integration",
+   "text": "{derived/lost/effective_capacity|int}",
+   "cell": [
+    "More free spaces than capacity",
+    "Lost"
+   ]
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Table integration",
+   "text": "{02/rows_after_step/effective_capacity|int} → {02/rows_after_step/garage_quality|int}",
+   "cell": [
+    "Garage with too few usable values",
+    "Rows before → after"
+   ]
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Table integration",
+   "text": "{derived/lost/garage_quality|int}",
+   "cell": [
+    "Garage with too few usable values",
+    "Lost"
+   ]
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Table integration",
+   "text": "{02/rows_after_step/garage_quality|int} → {02/rows_after_step/garage_hours|int}",
+   "cell": [
+    "Aggregate to hourly values",
+    "Rows before → after"
+   ]
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Table integration",
+   "text": "{02/garage_hours|int} → {03/garage_hours|int}",
+   "cell": [
+    "Join weather (MeteoSwiss)",
+    "Rows before → after"
+   ]
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Table integration",
+   "text": "{02/garage_hours|int} → {03/garage_hours|int}",
+   "cell": [
+    "Join holidays (OpenHolidays)",
+    "Rows before → after"
+   ]
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Table integration",
+   "text": "{02/garage_hours|int} → {03/garage_hours|int}",
+   "cell": [
+    "Join events",
+    "Rows before → after"
+   ]
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Caption 1",
+   "text": "Tab. 9: Filters and joins with rows before and after. {03/rows_without_hourly_rain|int} rows have no hourly rain value and stay in the data as missing. Notebook 02, cell [3]; Notebook 03, cell [17]."
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Incons",
+   "text": "Record without ID: Basel sends one record without an ID ({03/rows_without_garage_id|int} rows). It is no garage and is removed."
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Incons",
+   "text": "Capacity: {02/capacity_corrections|int} garages reported more free spaces than capacity. We corrected the capacity."
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Incons",
+   "text": "Result: {02/garages_usable|int} of {00/garage_ids_seen|int} garage IDs are usable, and every join keeps all rows."
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table regression",
+   "text": "{07/h1/holdout/last_days/models/garage_mean_only/r2|f2}",
+   "cell": [
+    "Average of the garage only",
+    "R²"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table regression",
+   "text": "{07/h1/holdout/last_days/models/garage_mean_only/rmse_pp|f1}",
+   "cell": [
+    "Average of the garage only",
+    "RMSE (pp)"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table regression",
+   "text": "{07/h1/holdout/last_days/models/garage_mean_only/mae_pp|f1}",
+   "cell": [
+    "Average of the garage only",
+    "MAE (pp)"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table regression",
+   "text": "{07/h1/holdout/last_days/models/ols_w/r2|f2}",
+   "cell": [
+    "+ weather",
+    "R²"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table regression",
+   "text": "{07/h1/holdout/last_days/models/ols_w/rmse_pp|f1}",
+   "cell": [
+    "+ weather",
+    "RMSE (pp)"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table regression",
+   "text": "{07/h1/holdout/last_days/models/ols_w/mae_pp|f1}",
+   "cell": [
+    "+ weather",
+    "MAE (pp)"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table regression",
+   "text": "{07/h1/holdout/last_days/models/ols_t/r2|f2}",
+   "cell": [
+    "+ time",
+    "R²"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table regression",
+   "text": "{07/h1/holdout/last_days/models/ols_t/rmse_pp|f1}",
+   "cell": [
+    "+ time",
+    "RMSE (pp)"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table regression",
+   "text": "{07/h1/holdout/last_days/models/ols_t/mae_pp|f1}",
+   "cell": [
+    "+ time",
+    "MAE (pp)"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table regression",
+   "text": "{07/h1/holdout/last_days/models/ols_tw/r2|f2}",
+   "cell": [
+    "+ time and weather",
+    "R²"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table regression",
+   "text": "{07/h1/holdout/last_days/models/ols_tw/rmse_pp|f1}",
+   "cell": [
+    "+ time and weather",
+    "RMSE (pp)"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table regression",
+   "text": "{07/h1/holdout/last_days/models/ols_tw/mae_pp|f1}",
+   "cell": [
+    "+ time and weather",
+    "MAE (pp)"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table regression",
+   "text": "{07/h1/holdout/last_days/models/forest_garage_mean/r2|f2}",
+   "cell": [
+    "Random forest with garage average",
+    "R²"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table regression",
+   "text": "{07/h1/holdout/last_days/models/forest_garage_mean/rmse_pp|f1}",
+   "cell": [
+    "Random forest with garage average",
+    "RMSE (pp)"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table regression",
+   "text": "{07/h1/holdout/last_days/models/forest_garage_mean/mae_pp|f1}",
+   "cell": [
+    "Random forest with garage average",
+    "MAE (pp)"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Caption 1",
+   "text": "Tab. 10: Prediction of the last {07/h1/holdout/last_days/test_days|int} days (Mon–Sat, 07–21 h). Notebook 07, cell [9]."
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table classification",
+   "text": "{08/last_days/threshold_95/baseline/accuracy|f2}",
+   "cell": [
+    "Historical baseline",
+    "Accur."
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table classification",
+   "text": "{08/last_days/threshold_95/baseline/precision|f2}",
+   "cell": [
+    "Historical baseline",
+    "Precis."
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table classification",
+   "text": "{08/last_days/threshold_95/baseline/recall|f2}",
+   "cell": [
+    "Historical baseline",
+    "Recall"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table classification",
+   "text": "{08/last_days/threshold_95/baseline/f1|f2}",
+   "cell": [
+    "Historical baseline",
+    "F1"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table classification",
+   "text": "{08/last_days/threshold_95/baseline/auc|f2}",
+   "cell": [
+    "Historical baseline",
+    "AUC"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table classification",
+   "text": "{08/last_days/threshold_95/tree/accuracy|f2}",
+   "cell": [
+    "Classification tree",
+    "Accur."
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table classification",
+   "text": "{08/last_days/threshold_95/tree/precision|f2}",
+   "cell": [
+    "Classification tree",
+    "Precis."
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table classification",
+   "text": "{08/last_days/threshold_95/tree/recall|f2}",
+   "cell": [
+    "Classification tree",
+    "Recall"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table classification",
+   "text": "{08/last_days/threshold_95/tree/f1|f2}",
+   "cell": [
+    "Classification tree",
+    "F1"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table classification",
+   "text": "{08/last_days/threshold_95/tree/auc|f2}",
+   "cell": [
+    "Classification tree",
+    "AUC"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table classification",
+   "text": "{08/last_days/threshold_95/forest/accuracy|f2}",
+   "cell": [
+    "Random forest",
+    "Accur."
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table classification",
+   "text": "{08/last_days/threshold_95/forest/precision|f2}",
+   "cell": [
+    "Random forest",
+    "Precis."
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table classification",
+   "text": "{08/last_days/threshold_95/forest/recall|f2}",
+   "cell": [
+    "Random forest",
+    "Recall"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table classification",
+   "text": "{08/last_days/threshold_95/forest/f1|f2}",
+   "cell": [
+    "Random forest",
+    "F1"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Table classification",
+   "text": "{08/last_days/threshold_95/forest/auc|f2}",
+   "cell": [
+    "Random forest",
+    "AUC"
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Caption 2",
+   "text": "Tab. 11: Full hours (≥ 95 %) on the last {08/splits/last_days/test_days|int} days. Notebook 08, cell [4]."
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Interpretation",
+   "text": "R²: the time model explains {07/h1/holdout/last_days/models/ols_t/r2|x100_0} % of the variation on new days, the garage average alone {07/h1/holdout/last_days/models/garage_mean_only/r2|x100_0} %."
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Interpretation",
+   "text": "RMSE: the typical error falls from {07/h1/holdout/last_days/models/garage_mean_only/rmse_pp|f1} to {07/h1/holdout/last_days/models/ols_t/rmse_pp|f1} percentage points. Weather does not lower it further."
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Interpretation",
+   "text": "Confusion matrix (random forest): {08/last_days/threshold_95/forest/true_positive|int} full hours found, {08/last_days/threshold_95/forest/false_negative|int} missed, {08/last_days/threshold_95/forest/false_positive|int} false alarms, {08/last_days/threshold_95/forest/true_negative|int} correct «not full»."
+  },
+  {
+   "slide": "ev_tests",
+   "shape": "Caption 1",
+   "text": "Fig. 20: Correlation of the explanatory variables ({07/correlation/city_days|int} city-days) and VIF. Notebook 07, cells [3] and [4]."
+  },
+  {
+   "slide": "ev_tests",
+   "shape": "Table tests",
+   "text": "r = {07/correlation/pairs/week_number__temperature/r|f2}, {07/correlation/pairs/week_number__temperature/p|p}",
+   "cell": [
+    "Correlation: temperature, calendar week",
+    "Result"
+   ]
+  },
+  {
+   "slide": "ev_tests",
+   "shape": "Table tests",
+   "text": "F = {06/anova/f_type|f1}, {06/anova/p_type|p}",
+   "cell": [
+    "ANOVA: garage type",
+    "Result"
+   ]
+  },
+  {
+   "slide": "ev_tests",
+   "shape": "Table tests",
+   "text": "F = {06/anova/f_city|f2}, {06/anova/p_city|p}",
+   "cell": [
+    "ANOVA: city",
+    "Result"
+   ]
+  },
+  {
+   "slide": "ev_tests",
+   "shape": "Table tests",
+   "text": "χ² = {09/chi_squared/statistic|f2}, {09/chi_squared/p|p}",
+   "cell": [
+    "Chi-squared: cluster × garage type",
+    "Result"
+   ]
+  },
+  {
+   "slide": "ev_tests",
+   "shape": "Reading",
+   "text": "It got colder over the weeks, so temperature and week share information. With {09/chi_squared/other_k/k_3/p|p} for three clusters, the chi-squared result is not stable."
+  }
+ ],
+ "figures": [
+  {
+   "slide": "daily",
+   "shape": "Figure daily profile",
+   "source": "png",
+   "file": "fig4_daily_profile.png",
+   "box": [
+    70,
+    130,
+    567,
+    237
+   ]
+  },
+  {
+   "slide": "map",
+   "shape": "Figure occupancy map",
+   "source": "png",
+   "file": "fig_map_occupancy.png",
+   "box": [
+    70,
+    130,
+    567,
+    271
+   ]
+  },
+  {
+   "slide": "h1",
+   "shape": "Figure H1",
+   "source": "png",
+   "file": "fig_h1_delta_r2.png",
+   "box": [
+    70,
+    130,
+    567,
+    237
+   ]
+  },
+  {
+   "slide": "h2",
+   "shape": "Figure H2",
+   "source": "png",
+   "file": "fig_h2_rain_effects.png",
+   "box": [
+    70,
+    130,
+    567,
+    237
+   ]
+  },
+  {
+   "slide": "types",
+   "shape": "Figure cluster profiles",
+   "source": "png",
+   "file": "fig_cluster_profiles.png",
+   "box": [
+    70,
+    130,
+    341,
+    213
+   ]
+  },
+  {
+   "slide": "types",
+   "shape": "Figure cluster map",
+   "source": "png",
+   "file": "fig_clusters_map.png",
+   "box": [
+    439,
+    130,
+    451,
+    213
+   ]
+  },
+  {
+   "slide": "predict",
+   "shape": "Figure classification",
+   "source": "png",
+   "file": "fig_classification.png",
+   "box": [
+    70,
+    130,
+    567,
+    237
+   ]
+  },
+  {
+   "slide": "ev_collect",
+   "shape": "Cell collector",
+   "source": "cells",
+   "box": [
+    65,
+    118,
+    440,
+    246
+   ],
+   "parts": [
+    {
+     "kind": "code",
+     "notebook": "data_collection/01a_collect_parking_data.ipynb",
+     "find": "daten.stadt.sg.ch/api",
+     "from": "url = (",
+     "count": 19
+    }
+   ]
+  },
+  {
+   "slide": "ev_collect",
+   "shape": "Cell runs",
+   "source": "cells",
+   "box": [
+    521,
+    118,
+    374,
+    200
+   ],
+   "parts": [
+    {
+     "kind": "output",
+     "notebook": "00_check_data_collection.ipynb",
+     "find": "SELECT l.notebook, l.source",
+     "output": 0,
+     "columns": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "rows": [
+      0,
+      12
+     ],
+     "label": "Notebook 00, Out [12]:"
+    }
+   ]
+  },
+  {
+   "slide": "ev_join",
+   "shape": "Cell merge",
+   "source": "cells",
+   "box": [
+    65,
+    366,
+    501,
+    92
+   ],
+   "parts": [
+    {
+     "kind": "code",
+     "notebook": "03_data_enrichment.ipynb",
+     "find": "df = df_parking.merge(df_weather",
+     "from": "df = df_parking.merge",
+     "count": 2
+    },
+    {
+     "kind": "output",
+     "notebook": "03_data_enrichment.ipynb",
+     "find": "df = df_parking.merge(df_weather",
+     "output": 0,
+     "label": "Out:"
+    }
+   ]
+  },
+  {
+   "slide": "ev_sql",
+   "shape": "Cell SQL",
+   "source": "cells",
+   "box": [
+    65,
+    114,
+    548,
+    354
+   ],
+   "parts": [
+    {
+     "kind": "code",
+     "notebook": "10_sql_queries_postgres.ipynb",
+     "find": "def run_query(sql",
+     "from": "def run_query",
+     "count": 4
+    },
+    {
+     "kind": "code",
+     "notebook": "10_sql_queries_postgres.ipynb",
+     "find": "quality_sql = \"\"\"",
+     "from": "quality_sql",
+     "count": 24
+    }
+   ]
+  },
+  {
+   "slide": "ev_sql",
+   "shape": "Cell SQL result",
+   "source": "cells",
+   "box": [
+    629,
+    118,
+    266,
+    118
+   ],
+   "parts": [
+    {
+     "kind": "output",
+     "notebook": "10_sql_queries_postgres.ipynb",
+     "find": "quality_sql = \"\"\"",
+     "output": 0,
+     "columns": [
+      1,
+      2,
+      4
+     ],
+     "label": "Out [8]:"
+    }
+   ]
+  },
+  {
+   "slide": "ev_eda",
+   "shape": "Heatmap",
+   "source": "output",
+   "notebook": "04_exploratory_data_analysis.ipynb",
+   "find": "sns.heatmap(heat",
+   "box": [
+    68,
+    119,
+    532,
+    202
+   ]
+  },
+  {
+   "slide": "ev_eda",
+   "shape": "Cell EDA",
+   "source": "cells",
+   "box": [
+    65,
+    352,
+    430,
+    112
+   ],
+   "parts": [
+    {
+     "kind": "output",
+     "notebook": "04_exploratory_data_analysis.ipynb",
+     "find": "index='city_name',\n               columns='weekday_name'",
+     "output": 0,
+     "label": "Mean occupancy (%) by city and weekday, Out [9]:"
+    }
+   ]
+  },
+  {
+   "slide": "ev_eda",
+   "shape": "Cell geodata",
+   "source": "cells",
+   "box": [
+    506,
+    352,
+    389,
+    112
+   ],
+   "parts": [
+    {
+     "kind": "code",
+     "notebook": "05_map_parking_garages.ipynb",
+     "find": "def draw_city_panels",
+     "from": "transformer = ",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "slide": "ev_models",
+   "shape": "Cell models",
+   "source": "cells",
+   "box": [
+    65,
+    274,
+    410,
+    190
+   ],
+   "parts": [
+    {
+     "kind": "code",
+     "notebook": "07_regression.ipynb",
+     "find": "def fit_h1_models",
+     "from": "baseline = \" + \".join",
+     "count": 7
+    },
+    {
+     "kind": "output",
+     "notebook": "07_regression.ipynb",
+     "find": "def fit_h1_models",
+     "output": 2,
+     "label": "Out [5]:"
+    }
+   ]
+  },
+  {
+   "slide": "ev_tests",
+   "shape": "Correlation",
+   "source": "png",
+   "file": "fig_correlation.png",
+   "box": [
+    68,
+    120,
+    532,
+    214
+   ]
+  },
+  {
+   "slide": "ev_tests",
+   "shape": "Cell ANOVA",
+   "source": "cells",
+   "box": [
+    65,
+    366,
+    410,
+    98
+   ],
+   "parts": [
+    {
+     "kind": "output",
+     "notebook": "06_t_tests_and_anova.ipynb",
+     "find": "def garage_weekday_means",
+     "output": 2,
+     "label": "ANOVA table, Out [3]:"
+    }
+   ]
+  },
+  {
+   "slide": "ev_tests",
+   "shape": "Cell chi",
+   "source": "cells",
+   "box": [
+    491,
+    366,
+    404,
+    98
+   ],
+   "parts": [
+    {
+     "kind": "output",
+     "notebook": "09_kmeans_clustering.ipynb",
+     "find": "stats.chi2_contingency(contingency",
+     "output": 0,
+     "label": "Out [11]:"
+    },
+    {
+     "kind": "output",
+     "notebook": "09_kmeans_clustering.ipynb",
+     "find": "stats.chi2_contingency(contingency",
+     "output": 1,
+     "lines": [
+      0,
+      1
+     ],
+     "label": "Test:"
+    }
+   ]
+  }
+ ],
+ "statements": [
+  {
+   "slides": [
+    "outline"
+   ],
+   "says": "Notes: «All results are provisional»",
+   "if": [
+    [
+     "meta/provisional",
+     "==",
+     true
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "flow",
+    "ev_join"
+   ],
+   "says": "No row is lost in the joins",
+   "if": [
+    [
+     "derived/rows_lost_in_joins",
+     "==",
+     0
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "daily"
+   ],
+   "says": "Title: Weekdays fill earlier, Saturdays stay fuller; notes: fuller in the evening",
+   "if": [
+    [
+     "04/saturday_above_weekday_from_hour",
+     "<=",
+     17
+    ],
+    [
+     "04/saturday_above_weekday_from_hour",
+     ">=",
+     12
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "map",
+    "types",
+    "conclusions"
+   ],
+   "says": "City averages lie close together, about two thirds full, no clear difference between cities",
+   "if": [
+    [
+     "06/anova/p_city",
+     ">=",
+     0.05
+    ],
+    [
+     "06/anova/p_city_hc3",
+     ">=",
+     0.05
+    ],
+    [
+     "derived/city_min",
+     ">=",
+     58
+    ],
+    [
+     "derived/city_max",
+     "<=",
+     75
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "h1",
+    "conclusions"
+   ],
+   "says": "H1 supported: time explains far more (title, box, table, notes)",
+   "if": [
+    [
+     "07/h1/verdict",
+     "==",
+     "supported"
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "h1"
+   ],
+   "says": "After time, weather adds almost nothing",
+   "if": [
+    [
+     "07/h1/delta_r2_weather_after_time",
+     "<",
+     0.005
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "h1",
+    "ev_models"
+   ],
+   "says": "On the last days, the error is lower with time than with the garage average, but far from perfect",
+   "if": [
+    [
+     "07/h1/time_predicts_well_on_last_days",
+     "==",
+     true
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "h2",
+    "conclusions"
+   ],
+   "says": "H2 not supported (title, box, table, notes)",
+   "if": [
+    [
+     "07/h2/verdict",
+     "==",
+     "not supported"
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "h2",
+    "conclusions"
+   ],
+   "says": "Centre garages are emptier on rainy days («opposite direction»)",
+   "if": [
+    [
+     "effects/Centre/ci_high_pp",
+     "<",
+     0
+    ],
+    [
+     "07/h2/type_gap_pp",
+     "<",
+     0
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "h2"
+   ],
+   "says": "Periphery: no clear change (the interval includes zero)",
+   "if": [
+    [
+     "effects/Periphery/ci_low_pp",
+     "<",
+     0
+    ],
+    [
+     "effects/Periphery/ci_high_pp",
+     ">",
+     0
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "h2"
+   ],
+   "says": "Rain × type is just significant and borderline",
+   "if": [
+    [
+     "07/h2/p_type_clustered",
+     "<",
+     0.05
+    ],
+    [
+     "07/h2/difference_checks/borderline",
+     "==",
+     true
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "h2",
+    "conclusions"
+   ],
+   "says": "Rain × city is not significant, no clear difference between the cities",
+   "if": [
+    [
+     "07/h2/p_city_clustered",
+     ">=",
+     0.05
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "types",
+    "conclusions"
+   ],
+   "says": "Centre garages are fuller, and this is significant",
+   "if": [
+    [
+     "06/anova/type_gap_ci_low_pp",
+     ">",
+     0
+    ],
+    [
+     "06/anova/p_type",
+     "<",
+     0.05
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "types",
+    "conclusions",
+    "ev_overview"
+   ],
+   "says": "Two usage profiles, no separate shopping profile",
+   "if": [
+    [
+     "09/chosen_k",
+     "==",
+     2
+    ],
+    [
+     "09/clusters/All-day demand/garages",
+     ">",
+     0
+    ],
+    [
+     "09/clusters/Commuter (weekday)/garages",
+     ">",
+     0
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "types"
+   ],
+   "says": "The separation of the profiles is weak",
+   "if": [
+    [
+     "09/silhouette",
+     "<",
+     0.5
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "types",
+    "ev_tests"
+   ],
+   "says": "Link between profile and garage type is significant, but depends on the number of clusters",
+   "if": [
+    [
+     "09/chi_squared/p",
+     "<",
+     0.05
+    ],
+    [
+     "09/chi_squared/other_k/k_3/p",
+     ">=",
+     0.05
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "types"
+   ],
+   "says": "Notes: commuter garages are much emptier on Saturdays",
+   "if": [
+    [
+     "09/clusters/Commuter (weekday)/saturday_ratio",
+     "<=",
+     0.8
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "predict",
+    "conclusions"
+   ],
+   "says": "The models do not beat the baseline (title, box, table, notes)",
+   "if": [
+    [
+     "08/verdict",
+     "==",
+     "not better than the baseline"
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "predict",
+    "conclusions",
+    "ev_models"
+   ],
+   "says": "Full hours are predictable (AUC clearly above 0.5)",
+   "if": [
+    [
+     "08/last_days/threshold_95/forest/auc",
+     ">",
+     0.8
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "predict",
+    "ev_models"
+   ],
+   "says": "On the last days, the random forest finds fewer full hours than the baseline, but its warnings are more often right",
+   "if": [
+    [
+     "derived/forest_minus_baseline_recall",
+     "<",
+     0
+    ],
+    [
+     "derived/forest_minus_baseline_precision",
+     ">",
+     0
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "ev_models"
+   ],
+   "says": "Weather does not lower the error further",
+   "if": [
+    [
+     "derived/rmse_gain_of_weather",
+     "<",
+     0.1
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "ev_tests"
+   ],
+   "says": "It got colder over the weeks",
+   "if": [
+    [
+     "07/correlation/pairs/week_number__temperature/r",
+     "<",
+     0
+    ],
+    [
+     "07/correlation/pairs/week_number__temperature/p",
+     "<",
+     0.05
+    ]
+   ]
+  },
+  {
+   "slides": [
+    "limits"
+   ],
+   "says": "One season only, few holidays",
+   "if": [
+    [
+     "meta/days",
+     "<",
+     100
+    ]
+   ]
+  }
+ ]
+}

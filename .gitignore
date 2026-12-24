@@ -25,3 +25,8 @@ submission/
 
 # Comparison of two result files (update_data.sh)
 analysis/results_comparison.csv
+
+# Final presentation (submitted on Moodle, never committed)
+presentation/*.pptx
+presentation/*.pdf
+presentation/~$*

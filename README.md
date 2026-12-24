@@ -127,7 +127,12 @@ parking_analytics/
 │
 ├── docs/
 │   ├── DECISIONS.md                   decisions and their reasons
+│   ├── FINAL_UPDATE.md                steps and texts for the final data
 │   └── OPEN_POINTS.md                 gaps in the data and open work
+│
+├── presentation/                      the PPTX and PDF stay outside of Git
+│   ├── update_presentation.py         writes new numbers and figures into the deck
+│   └── slide_bindings.json            which number of the results belongs where
 │
 ├── server/                            setup of the VPS
 │   ├── docker-compose.yml             PostgreSQL, pgAdmin, collector
@@ -328,7 +333,7 @@ A dump of the database can be analysed locally without access to the server. Thi
 ./update_data.sh input/<dump file> 2026-12-27 --final    # marked as final
 ```
 
-The script restores the dump into a new database, sets the read rights, adds the event columns and the events, and checks that all time slots and weather hours exist up to the last day. If something is missing, it stops. Then it runs all notebooks and compares the old and new values of `results_summary.json`. The weather of a day is complete only after the collector run at about 08:10 on the next day.
+The script restores the dump into a new database, sets the read rights, adds the event columns and the events, and checks that all time slots and weather hours exist up to the last day. If something is missing, it stops. Then it runs all notebooks and compares the old and new values of `results_summary.json`. [docs/FINAL_UPDATE.md](docs/FINAL_UPDATE.md) lists the steps after that. The weather of a day is complete only after the collector run at about 08:10 on the next day.
 
 ## Data Model (PostgreSQL)
 

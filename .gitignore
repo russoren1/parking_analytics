@@ -22,3 +22,6 @@ analysis/garage_clusters.csv
 *.dump
 input/
 submission/
+
+# Comparison of two result files (update_data.sh)
+analysis/results_comparison.csv

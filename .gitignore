@@ -17,3 +17,8 @@ analysis/garage_clusters.csv
 
 # macOS
 .DS_Store
+
+# Database dumps, inputs and the Moodle submission (never commit)
+*.dump
+input/
+submission/

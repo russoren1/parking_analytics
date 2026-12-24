@@ -262,6 +262,7 @@ Database: $DATABASE (set PG_DATABASE=$DATABASE to run single notebooks on it)
 Next steps:
   1. Read the comparison above, first "TEXT CHANGED" (verdicts). Table: analysis/results_comparison.csv
   2. Work through docs/FINAL_UPDATE.md (texts that depend on the results or on the period).
-  3. Update the numbers and figures of the presentation with the presentation script named there.
-  4. Check the changes with git diff, then commit.
+  3. python analysis/update_readme.py writes the results section of README.md.
+  4. Update the numbers and figures of the presentation with the presentation script named in docs/FINAL_UPDATE.md.
+  5. Check the changes with git diff, then commit.
 EOF

@@ -121,6 +121,7 @@ parking_analytics/
 │   ├── config.py                      window, database connection, saving of results
 │   ├── results_summary.json           all key numbers, written by the notebooks
 │   ├── compare_results.py             compares two versions of the results
+│   ├── check_regression.py            checks that the autumn results are still reproduced
 │   ├── update_readme.py               writes the results section of this file
 │   └── sql/                           shared cleaning rules as SQL
 │

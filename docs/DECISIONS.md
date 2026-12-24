@@ -33,7 +33,7 @@ If no visitor number is documented, `attendance` stays empty, `size_class` is `u
 The capacity of a venue is only given as a marked upper bound and never makes an event `large`.
 
 **8. Planned events.** Events are researched up to 10 January 2027. Events that have not taken place yet have the status `planned`.
-They count only once it is documented that they took place and how many people came. Until then they are ignored by Notebook 03.
+They count only once it is documented that they took place and a visitor number is published. Zibelemärit is the only counting event with an expected number (80,000) instead of a reported one. Until then they are ignored by Notebook 03.
 
 **9. Time window of an event.** `event_hour` is 1 from two hours before the start until the end of a large event. Without a known end time, 3 hours are assumed.
 `event_day` is 1 if this window overlaps with 10:00–18:00 on that day. For multi-day events the start and end times of the row are the daily opening hours, and the event counts on each day.
@@ -48,7 +48,7 @@ A sensitivity check moves it to `seasonal_event`. This decision was committed be
 
 ## Hypotheses
 
-**12. The decision rules stay as announced.**
+**12. Decision rules.** The two criteria come from the concept presentation of 1 December 2026 (slide "Expected results and how we test them"): the ΔR² of time clearly larger than that of weather, and both joint F-tests with p < 0.05. The case "partly supported" and the wording for a wrong direction were written down on 24 December 2026, before the models ran on the new data.
 
 - H1 is decided by the increase in R² of the time block compared with the weather block. The Wald test clustered by date is additional information at most.
 - H2 counts as supported only if the direction is as expected (centre rises more than periphery) and both joint F-tests (`rain × type`, `rain × city`, clustered by city and date) have p < 0.05. If only a part holds, the verdict is "partly supported" and names that part. If the direction is wrong, H2 is not supported.
@@ -65,7 +65,7 @@ A sensitivity check moves it to `seasonal_event`. This decision was committed be
 
 These limits put the rules into code. They were written when the notebooks were rebuilt on 24 December 2026. The November results were already known then, so they are not a pre-registration. We checked that no verdict lies close to a limit.
 
-**16. H1, "far better".** Time counts as far better than weather if its ΔR² is at least 5 times as large in both comparisons (alone and after the other block). The measured factor is about 100, so the exact limit does not matter.
+**16. H1, "far better".** Time counts as far better than weather if its ΔR² is at least 5 times as large in both comparisons (alone and after the other block). The measured factor is about 100 alone and more than 1,000 after the other block, so the exact limit does not matter.
 
 **17. Prediction of later days.** Time predicts well if it removes at least 10% of the squared error of the garage mean on the last days. This statement is additional and does not decide H1.
 

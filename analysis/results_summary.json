@@ -328,6 +328,15 @@
       "St. Gallen": 69.915684,
       "Basel": 70.355054
     },
+    "mean_occupancy_by_city_without_constant_feeds_pct": {
+      "Basel": 68.307715,
+      "Bern": 66.698166,
+      "Lucerne": 68.671851,
+      "St. Gallen": 73.720427,
+      "Winterthur": 61.506327,
+      "Zurich": 62.343528
+    },
+    "city_order_depends_on_constant_feeds": true,
     "public_holiday_city_days": 3,
     "public_holiday_max_diff_weekday_pp": 0.080983,
     "public_holiday_max_diff_saturday_pp": 0.0,
@@ -460,6 +469,22 @@
       "paired_rain_difference_pp": -1.8935831
     },
     "conclusions_same_including_public_holidays": true,
+    "anova_without_constant_feeds": {
+      "garages": 95,
+      "left_out": [
+        "bs:rebgasse",
+        "sg:25"
+      ],
+      "f_city": 0.60641244,
+      "p_city": 0.69515482,
+      "f_type": 9.7158171,
+      "p_type": 0.0024679735,
+      "p_city_hc3": 0.77245515,
+      "p_type_hc3": 0.0029762584,
+      "type_gap_pp": 15.964095,
+      "type_gap_ci_low_pp": 5.786015,
+      "type_gap_ci_high_pp": 26.142174
+    },
     "levene": {
       "city": {
         "groups": 6,
@@ -1058,6 +1083,40 @@
           "sg:25",
           "bs:rebgasse"
         ]
+      },
+      "clustered_by_date": {
+        "centre": {
+          "effect_pp": -2.5616084,
+          "ci_low_pp": -4.0232443,
+          "ci_high_pp": -1.0999725,
+          "p": 0.00093764682
+        },
+        "difference": {
+          "effect_pp": -2.9628177,
+          "ci_low_pp": -6.5120329,
+          "ci_high_pp": 0.58639752,
+          "p": 0.099802437
+        }
+      },
+      "difference_checks": {
+        "p_by_check": {
+          "Autumn window": 0.0028971737,
+          "Without public and school holidays": 0.0065890773,
+          "Without constant feed (90%)": 0.041756025,
+          "1,250 m": 0.044070233,
+          "No calendar controls": 0.044135829,
+          "Main model": 0.044168468,
+          "Alternative event column": 0.044169484,
+          "Seasonal events added": 0.04420341,
+          "Fair as seasonal event": 0.044211359,
+          "750 m": 0.050145213,
+          "Without constant feed (95%)": 0.050593393,
+          "Distance (per km)": 0.091078242,
+          "Clustered by date": 0.099802437
+        },
+        "below_0_05": 9,
+        "checks": 13,
+        "borderline": true
       },
       "rainy_days_by_city": {
         "be": 10,

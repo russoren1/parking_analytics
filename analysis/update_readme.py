@@ -63,6 +63,9 @@ def results_section(r):
         f"| Centre minus periphery | {interval(gap)} |",
         "",
         f"Joint tests: rain × type {p_text(h2['p_type_clustered'])}, rain × city {p_text(h2['p_city_clustered'])}. "
+        + ("The difference between centre and periphery is borderline: it depends on the definition and the clustering "
+           f"(p < 0.05 in {h2['difference_checks']['below_0_05']} of {h2['difference_checks']['checks']} checks). "
+           if h2["difference_checks"]["borderline"] else "") +
         f"Rainy days per city: {', '.join(f'{CITIES[c]} {n:.0f}' for c, n in h2['rainy_days_by_city'].items())}.",
         "",
         "**Other results**",
@@ -75,7 +78,8 @@ def results_section(r):
         f"- **Full garages (classification):** {r['08']['verdict']}.",
         f"- **Usage profiles (k-means):** k = {r['09']['chosen_k']}: "
         + ", ".join(f"{name} ({values['garages']} garages)" for name, values in r["09"]["clusters"].items())
-        + f". Link with the garage type: {p_text(r['09']['chi_squared']['p'])} (chi-squared).",
+        + f". Link with the garage type: {p_text(r['09']['chi_squared']['p'])} "
+        "(chi-squared), but this depends on the number of clusters. The names describe the shape of the profile, not the purpose of a trip.",
         f"- **Events:** {r['03']['events_counted']} large events count "
         f"({', '.join(f'{CITIES[c]} {n}' for c, n in events.items())}). From Monday to Saturday, "
         f"{calendar['event_day']['all']} of {calendar['mon_sat_days']['all']} city-days have a large event, "

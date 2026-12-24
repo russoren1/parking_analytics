@@ -53,13 +53,13 @@ On the last 10 days, which the models have not seen, time lowers the RMSE from 2
 | Periphery | +0.40 pp | -2.26 to +3.07 | p = 0.767 |
 | Centre minus periphery | -2.96 pp | -5.85 to -0.08 | p = 0.044 |
 
-Joint tests: rain × type p = 0.044, rain × city p = 0.164. Rainy days per city: Bern 10, Basel 10, Lucerne 9, St. Gallen 10, Winterthur 11, Zurich 12.
+Joint tests: rain × type p = 0.044, rain × city p = 0.164. The difference between centre and periphery is borderline: it depends on the definition and the clustering (p < 0.05 in 9 of 13 checks). Rainy days per city: Bern 10, Basel 10, Lucerne 9, St. Gallen 10, Winterthur 11, Zurich 12.
 
 **Other results**
 
 - **Cities and types (ANOVA):** centre garages are 18.3 pp fuller than periphery garages (p < 0.001). The city means do not differ clearly (p = 0.647).
 - **Full garages (classification):** not better than the baseline.
-- **Usage profiles (k-means):** k = 2: All-day demand (72 garages), Commuter (weekday) (24 garages). Link with the garage type: p = 0.027 (chi-squared).
+- **Usage profiles (k-means):** k = 2: All-day demand (72 garages), Commuter (weekday) (24 garages). Link with the garage type: p = 0.027 (chi-squared), but this depends on the number of clusters. The names describe the shape of the profile, not the purpose of a trip.
 - **Events:** 47 large events count (Bern 16, Basel 5, Lucerne 5, St. Gallen 6, Winterthur 2, Zurich 13). From Monday to Saturday, 64 of 300 city-days have a large event, 17 are school holidays and 1 is a public holiday.
 
 All numbers come from [results_summary.json](analysis/results_summary.json), which the notebooks write.

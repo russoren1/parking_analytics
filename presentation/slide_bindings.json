@@ -54,7 +54,7 @@
   {
    "slide": "outline",
    "shape": "notes",
-   "text": "Our presentation has six parts. We start with the problem, followed by our objective, research question and hypotheses. Then we present our data and methods. The main part is our results. We end with the limitations, our conclusions and how we used AI. All results are provisional: they include the data up to {meta/last_day|day_long}."
+   "text": "Our presentation has six parts. We start with the problem, followed by our objective, research question and hypotheses. Then we present our data and methods. The main part is our results. We end with the limitations, our conclusions and how we used AI. Our data run from 27 October to {meta/last_day|day_long}."
   },
   {
    "slide": "flow",
@@ -154,7 +154,7 @@
   {
    "slide": "h1",
    "shape": "Text 12",
-   "text": "{07/h1/holdout/last_days/models/ols_t/rmse_pp|f1} vs. {07/h1/holdout/last_days/models/garage_mean_only/rmse_pp|f1}"
+   "text": "{07/h1/holdout/last_days/models/ols_t/rmse_pp|f1} vs. {07/h1/holdout/last_days/models/ols_0/rmse_pp|f1}"
   },
   {
    "slide": "h1",
@@ -174,7 +174,7 @@
   {
    "slide": "h1",
    "shape": "notes",
-   "text": "[Point to the last box.] We also tested the last {07/h1/holdout/last_days/test_days|int} days, which the model had not seen. The RMSE is the typical error. It is {07/h1/holdout/last_days/models/ols_t/rmse_pp|f1} points with time and {07/h1/holdout/last_days/models/garage_mean_only/rmse_pp|f1} points with only the garage average. That is better, but far from perfect."
+   "text": "[Point to the last box.] We also tested the last {07/h1/holdout/last_days/test_days|int} days, which the model had not seen. The RMSE is the typical error. It is {07/h1/holdout/last_days/models/ols_t/rmse_pp|f1} points with time and {07/h1/holdout/last_days/models/ols_0/rmse_pp|f1} points without it. That is better, but far from perfect."
   },
   {
    "slide": "h2",
@@ -204,7 +204,7 @@
   {
    "slide": "h2",
    "shape": "Takeaway",
-   "text": "Rain × type: {07/h2/p_type_clustered|p}, but in the opposite direction and borderline (p < 0.05 in {07/h2/difference_checks/below_0_05|int} of {07/h2/difference_checks/checks|int} checks)."
+   "text": "Rain × type: {07/h2/p_type_clustered|p}, not significant. Without holidays, the gap is {07/h2/sensitivity/without_public_and_school_holidays/type_gap_pp|s1} pp ({07/h2/sensitivity/without_public_and_school_holidays/p_type_clustered|p}): the wrong direction."
   },
   {
    "slide": "h2",
@@ -215,11 +215,6 @@
    "slide": "h2",
    "shape": "notes",
    "text": "In the centre, occupancy is about {effects/Centre/effect_pp|abs1} percentage points lower on rainy days, not higher. In the periphery, we see no clear change."
-  },
-  {
-   "slide": "h2",
-   "shape": "notes",
-   "text": "The test for rain and garage type is just significant, but in the opposite direction. This difference is borderline: it holds in {07/h2/difference_checks/below_0_05|int} of {07/h2/difference_checks/checks|int} checks. Our verdict rests on the wrong direction in the centre."
   },
   {
    "slide": "types",
@@ -266,7 +261,7 @@
   {
    "slide": "types",
    "shape": "Cluster description",
-   "text": "Garage type: {09/chi_squared/p|p} (chi-squared), but this depends on the number of clusters. In the concept we saw three profiles. More data changed this."
+   "text": "Garage type: no significant link ({09/chi_squared/p|p}, chi-squared), but this depends on the number of clusters. In the concept we saw three profiles. More data changed this."
   },
   {
    "slide": "types",
@@ -508,27 +503,27 @@
   {
    "slide": "ev_models",
    "shape": "Table regression",
-   "text": "{07/h1/holdout/last_days/models/garage_mean_only/r2|f2}",
+   "text": "{07/h1/holdout/last_days/models/ols_0/r2|f2}",
    "cell": [
-    "Average of the garage only",
+    "Garage average and controls",
     "R²"
    ]
   },
   {
    "slide": "ev_models",
    "shape": "Table regression",
-   "text": "{07/h1/holdout/last_days/models/garage_mean_only/rmse_pp|f1}",
+   "text": "{07/h1/holdout/last_days/models/ols_0/rmse_pp|f1}",
    "cell": [
-    "Average of the garage only",
+    "Garage average and controls",
     "RMSE (pp)"
    ]
   },
   {
    "slide": "ev_models",
    "shape": "Table regression",
-   "text": "{07/h1/holdout/last_days/models/garage_mean_only/mae_pp|f1}",
+   "text": "{07/h1/holdout/last_days/models/ols_0/mae_pp|f1}",
    "cell": [
-    "Average of the garage only",
+    "Garage average and controls",
     "MAE (pp)"
    ]
   },
@@ -788,12 +783,12 @@
   {
    "slide": "ev_models",
    "shape": "Interpretation",
-   "text": "R²: the time model explains {07/h1/holdout/last_days/models/ols_t/r2|x100_0} % of the variation on new days, the garage average alone {07/h1/holdout/last_days/models/garage_mean_only/r2|x100_0} %."
+   "text": "R²: the time model explains {07/h1/holdout/last_days/models/ols_t/r2|x100_0} % of the variation on new days, the garage average and controls {07/h1/holdout/last_days/models/ols_0/r2|x100_0} %."
   },
   {
    "slide": "ev_models",
    "shape": "Interpretation",
-   "text": "RMSE: the typical error falls from {07/h1/holdout/last_days/models/garage_mean_only/rmse_pp|f1} to {07/h1/holdout/last_days/models/ols_t/rmse_pp|f1} percentage points. Weather does not lower it further."
+   "text": "RMSE: the typical error falls from {07/h1/holdout/last_days/models/ols_0/rmse_pp|f1} to {07/h1/holdout/last_days/models/ols_t/rmse_pp|f1} percentage points with time. With weather added, it is {07/h1/holdout/last_days/models/ols_tw/rmse_pp|f1}."
   },
   {
    "slide": "ev_models",
@@ -844,7 +839,7 @@
   {
    "slide": "ev_tests",
    "shape": "Reading",
-   "text": "It got colder over the weeks, so temperature and week share information. With {09/chi_squared/other_k/k_3/p|p} for three clusters, the chi-squared result is not stable."
+   "text": "It got colder over the weeks, so temperature and week share information. The chi-squared result depends on the number of clusters: {09/chi_squared/other_k/k_3/p|p} with three, {09/chi_squared/other_k/k_4/p|p} with four."
   }
  ],
  "figures": [
@@ -1208,19 +1203,6 @@
  "statements": [
   {
    "slides": [
-    "outline"
-   ],
-   "says": "Notes: «All results are provisional»",
-   "if": [
-    [
-     "meta/provisional",
-     "==",
-     true
-    ]
-   ]
-  },
-  {
-   "slides": [
     "flow",
     "ev_join"
    ],
@@ -1377,17 +1359,22 @@
    "slides": [
     "h2"
    ],
-   "says": "Rain × type is just significant and borderline",
+   "says": "Rain × type is not significant; without holidays it is, in the wrong direction",
    "if": [
     [
      "07/h2/p_type_clustered",
+     ">=",
+     0.05
+    ],
+    [
+     "07/h2/sensitivity/without_public_and_school_holidays/p_type_clustered",
      "<",
      0.05
     ],
     [
-     "07/h2/difference_checks/borderline",
-     "==",
-     true
+     "07/h2/sensitivity/without_public_and_school_holidays/type_gap_pp",
+     "<",
+     0
     ]
    ]
   },
@@ -1467,16 +1454,16 @@
     "types",
     "ev_tests"
    ],
-   "says": "Link between profile and garage type is significant, but depends on the number of clusters",
+   "says": "No significant link between profile and garage type, but this depends on the number of clusters",
    "if": [
     [
      "09/chi_squared/p",
-     "<",
+     ">=",
      0.05
     ],
     [
-     "09/chi_squared/other_k/k_3/p",
-     ">=",
+     "09/chi_squared/other_k/k_4/p",
+     "<",
      0.05
     ]
    ]
@@ -1572,12 +1559,12 @@
    "slides": [
     "ev_models"
    ],
-   "says": "Weather does not lower the error further",
+   "says": "Weather lowers the error a little more",
    "if": [
     [
      "derived/rmse_gain_of_weather",
-     "<",
-     0.1
+     ">",
+     0
     ]
    ]
   },

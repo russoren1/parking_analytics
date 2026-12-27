@@ -1,7 +1,7 @@
 # Decisions
 
 Methodological and practical decisions for the final analysis, with the reason for each.
-Decisions 1–12 were written down on 24 December 2026, before any model with calendar or event variables was run. The end date (decision 1) was fixed on 27 December 2026, before the final run.
+Decisions 1–12 were written down on 24 December 2026, before any model with calendar or event variables was run. The end date (decision 1) was fixed on 27 December 2026, before the final run. The numbers in decisions 5, 16 and 21 were updated after it.
 
 ## Analysis window
 
@@ -19,8 +19,8 @@ Reason: on a public holiday most shops and offices are closed. A single such day
 **4. Regression and classification keep public holidays.** Notebooks 07 and 08 keep these days and add a control variable (`public_holiday`).
 Sensitivity checks repeat the models without public and school holidays.
 
-**5. Holiday coefficients are controls, not findings.** Up to 23 December only one Monday–Saturday city-day is a public holiday (Lucerne, 8 December).
-All Saints' Day falls on a Sunday. School holidays start between 19 and 21 December, and Bern has none in the window.
+**5. Holiday coefficients are controls, not findings.** Only 13 of 318 Monday–Saturday city-days are public holidays: 25 and 26 December in all six cities and 8 December in Lucerne.
+All Saints' Day falls on a Sunday. School holidays cover 34 city-days. They start between 19 and 21 December, in Bern on 25 December.
 
 ## Events
 
@@ -64,7 +64,7 @@ A sensitivity check moves it to `seasonal_event`. This decision was committed be
 
 These limits put the rules into code. They were written when the notebooks were rebuilt on 24 December 2026. The November results were already known then, so they are not a pre-registration. We checked that no verdict lies close to a limit.
 
-**16. H1, "far better".** Time counts as far better than weather if its ΔR² is at least 5 times as large in both comparisons (alone and after the other block). The measured factor is about 100 alone and more than 1,000 after the other block, so the exact limit does not matter.
+**16. H1, "far better".** Time counts as far better than weather if its ΔR² is at least 5 times as large in both comparisons (alone and after the other block). The measured factor is about 170 alone and about 510 after the other block, so the exact limit does not matter.
 
 **17. Prediction of later days.** Time predicts well if it removes at least 10% of the squared error of the garage mean on the last days. This statement is additional and does not decide H1.
 
@@ -74,4 +74,4 @@ These limits put the rules into code. They were written when the notebooks were 
 
 **20. Nearly constant feeds.** Two sensitivity checks leave out garages whose most frequent hourly value covers at least 95% or 90% of their hours. The main analysis keeps them.
 
-**21. Rendez-vous Bundesplatz (Bern).** The light show lasts 36 days. Like the Basel Autumn Fair (decision 11) it is a city event in one city and counts in `event_day` and `event_hour`. Because the window starts two hours before the show at 19:00, every day until 21 November is an event day in Bern. This explains 32 event days in Bern. The models without calendar and event controls lead to the same verdicts.
+**21. Rendez-vous Bundesplatz (Bern).** The light show lasts 36 days. Like the Basel Autumn Fair (decision 11) it is a city event in one city and counts in `event_day` and `event_hour`. Because the window starts two hours before the show at 19:00, every day until 21 November is an event day in Bern. This explains most of the 34 event days in Bern. The models without calendar and event controls lead to the same verdicts.

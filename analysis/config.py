@@ -1,4 +1,4 @@
-"""Shared settings of Notebooks 00 and 02-10: analysis window, database connection and results file.
+"""Shared settings of Notebooks 00 and 02-11: analysis window, database connection and results file.
 
 The window is defined once in analysis_window.json. The environment variable
 PARKING_END_DATE (exclusive, local date in Zurich) overrides the end date.

@@ -108,3 +108,12 @@ Reliability: we group the forecast risks in steps of 10 points and compare them 
 **29. Alternative garage.** If the forest says "full", we suggest the nearest garage within 500 m with a forecast below 85% (straight line in LV95, nearest neighbour as in week 5). We count how often there is an alternative and how often it really had room (maximum below 95% in this hour). Garages with constant data are never suggested. Two entries at the same address (City West in Bern) are the same place and not an alternative to each other. For comparison we show how often the nearest garage had room without a forecast.
 
 **30. Maps.** Both maps show a normal week without public holidays and events. The forest is trained on all days up to 26 December. The occupancy 7 days before is replaced by the usual pattern without public holidays, because Christmas was not a normal week. "Weekday" is the mean of the forecasts for Monday to Friday.
+
+### Notes added after the calculation
+
+The rules above are unchanged. A second calculation with separate code confirmed the results and showed four points that the rules did not mention:
+
+- **Capacity (decisions 24 and 25).** The corrected capacity is also part of the feature `capacity` and of the occupancy itself. For four garages it uses measurements from after the first training Sunday. With the data as known on each Sunday, the error of the forest changes by about 0.03 points, and no comparison with the usual pattern changes.
+- **Selection of the garages (decision 25).** With the data as known on each Sunday, one more garage (Messe in Zurich) would have been in the normal weeks. Its source stopped updating later.
+- **Forest and decision tree (decision 28).** For "will it be full" the difference lies close to our limit. With another random seed the forest sometimes counts as better. We keep the result of the notebook and do not call either of them the winner.
+- **Events (decision 24).** An announced event without a report afterwards counts as no event. Without the event feature the error is practically the same.

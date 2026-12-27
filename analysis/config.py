@@ -18,7 +18,6 @@ START_DATE = date.fromisoformat(_window["start_date"])
 END_DATE = date.fromisoformat(os.getenv("PARKING_END_DATE") or _window["end_date_exclusive"])
 LAST_DAY = END_DATE - timedelta(days=1)          # last day in the analysis
 N_DAYS = (END_DATE - START_DATE).days
-PROVISIONAL = bool(_window["provisional"])
 if N_DAYS < 1:
     raise ValueError("PARKING_END_DATE must be later than the start date.")
 
@@ -29,7 +28,7 @@ def day_text(day):
 
 
 WINDOW_TEXT = f"{day_text(START_DATE)} to {day_text(LAST_DAY)}"
-STATUS_TEXT = "Provisional results" if PROVISIONAL else "Final results"
+STATUS_TEXT = "Final results"
 
 # Parameters of the shared SQL files
 QUERY_PARAMS = {"start_date": START_DATE, "end_date": END_DATE}
@@ -77,7 +76,7 @@ def save_results(section, values):
         results = json.loads(RESULTS_FILE.read_text(encoding="utf-8"))
     results["meta"] = {
         "start_date": START_DATE.isoformat(), "last_day": LAST_DAY.isoformat(),
-        "days": N_DAYS, "window": WINDOW_TEXT, "provisional": PROVISIONAL,
+        "days": N_DAYS, "window": WINDOW_TEXT,
     }
     results[section] = _plain(values)
     ordered = {key: results[key] for key in ["meta", *sorted(k for k in results if k != "meta")]}

@@ -68,6 +68,29 @@ The rules behind the verdicts are in [docs/DECISIONS.md](docs/DECISIONS.md). Pub
 
 A possible explanation for the H2 result: some shopping trips to the centre are postponed or cancelled when it rains. The data contain no trip purposes, so we cannot test this.
 
+## Forecast for the next week
+
+On Sunday evening we predict every garage for every hour of the next week, from 06:00 to 21:00. [Notebook 11](analysis/11_forecast.ipynb) tests this on five weeks that the models had not seen. The table shows the mean error in percentage points:
+
+| Method | Four normal weeks | Christmas week |
+|---|---:|---:|
+| Usual pattern (no model) | 9.0 pp | 19.4 pp |
+| Linear regression | 8.5 pp | 17.9 pp |
+| Decision tree | 9.0 pp | 19.7 pp |
+| Random forest | 8.1 pp | 19.2 pp |
+
+- **How full?** In normal weeks the random forest is better than the usual pattern of the garage, but the gain is small. Linear regression is about as good. The decision tree is not better than the usual pattern.
+- **Will it be full?** In normal weeks the forest finds 71% of the full hours, and 83% of its warnings are right (usual pattern: 64% and 78%).
+- **Christmas week:** no method is reliable. Only 39% of the warnings of the forest are right.
+- **Another garage:** for 78% of the warnings in normal weeks there is a garage within 500 m with a forecast below 85%. It really had room in 88% of these cases.
+
+In Notebook 08 the models did not know the history of a garage, and they were not better than the baseline. Here they know its usual pattern and the value of last week. The rules were written down before the calculation (decisions 22 to 30 in [docs/DECISIONS.md](docs/DECISIONS.md)).
+
+The notebook also writes two maps for a normal week without holidays and events. Git ignores both files.
+
+- `parking_forecast_map.html`: open it in a browser with internet access. Move the slider and click on a garage.
+- `parking_forecast_3d.kmz`: open it in Google Earth Pro. The height of a column is the expected occupancy, the colour is the risk that the garage is full.
+
 ## Data quality and missing events
 
 Some gaps remain in our data:
@@ -89,7 +112,7 @@ The event list is not complete:
 ```
  VPS (data collection, runs 24/7)                    GitHub Codespaces (analysis)
  ┌───────────────────────────────────────┐          ┌──────────────────────────────┐
- │ systemd timers start the notebooks    │          │ analysis/00, 02 ... 10       │
+ │ systemd timers start the notebooks    │          │ analysis/00, 02 ... 11       │
  │ in data_collection/ with papermill:   │          │ read the data with the       │
  │  01a parking data   every 15 minutes  │          │ read-only user "analyst"     │
  │  01b weather data   once a day        │  ─────►  │ (SQLAlchemy + pandas)        │
@@ -131,6 +154,7 @@ parking_analytics/
 │   ├── 08_classification.ipynb
 │   ├── 09_kmeans_clustering.ipynb
 │   ├── 10_sql_queries_postgres.ipynb
+│   ├── 11_forecast.ipynb             forecast for the next week, two maps
 │   ├── analysis_window.json           start and end of the analysis window
 │   ├── config.py                      window, database connection, saving of results
 │   └── sql/                           shared cleaning rules as SQL
@@ -288,7 +312,7 @@ The notebooks are read at each run, a rebuild is only needed if `server/requirem
 
 **3. Create a Codespace:** Code → Codespaces → Create codespace. The libraries are installed automatically (`requirements.txt`). Wait until the postCreateCommand has finished.
 
-**4. Run the notebooks in this order: 02, 03, 04, 06, 07, 08, 09, 05, 10.** Notebook 05 comes after 09, because its map shows the clusters. Notebook 00 only checks the data collection and can run at any time.
+**4. Run the notebooks in this order: 02, 03, 04, 06, 07, 08, 09, 05, 10, 11.** Notebook 05 comes after 09, because its map shows the clusters. Notebook 00 only checks the data collection and can run at any time.
 
 | Notebook | Content | Output |
 |---|---|---|
@@ -302,10 +326,11 @@ The notebooks are read at each run, a rebuild is only needed if `server/requirem
 | `09_kmeans_clustering` | Cluster normalised daily profiles, map their locations and test association with geographic type | `garage_clusters.csv`, `fig_cluster_profiles.png`, `fig_clusters_map.png` |
 | `05_map_parking_garages` | City maps of occupancy and interactive occupancy/cluster layers | `fig_map_occupancy.png`, `parking_garages_map.html` |
 | [`10_sql_queries_postgres`](analysis/10_sql_queries_postgres.ipynb) | Query PostgreSQL from Python, with joins (weather, holidays, events), aggregations and a window function | SQL and result tables in the notebook |
+| [`11_forecast`](analysis/11_forecast.ipynb) | Forecast for the next week with a rolling test, nearest free garage, interactive map and 3D map | `fig_forecast_*.png`, `fig_location_zurich.png`, `parking_forecast_map.html`, `parking_forecast_3d.kmz` |
 
 **5. Analysis window.** The window is defined only in [analysis_window.json](analysis/analysis_window.json) and read by `config.py`. All dates are local (Europe/Zurich), and the end date is exclusive. The environment variable `PARKING_END_DATE` overrides the end date, for example `PARKING_END_DATE=2026-11-28` for the autumn window. Run all notebooks again after a change, in the order above. The notebooks also save their key numbers in `analysis/results_summary.json`. Git ignores this file.
 
-**Public holidays.** The daily profiles, the map, the ANOVA and the clusters (Notebooks 04, 05, 06 and 09) leave out public holidays and show a comparison with them. The regressions and the classification (07 and 08) keep these days and use a control variable.
+**Public holidays.** The daily profiles, the map, the ANOVA and the clusters (Notebooks 04, 05, 06 and 09) leave out public holidays and show a comparison with them. The regressions, the classification and the forecast (07, 08 and 11) keep these days and use a control variable.
 
 **6. Garage types.** Notebook 02 classifies a garage as `centre` within 1,000 m great-circle distance of the local shopping core. [shopping_centres.csv](analysis/shopping_centres.csv) records the six fixed address anchors and their sources. [garage_info.csv](analysis/garage_info.csv) records the reviewed garage coordinates, sources and types used in the clustering analysis.
 

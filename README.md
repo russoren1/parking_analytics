@@ -59,7 +59,7 @@ Joint tests: rain × type p = 0.192, rain × city p = 0.713. The difference betw
 
 - **Cities and types (ANOVA):** centre garages are 18.0 pp fuller than periphery garages (p < 0.001). The city means do not differ clearly (p = 0.641).
 - **Full garages (classification):** not better than the baseline.
-- **Usage profiles (k-means):** k = 2: All-day demand (72 garages), Commuter (weekday) (24 garages). Link with the garage type: p = 0.085 (chi-squared), but this depends on the number of clusters and on whether public holidays are included. The names describe the shape of the profile, not the purpose of a trip.
+- **Usage profiles (k-means):** k = 3: All-day demand (54 garages), Shopping & evening (27 garages), Commuter (weekday) (15 garages). Link with the garage type: p = 0.094 (chi-squared), but this depends on the number of clusters. The elbow is at 3 to 4 groups, and we take the smaller number. The groups overlap (silhouette 0.27). The names describe the shape of the profile, not the purpose of a trip.
 - **Events:** 58 large events count (Bern 18, Basel 5, Lucerne 5, St. Gallen 6, Winterthur 3, Zurich 21). From Monday to Saturday, 71 of 318 city-days have a large event, 34 are school holidays and 13 are public holidays.
 
 <!-- RESULTS:END -->
@@ -68,9 +68,9 @@ The rules behind the verdicts are in [docs/DECISIONS.md](docs/DECISIONS.md). Pub
 
 A possible explanation for the H2 result: some shopping trips to the centre are postponed or cancelled when it rains. The data contain no trip purposes, so we cannot test this.
 
-## Forecast for the next week
+## Prediction for the next week
 
-On Sunday evening we predict every garage for every hour of the next week, from 06:00 to 21:00. [Notebook 11](analysis/11_forecast.ipynb) tests this on five weeks that the models had not seen. The table shows the mean error in percentage points:
+On Sunday evening we predict every garage for every hour of the next week, from 06:00 to 22:00. [Notebook 11](analysis/11_forecast.ipynb) tests this on five weeks that the models had not seen. The table shows the mean error in percentage points:
 
 | Method | Four normal weeks | Christmas week |
 |---|---:|---:|
@@ -82,14 +82,14 @@ On Sunday evening we predict every garage for every hour of the next week, from 
 - **How full?** In normal weeks the random forest is better than the usual pattern of the garage, but the gain is small. Linear regression is about as good. The decision tree is not better than the usual pattern.
 - **Will it be full?** In normal weeks the forest finds 71% of the full hours, and 83% of its warnings are right (usual pattern: 64% and 78%).
 - **Christmas week:** no method is reliable. Only 39% of the warnings of the forest are right.
-- **Another garage:** for 78% of the warnings in normal weeks there is a garage within 500 m with a forecast below 85%. It really had room in 88% of these cases.
+- **Another garage:** for 78% of the warnings in normal weeks there is a garage within 500 m with a prediction below 85%. It really had room in 88% of these cases. The nearest garage without a prediction had room in 68%.
 
-In Notebook 08 the models were not better than the baseline. Here they also know the value of last week, and every method gets its own limit for a warning. In normal weeks the forecast is a bit too low on average (1.9 pp). The rules were written down before the calculation (decisions 22 to 30 in [docs/DECISIONS.md](docs/DECISIONS.md)).
+In Notebook 08 the models were not better than the baseline. Here they also know the value of last week, and every method gets its own limit for a warning. In normal weeks the prediction is a bit too low on average (1.9 pp). The rules were written down before the calculation (decisions 22 to 30 in [docs/DECISIONS.md](docs/DECISIONS.md)).
 
 The notebook also writes two maps for a normal week without holidays and events. They do not know the last week, so their mean error is about 9 pp, the same as for the usual pattern. Git ignores both files.
 
 - `parking_forecast_map.html`: open it in a browser with internet access. Move the slider and click on a garage.
-- `parking_forecast_3d.kmz`: open it in Google Earth Pro. The height of a column is the expected occupancy, the colour is the risk that the garage is full.
+- `parking_forecast_3d.kmz`: open it in Google Earth Pro. It starts in Winterthur. The height of a column is the expected occupancy, the colour is the risk that the garage is full.
 
 ## Data quality and missing events
 
@@ -154,7 +154,7 @@ parking_analytics/
 │   ├── 08_classification.ipynb
 │   ├── 09_kmeans_clustering.ipynb
 │   ├── 10_sql_queries_postgres.ipynb
-│   ├── 11_forecast.ipynb             forecast for the next week, two maps
+│   ├── 11_forecast.ipynb             prediction for the next week, two maps
 │   ├── analysis_window.json           start and end of the analysis window
 │   ├── config.py                      window, database connection, saving of results
 │   └── sql/                           shared cleaning rules as SQL
@@ -326,11 +326,11 @@ The notebooks are read at each run, a rebuild is only needed if `server/requirem
 | `09_kmeans_clustering` | Cluster normalised daily profiles, map their locations and test association with geographic type | `garage_clusters.csv`, `fig_cluster_profiles.png`, `fig_clusters_map.png` |
 | `05_map_parking_garages` | City maps of occupancy and interactive occupancy/cluster layers | `fig_map_occupancy.png`, `parking_garages_map.html` |
 | [`10_sql_queries_postgres`](analysis/10_sql_queries_postgres.ipynb) | Query PostgreSQL from Python, with joins (weather, holidays, events), aggregations and a window function | SQL and result tables in the notebook |
-| [`11_forecast`](analysis/11_forecast.ipynb) | Forecast for the next week with a rolling test, nearest free garage, interactive map and 3D map | `fig_forecast_*.png`, `fig_location_zurich.png`, `parking_forecast_map.html`, `parking_forecast_3d.kmz` |
+| [`11_forecast`](analysis/11_forecast.ipynb) | Prediction for the next week with a rolling test, nearest free garage, interactive map and 3D map | `fig_forecast_*.png`, `fig_location_zurich.png`, `parking_forecast_map.html`, `parking_forecast_3d.kmz` |
 
 **5. Analysis window.** The window is defined only in [analysis_window.json](analysis/analysis_window.json) and read by `config.py`. All dates are local (Europe/Zurich), and the end date is exclusive. The environment variable `PARKING_END_DATE` overrides the end date, for example `PARKING_END_DATE=2026-11-28` for the autumn window. Run all notebooks again after a change, in the order above. The notebooks also save their key numbers in `analysis/results_summary.json`. Git ignores this file.
 
-**Public holidays.** The daily profiles, the map, the ANOVA and the clusters (Notebooks 04, 05, 06 and 09) leave out public holidays and show a comparison with them. The regressions, the classification and the forecast (07, 08 and 11) keep these days and use a control variable.
+**Public holidays.** The daily profiles, the map, the ANOVA and the clusters (Notebooks 04, 05, 06 and 09) leave out public holidays and show a comparison with them. The regressions, the classification and the prediction (07, 08 and 11) keep these days and use a control variable.
 
 **6. Garage types.** Notebook 02 classifies a garage as `centre` within 1,000 m great-circle distance of the local shopping core. [shopping_centres.csv](analysis/shopping_centres.csv) records the six fixed address anchors and their sources. [garage_info.csv](analysis/garage_info.csv) records the reviewed garage coordinates, sources and types used in the clustering analysis.
 

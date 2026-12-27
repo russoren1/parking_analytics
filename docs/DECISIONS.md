@@ -70,7 +70,9 @@ These limits put the rules into code. They were written when the notebooks were 
 
 **18. Classification.** A model beats the baseline only if recall, F1 and AUC at the 95% limit are each at least 0.01 higher in both splits. The concept presentation named "AUC clearly above 0.5, good recall". The comparison with the baseline is stricter.
 
-**19. Names of the usage profiles.** The names follow from two ratios of the cluster profile: Saturday compared with weekdays (0.8 and 1.1) and evening compared with daytime (0.8). These limits were chosen after looking at the profiles. They only give names and never change the groups. The number of clusters follows the existing silhouette rule.
+**19. Names and number of the usage profiles.** The names follow from two ratios of the cluster profile: Saturday compared with weekdays (0.8 and 1.1) and evening compared with daytime (0.8). These limits were chosen after looking at the profiles. They only give names and never change the groups.
+
+The number of clusters was changed from two to three on 27 December 2026, after we had seen the results. The earlier code took the highest silhouette, which gave two groups. The autumn text also asked that the inertia curve supports the choice, and it does not support two. The silhouettes for 2, 3 and 4 groups are almost the same (0.29, 0.27, 0.26), so they are no good reason for a choice. Now the elbow decides: the strongest bend is at 3, the largest distance to the straight line at 4, and we take the smaller number. Three groups are also more stable than two when the period is split into halves. Four groups are a little more stable than three, but they mainly split the all-day group. With public holidays the strongest bend is at 2, so the number of groups is not certain. With three groups in both versions, only 2 of 96 garages change their group. H1, H2 and the prediction do not use the groups.
 
 **20. Nearly constant feeds.** Two sensitivity checks leave out garages whose most frequent hourly value covers at least 95% or 90% of their hours. The main analysis keeps them.
 
@@ -117,3 +119,5 @@ The rules above are unchanged. A second calculation with separate code confirmed
 - **Selection of the garages (decision 25).** With the data as known on each Sunday, one more garage (Messe in Zurich) would have been in the normal weeks. Its source stopped updating later.
 - **Forest and decision tree (decision 28).** For "will it be full" the difference lies close to our limit. With another random seed the forest sometimes counts as better. We keep the result of the notebook and do not call either of them the winner.
 - **Events (decision 24).** An announced event without a report afterwards counts as no event. Without the event feature the error is practically the same.
+- **Value of last week (decision 26).** The value 7 days before has a smaller error (8.8) than the usual pattern (9.0). It is therefore also shown on the slide with the errors, and not only in the appendix. The comparison of decision 28 stays the same.
+- **Usual pattern in the maps (decision 30).** Only the value of last week leaves out the public holidays. The feature "usual pattern" still contains them, for example Saturday 26 December.

@@ -70,7 +70,7 @@ These limits put the rules into code. They were written when the notebooks were 
 
 **18. Classification.** A model beats the baseline only if recall, F1 and AUC at the 95% limit are each at least 0.01 higher in both splits. The concept presentation named "AUC clearly above 0.5, good recall". The comparison with the baseline is stricter.
 
-**19. Names of the usage profiles.** The names follow from two ratios of the cluster profile: Saturday compared with weekdays (0.8 and 1.1) and evening compared with daytime (0.8). These limits were chosen after looking at the profiles. They only give names and never change the groups. The number of clusters follows the existing silhouette rule.
+**19. Names of the usage profiles.** The names follow from two ratios of the cluster profile: Saturday compared with weekdays (0.8 and 1.1) and evening compared with daytime (0.8). These limits were chosen after looking at the profiles. They only give names and never change the groups. The number of clusters follows the existing silhouette rule. The autumn text also asked that the inertia curve supports the choice. The curve bends at about 3 to 4, so it does not support two groups. We keep two groups because of the silhouette, and Notebook 09 and the slides show the solutions with three and four groups as well (note of 27 December 2026).
 
 **20. Nearly constant feeds.** Two sensitivity checks leave out garages whose most frequent hourly value covers at least 95% or 90% of their hours. The main analysis keeps them.
 

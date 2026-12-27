@@ -59,7 +59,7 @@ Joint tests: rain × type p = 0.192, rain × city p = 0.713. The difference betw
 
 - **Cities and types (ANOVA):** centre garages are 18.0 pp fuller than periphery garages (p < 0.001). The city means do not differ clearly (p = 0.641).
 - **Full garages (classification):** not better than the baseline.
-- **Usage profiles (k-means):** k = 2: All-day demand (72 garages), Commuter (weekday) (24 garages). Link with the garage type: p = 0.085 (chi-squared), but this depends on the number of clusters and on whether public holidays are included. The names describe the shape of the profile, not the purpose of a trip.
+- **Usage profiles (k-means):** k = 2: All-day demand (72 garages), Commuter (weekday) (24 garages). Link with the garage type: p = 0.085 (chi-squared), but this depends on the number of clusters and on whether public holidays are included. Two groups have the highest silhouette (0.29), but the elbow is at about 3 to 4, so Notebook 09 also shows three and four groups. The names describe the shape of the profile, not the purpose of a trip.
 - **Events:** 58 large events count (Bern 18, Basel 5, Lucerne 5, St. Gallen 6, Winterthur 3, Zurich 21). From Monday to Saturday, 71 of 318 city-days have a large event, 34 are school holidays and 13 are public holidays.
 
 <!-- RESULTS:END -->

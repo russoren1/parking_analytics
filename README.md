@@ -84,9 +84,9 @@ On Sunday evening we predict every garage for every hour of the next week, from 
 - **Christmas week:** no method is reliable. Only 39% of the warnings of the forest are right.
 - **Another garage:** for 78% of the warnings in normal weeks there is a garage within 500 m with a forecast below 85%. It really had room in 88% of these cases.
 
-In Notebook 08 the models did not know the history of a garage, and they were not better than the baseline. Here they know its usual pattern and the value of last week. The rules were written down before the calculation (decisions 22 to 30 in [docs/DECISIONS.md](docs/DECISIONS.md)).
+In Notebook 08 the models were not better than the baseline. Here they also know the value of last week, and every method gets its own limit for a warning. In normal weeks the forecast is a bit too low on average (1.9 pp). The rules were written down before the calculation (decisions 22 to 30 in [docs/DECISIONS.md](docs/DECISIONS.md)).
 
-The notebook also writes two maps for a normal week without holidays and events. Git ignores both files.
+The notebook also writes two maps for a normal week without holidays and events. They do not know the last week, so their mean error is about 9 pp, the same as for the usual pattern. Git ignores both files.
 
 - `parking_forecast_map.html`: open it in a browser with internet access. Move the slider and click on a garage.
 - `parking_forecast_3d.kmz`: open it in Google Earth Pro. The height of a column is the expected occupancy, the colour is the risk that the garage is full.

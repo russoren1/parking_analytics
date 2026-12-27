@@ -23,8 +23,11 @@ analysis/garage_clusters.csv
 input/
 submission/
 
-# Comparison of two result files (update_data.sh)
-analysis/results_comparison.csv
+# Key numbers written by the notebooks
+analysis/results_summary.json
+
+# Local helper files
+local_tools/
 
 # Final presentation (submitted on Moodle, never committed)
 presentation/*.pptx

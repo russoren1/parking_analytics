@@ -30,7 +30,7 @@ Data Analytics project at ZHAW: occupancy of parking garages in Swiss cities.
 - **H1 · Time beats weather.** Hour and weekday explain occupancy far better than weather. Commuting routines and opening hours give a reason to expect recurring time patterns. The hourly weather block includes rain (at least 0.1 mm) and temperature.
 - **H2 · Rain hits the centre harder.** On rainy days, centre garages fill up more than peripheral ones, and the association differs between cities. Shopping and leisure trips to the centre are flexible. Public transport is a possible explanation for city differences and is discussed qualitatively. A rainy day has at least 1 mm of station precipitation between 10:00 and 18:00, Monday to Saturday, after aligning the hourly MeteoSwiss intervals.
 
-<!-- RESULTS:START (written by analysis/update_readme.py) -->
+<!-- RESULTS:START -->
 
 ### Final results: 27 October 2026 to 26 December 2026
 
@@ -43,7 +43,7 @@ Data Analytics project at ZHAW: occupancy of parking garages in Swiss cities.
 | Time | 0.21200 | 0.21117 |
 | Weather | 0.00125 | 0.00041 |
 
-On the last 11 days, which the models have not seen, time lowers the RMSE from 24.6 pp (garage average and controls) to 22.3 pp.
+On the last 11 days (Monday to Saturday), which the models have not seen, time lowers the RMSE from 24.6 pp (garage average and controls) to 22.3 pp.
 
 **H2 · Rain hits the centre harder: not supported.** Adjusted difference between rainy and dry days (5,074 garage-days, errors clustered by city and date):
 
@@ -62,13 +62,27 @@ Joint tests: rain × type p = 0.192, rain × city p = 0.713. The difference betw
 - **Usage profiles (k-means):** k = 2: All-day demand (72 garages), Commuter (weekday) (24 garages). Link with the garage type: p = 0.085 (chi-squared), but this depends on the number of clusters and on whether public holidays are included. The names describe the shape of the profile, not the purpose of a trip.
 - **Events:** 58 large events count (Bern 18, Basel 5, Lucerne 5, St. Gallen 6, Winterthur 3, Zurich 21). From Monday to Saturday, 71 of 318 city-days have a large event, 34 are school holidays and 13 are public holidays.
 
-All numbers come from [results_summary.json](analysis/results_summary.json), which the notebooks write.
-
 <!-- RESULTS:END -->
 
-The verdicts follow rules that are written down in [docs/DECISIONS.md](docs/DECISIONS.md). Public holidays, school holidays and large events are control variables in all regressions. Their coefficients are not interpreted, because the window has very few holidays. Details are in [Notebook 07](analysis/07_regression.ipynb), limits of the data in [docs/OPEN_POINTS.md](docs/OPEN_POINTS.md).
+The rules behind the verdicts are in [docs/DECISIONS.md](docs/DECISIONS.md). Public holidays, school holidays and large events are control variables in all regressions. We do not interpret their coefficients, because there are only a few holidays in the window. Details are in [Notebook 07](analysis/07_regression.ipynb).
 
 A possible explanation for the H2 result: some shopping trips to the centre are postponed or cancelled when it rains. The data contain no trip purposes, so we cannot test this.
+
+## Data quality and missing events
+
+Some gaps remain in our data:
+
+- Two garages sent the same number of free spaces for weeks: Kreuzbleiche (St. Gallen) for the whole period and Rebgasse (Basel) for 57 of 61 days. They passed the filters we fixed in November, so we kept them. H1 and H2 have the same verdict without them, but the order of the cities changes. We therefore do not say which city is the fullest.
+- Parkhaus Messe Zürich is not in the analysis. Only 43% of its measurements are usable, and we need at least 50%.
+- Some hourly rain values are missing: 14 in Lucerne, 13 in St. Gallen and 2 in Winterthur. In St. Gallen, 22 temperature values are missing too. We did not fill these gaps.
+
+The event list is not complete:
+
+- Concerts and Christmas markets often publish no visitor numbers. An event without a number does not count in the models.
+- For 35 of our 158 researched events, we found no proof that they took place. They keep the status `planned` and do not count.
+- The Super10Kampf in Zurich (12,000 visitors) does not count, because we found no start time.
+- We did not search for events in smaller halls, congresses, women's leagues or trade fairs in Basel.
+- Two numbers are rough. The 80,000 visitors of the Zibelemärit in Bern are an expected number. For the Basel Autumn Fair, we divided about one million visitors by 16 days.
 
 ## How the project works
 
@@ -119,21 +133,10 @@ parking_analytics/
 │   ├── 10_sql_queries_postgres.ipynb
 │   ├── analysis_window.json           start and end of the analysis window
 │   ├── config.py                      window, database connection, saving of results
-│   ├── results_summary.json           all key numbers, written by the notebooks
-│   ├── compare_results.py             compares two versions of the results
-│   ├── check_regression.py            checks that the autumn results are still reproduced
-│   ├── update_readme.py               writes the results section of this file
 │   └── sql/                           shared cleaning rules as SQL
 │
 ├── docs/
-│   ├── DECISIONS.md                   decisions and their reasons
-│   ├── FINAL_UPDATE.md                steps and texts for the final data
-│   ├── OPEN_POINTS.md                 gaps in the data and open work
-│   └── QUESTIONS.md                   short answers to likely questions
-│
-├── presentation/                      the PPTX and PDF stay outside of Git
-│   ├── update_presentation.py         writes new numbers and figures into the deck
-│   └── slide_bindings.json            which number of the results belongs where
+│   └── DECISIONS.md                   decisions and their reasons
 │
 ├── server/                            setup of the VPS
 │   ├── docker-compose.yml             PostgreSQL, pgAdmin, collector
@@ -145,8 +148,6 @@ parking_analytics/
 │   ├── scripts/run_notebook.sh        runs one notebook with papermill
 │   └── systemd/                       timers of the data collection
 │
-├── run_all.sh                         runs all analysis notebooks in the right order
-├── update_data.sh                     repeats the analysis with a new database dump
 ├── .gitignore
 ├── AI_USAGE.md
 ├── README.md
@@ -287,7 +288,7 @@ The notebooks are read at each run, a rebuild is only needed if `server/requirem
 
 **3. Create a Codespace:** Code → Codespaces → Create codespace. The libraries are installed automatically (`requirements.txt`). Wait until the postCreateCommand has finished.
 
-**4. Run the notebooks in this order:**
+**4. Run the notebooks in this order: 02, 03, 04, 06, 07, 08, 09, 05, 10.** Notebook 05 comes after 09, because its map shows the clusters. Notebook 00 only checks the data collection and can run at any time.
 
 | Notebook | Content | Output |
 |---|---|---|
@@ -295,21 +296,14 @@ The notebooks are read at each run, a rebuild is only needed if `server/requirem
 | `02_data_preparation` | Audit the observation filters, calculate hourly occupancy and assign geographic garage types | `parking_data_prepared.csv` |
 | `03_data_enrichment` | Align hourly weather, derive daily rain and join holidays and large events, with a row count for each join | `parking_data_enriched.csv` |
 | `04_exploratory_data_analysis` | Descriptive statistics, daily profiles and balanced profile for the presentation | `fig4_daily_profile.png` |
-| `05_map_parking_garages` | City maps of occupancy and interactive occupancy/cluster layers (run after 09) | `fig_map_occupancy.png`, `parking_garages_map.html` |
 | `06_t_tests_and_anova` | H2 first check, Levene test, ANOVA (also with HC3) with radius and distance sensitivity | – |
 | `07_regression` | Correlation and VIF, H1 and H2 with calendar and event controls, clustered inference, tests on held-out days and sensitivity checks | `fig_correlation.png`, `fig_h1_delta_r2.png`, `fig_h2_rain_effects.png` |
 | `08_classification` | Compare full-hour classification at 95% and 90% against a historical baseline on random and on the last days | `fig_classification.png` |
 | `09_kmeans_clustering` | Cluster normalised daily profiles, map their locations and test association with geographic type | `garage_clusters.csv`, `fig_cluster_profiles.png`, `fig_clusters_map.png` |
+| `05_map_parking_garages` | City maps of occupancy and interactive occupancy/cluster layers | `fig_map_occupancy.png`, `parking_garages_map.html` |
 | [`10_sql_queries_postgres`](analysis/10_sql_queries_postgres.ipynb) | Query PostgreSQL from Python, with joins (weather, holidays, events), aggregations and a window function | SQL and result tables in the notebook |
 
-**5. Analysis window.** The window is defined only in [analysis_window.json](analysis/analysis_window.json) and read by `config.py`. All dates are local (Europe/Zurich), and the end date is exclusive. The environment variable `PARKING_END_DATE` overrides the end date, for example `PARKING_END_DATE=2026-11-28` for the autumn window. Run all notebooks again after a change:
-
-```bash
-./run_all.sh                 # Notebooks 02 to 10 in the right order
-./run_all.sh --with-check    # also Notebook 00
-```
-
-The script stops at the first error. The notebooks save their key numbers in `results_summary.json`.
+**5. Analysis window.** The window is defined only in [analysis_window.json](analysis/analysis_window.json) and read by `config.py`. All dates are local (Europe/Zurich), and the end date is exclusive. The environment variable `PARKING_END_DATE` overrides the end date, for example `PARKING_END_DATE=2026-11-28` for the autumn window. Run all notebooks again after a change, in the order above. The notebooks also save their key numbers in `analysis/results_summary.json`. Git ignores this file.
 
 **Public holidays.** The daily profiles, the map, the ANOVA and the clusters (Notebooks 04, 05, 06 and 09) leave out public holidays and show a comparison with them. The regressions and the classification (07 and 08) keep these days and use a control variable.
 
@@ -327,14 +321,15 @@ Include the generated `analysis/parking_garages_map.html` in the Moodle ZIP. Git
 
 ## Part 3: Working with a local copy of the database
 
-A dump of the database can be analysed locally without access to the server. This needs PostgreSQL 16 on the own computer with two users: an owner (`PG_ADMIN_USER`, `PG_ADMIN_PASSWORD`) and a read-only user (`PG_USER`, `PG_PASSWORD`). The settings are read from the environment or from `~/.local/share/parking-analytics/local.env`. This file and the dumps never belong in the repository.
+You can also analyse a dump of the database without access to the server. You need PostgreSQL 16 with a database `parking`, an owner `parking` and a read-only user `analyst`. Dumps and passwords never belong in the repository.
 
 ```bash
-./update_data.sh input/<dump file> 2026-12-27            # last day inclusive, marked as provisional
-./update_data.sh input/<dump file> 2026-12-27 --final    # marked as final
+pg_restore --no-owner --no-privileges -U parking -d parking <dump file>
+psql -U parking -d parking -f server/sql/03_extend_events.sql
+psql -U parking -d parking -c "GRANT SELECT ON ALL TABLES IN SCHEMA public TO analyst"
 ```
 
-The script restores the dump into a new database, sets the read rights, adds the event columns and the events, and checks that all time slots and weather hours exist up to the last day. If something is missing, it stops. Then it runs all notebooks and compares the old and new values of `results_summary.json`. [docs/FINAL_UPDATE.md](docs/FINAL_UPDATE.md) lists the steps after that. The weather of a day is complete only after the collector run at about 08:10 on the next day.
+If the dump comes from the server, run `01d_collect_event_data` once with the owner to load the events from `events_manual.csv`. Then set `PG_HOST`, `PG_PORT`, `PG_DATABASE`, `PG_USER` and `PG_PASSWORD` for the read-only user and run the notebooks. The weather of a day is complete only after the collector run at about 08:10 on the next day.
 
 ## Data Model (PostgreSQL)
 

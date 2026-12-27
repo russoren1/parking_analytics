@@ -68,7 +68,11 @@ def results_section(r):
         + ("The difference between centre and periphery is borderline: it depends on the definition and the clustering "
            f"(p < 0.05 in {h2['difference_checks']['below_0_05']} of {h2['difference_checks']['checks']} overlapping checks of the mean "
            f"occupancy, {p_text(h2['clustered_by_date']['difference']['p'])} with errors clustered by date). "
-           if h2["difference_checks"]["borderline"] else "") +
+           if h2["difference_checks"]["borderline"] else
+           f"The difference between centre and periphery is not significant in the main model. Without public and school holidays it is "
+           f"{h2['sensitivity']['without_public_and_school_holidays']['type_gap_pp']:+.2f} pp "
+           f"({p_text(h2['sensitivity']['without_public_and_school_holidays']['p_type_clustered'])}), which is also the wrong direction for H2. "
+           if h2["p_type_clustered"] >= 0.05 else "") +
         f"Rainy days per city: {', '.join(f'{CITIES[c]} {n:.0f}' for c, n in h2['rainy_days_by_city'].items())}.",
         "",
         "**Other results**",

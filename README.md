@@ -32,35 +32,35 @@ Data Analytics project at ZHAW: occupancy of parking garages in Swiss cities.
 
 <!-- RESULTS:START (written by analysis/update_readme.py) -->
 
-### Provisional results: 27 October 2026 to 23 December 2026
+### Final results: 27 October 2026 to 26 December 2026
 
-**527,399 of 603,957 raw measurements are usable (87.3%)**. They cover **97 garages** (63 centre, 34 periphery) and give 132,328 garage-hours. The collector ran in 5,568 of 5,568 time slots.
+**554,564 of 635,349 raw measurements are usable (87.3%)**. They cover **97 garages** (63 centre, 34 periphery) and give 139,135 garage-hours. The collector ran in 5,856 of 5,856 time slots.
 
-**H1 · Time beats weather: supported.** Increase in R² (71,677 garage-hours):
+**H1 · Time beats weather: supported.** Increase in R² (75,946 garage-hours):
 
 | Block | ΔR² alone | ΔR² after the other block |
 |---|---:|---:|
-| Time | 0.23492 | 0.23285 |
-| Weather | 0.00222 | 0.00015 |
+| Time | 0.21200 | 0.21117 |
+| Weather | 0.00125 | 0.00041 |
 
-On the last 10 days, which the models have not seen, time lowers the RMSE from 23.3 pp (mean of the garage) to 18.7 pp.
+On the last 11 days, which the models have not seen, time lowers the RMSE from 26.5 pp (mean of the garage) to 22.3 pp.
 
-**H2 · Rain hits the centre harder: not supported.** Adjusted difference between rainy and dry days (4,787 garage-days, errors clustered by city and date):
+**H2 · Rain hits the centre harder: not supported.** Adjusted difference between rainy and dry days (5,074 garage-days, errors clustered by city and date):
 
 | | Effect | 95% CI | p |
 |---|---:|---:|---:|
-| Centre | -2.56 pp | -3.75 to -1.37 | p < 0.001 |
-| Periphery | +0.40 pp | -2.26 to +3.07 | p = 0.767 |
-| Centre minus periphery | -2.96 pp | -5.85 to -0.08 | p = 0.044 |
+| Centre | -1.94 pp | -3.33 to -0.56 | p = 0.006 |
+| Periphery | -0.01 pp | -2.67 to +2.65 | p = 0.995 |
+| Centre minus periphery | -1.93 pp | -4.84 to +0.97 | p = 0.192 |
 
-Joint tests: rain × type p = 0.044, rain × city p = 0.164. The difference between centre and periphery is borderline: it depends on the definition and the clustering (p < 0.05 in 9 of 13 overlapping checks of the mean occupancy, p = 0.100 with errors clustered by date). Rainy days per city: Bern 10, Basel 10, Lucerne 9, St. Gallen 10, Winterthur 11, Zurich 12.
+Joint tests: rain × type p = 0.192, rain × city p = 0.713. The difference between centre and periphery is not significant in the main model. Without public and school holidays it is -3.75 pp (p = 0.006), which is also the wrong direction for H2. Rainy days per city: Bern 10, Basel 10, Lucerne 9, St. Gallen 10, Winterthur 11, Zurich 12.
 
 **Other results**
 
-- **Cities and types (ANOVA):** centre garages are 18.3 pp fuller than periphery garages (p < 0.001). The city means do not differ clearly (p = 0.647).
+- **Cities and types (ANOVA):** centre garages are 18.0 pp fuller than periphery garages (p < 0.001). The city means do not differ clearly (p = 0.641).
 - **Full garages (classification):** not better than the baseline.
-- **Usage profiles (k-means):** k = 2: All-day demand (72 garages), Commuter (weekday) (24 garages). Link with the garage type: p = 0.027 (chi-squared), but this depends on the number of clusters. The names describe the shape of the profile, not the purpose of a trip.
-- **Events:** 47 large events count (Bern 16, Basel 5, Lucerne 5, St. Gallen 6, Winterthur 2, Zurich 13). From Monday to Saturday, 64 of 300 city-days have a large event, 17 are school holidays and 1 is a public holiday.
+- **Usage profiles (k-means):** k = 2: All-day demand (72 garages), Commuter (weekday) (24 garages). Link with the garage type: p = 0.085 (chi-squared), but this depends on the number of clusters. The names describe the shape of the profile, not the purpose of a trip.
+- **Events:** 58 large events count (Bern 18, Basel 5, Lucerne 5, St. Gallen 6, Winterthur 3, Zurich 21). From Monday to Saturday, 71 of 318 city-days have a large event, 34 are school holidays and 13 are public holidays.
 
 All numbers come from [results_summary.json](analysis/results_summary.json), which the notebooks write.
 

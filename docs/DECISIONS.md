@@ -75,3 +75,36 @@ These limits put the rules into code. They were written when the notebooks were 
 **20. Nearly constant feeds.** Two sensitivity checks leave out garages whose most frequent hourly value covers at least 95% or 90% of their hours. The main analysis keeps them.
 
 **21. Rendez-vous Bundesplatz (Bern).** The light show lasts 36 days. Like the Basel Autumn Fair (decision 11) it is a city event in one city and counts in `event_day` and `event_hour`. Because the window starts two hours before the show at 19:00, every day until 21 November is an event day in Bern. This explains most of the 34 event days in Bern. The models without calendar and event controls lead to the same verdicts.
+
+## Forecast (Notebook 11)
+
+These rules were written down and committed on 27 December 2026, before the forecast was calculated. The results of Notebooks 07 and 08 were already known, and they cover the same days. The forecast is therefore a new test, but not a pre-registration. We do not change the rules after we have seen the results.
+
+**22. Task.** On Sunday evening we predict the whole next week, for every garage and every hour from 06:00 to 21:00 (16 values per day, the last one covers 21:00 to 22:00).
+There are two questions. How full? The target is `occupancy_mean`. Will it be full? The target is `full` (at least one measurement in the hour reaches 95%), and the forecast is a probability.
+
+**23. Models.** We compare three models from the course, from simple to complex, all with the same features: linear regression (only "how full"), a decision tree and a random forest.
+The random forest is our main model. We chose it before the test. If a simpler method is as good or better, we say so.
+Settings, taken from Notebooks 07 and 08: tree with a depth of at most 4 and at least 40 rows per leaf; forest with at least 10 rows per leaf, 150 trees and a depth of at most 12 for "how full", 200 trees for "will it be full". There is no tuning. Predicted occupancies are cut off at 0% and 100%.
+
+**24. Features.** All features are known on Sunday evening: hour, weekday, day type (Monday to Friday, Saturday, Sunday), usual pattern, occupancy at the same hour 7 days before, city, distance to the centre, capacity, public holiday, school holiday and large event (`event_hour`).
+- The usual pattern is the mean of the target per garage, hour and day type. For "will it be full" it is the share of full hours. It uses training days only. For the training rows it is calculated out of fold by date (5 folds), so no row sees its own day. A public holiday keeps the day type of its weekday.
+- A missing value 7 days before is replaced by the usual occupancy pattern. A garage without a pattern for an hour gets the mean of all garages for this hour and day type. The capacity is the median of the training days.
+- The weather is left out. Nobody knows it for the next week, and H1 shows that it adds little.
+- Large events are the events that count in Notebook 03. Their dates are public in advance, but we checked the visitor numbers afterwards. In real use, somebody has to estimate the size.
+
+**25. Test.** Rolling test by week: train on all days up to Sunday, predict the next week, compare with reality, move on by one week. The first test week starts on 23 November, the last one covers 21 to 26 December. This gives four normal weeks and the Christmas week. The Christmas week is always shown separately.
+All methods are compared on the same rows. Two garages with constant data (Kreuzbleiche and Rebgasse) stay in, but we also give the main values without them, and we do not show them as examples.
+The selection of the garages and eleven corrected capacities come from Notebook 02, which uses the whole period. This is part of the data cleaning and not a feature.
+
+**26. Comparison.** The simple method is the usual pattern of the garage without a model. The mean of the garage and the value 7 days before are shown in the notebook and in the appendix only.
+
+**27. Measures.** How full: mean absolute error (MAE) in percentage points, RMSE, R² and the share of forecasts that are off by at most 10 points. Will it be full: precision, recall, F1 and AUC.
+The threshold for "full" is chosen in the same way for all methods: the best F1 on the training days, with out-of-fold forecasts by date (5 folds), in steps of 0.01. Each test week has its own threshold.
+Reliability: we group the forecast risks in steps of 10 points and compare them with the share of hours that were really full.
+
+**28. When is a model better?** How full: the MAE over the four normal weeks is at least 0.5 points lower, and it is lower in at least three of the four weeks. Will it be full: F1 and AUC over the four normal weeks are both at least 0.01 higher. Otherwise we say that the model is not better.
+
+**29. Alternative garage.** If the forest says "full", we suggest the nearest garage within 500 m with a forecast below 85% (straight line in LV95, nearest neighbour as in week 5). We count how often there is an alternative and how often it really had room (maximum below 95% in this hour). Garages with constant data are never suggested. For comparison we show how often the nearest garage had room without a forecast.
+
+**30. Maps.** Both maps show a normal week without public holidays and events. The forest is trained on all days up to 26 December. The occupancy 7 days before is replaced by the usual pattern without public holidays, because Christmas was not a normal week. "Weekday" is the mean of the forecasts for Monday to Friday.

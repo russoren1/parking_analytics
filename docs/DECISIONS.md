@@ -1,13 +1,12 @@
 # Decisions
 
 Methodological and practical decisions for the final analysis, with the reason for each.
-Decisions 1–12 were written down on 24 December 2026, before any model with calendar or event variables was run.
+Decisions 1–12 were written down on 24 December 2026, before any model with calendar or event variables was run. The end date (decision 1) was fixed on 27 December 2026, before the final run.
 
 ## Analysis window
 
-**1. Provisional end date.** The current results run from 27 October to 23 December 2026 inclusive (`PARKING_END_DATE=2026-12-24`, exclusive).
-23 December is the last day with all 96 quarter-hour runs in `collection_log` and weather for all six stations from 00:00 to 24:00.
-The final end date is still open (probably 27 December 2026). All results and the presentation are marked as provisional until then.
+**1. End date.** The analysis covers 27 October to 26 December 2026 inclusive (`PARKING_END_DATE=2026-12-27`, exclusive).
+26 December was the last complete day when we exported the database on 27 December: all 96 quarter-hour runs are in `collection_log`, and the weather for all six stations runs from 00:00 to 24:00. The window also contains both Christmas days (25 and 26 December).
 
 **2. Gaps stay gaps.** Missing runs and weather hours are documented in Notebook 00 and are never filled in.
 
@@ -32,7 +31,7 @@ It counts as `large` from 5,000 visitors per day. The people or agents who resea
 If no visitor number is documented, `attendance` stays empty, `size_class` is `unknown` and the event does not enter the model variables.
 The capacity of a venue is only given as a marked upper bound and never makes an event `large`.
 
-**8. Planned events.** Events are researched up to 10 January 2027. Events that have not taken place yet have the status `planned`.
+**8. Planned events.** Events are researched up to 10 January 2027. Events that have not taken place yet have the status `planned`. Past events also keep this status if we found no report from after the event.
 They count only once it is documented that they took place and a visitor number is published. Until then they are ignored by Notebook 03. Zibelemärit is the only counting event with an expected number (80,000) instead of a reported one.
 
 **9. Time window of an event.** `event_hour` is 1 from two hours before the start until the end of a large event. Without a known end time, 3 hours are assumed.

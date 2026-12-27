@@ -84,18 +84,29 @@ CREATE TABLE IF NOT EXISTS holidays (
 );
 
 -------------------------------------------------------------------------------
--- Events (web scraping of event venues)
+-- Events (web scraping of event venues and manual entries)
 -------------------------------------------------------------------------------
 
+-- start_time at 00:00 local time: only the date is known.
+-- end_time at 23:59:59 local time: only the last day is known.
+-- Existing databases get the columns from category on with 03_extend_events.sql.
 CREATE TABLE IF NOT EXISTS events (
-    event_id    VARCHAR(32) PRIMARY KEY,  -- md5 hash of city, venue, name and start time
-    city        VARCHAR(2),
-    venue       VARCHAR(200),
-    name        VARCHAR(500),
-    start_time  TIMESTAMPTZ,
-    end_time    TIMESTAMPTZ,
-    source      VARCHAR(500),
-    fetched_at  TIMESTAMPTZ
+    event_id         VARCHAR(32) PRIMARY KEY,  -- md5 hash of city, venue, name and start time
+    city             VARCHAR(2),
+    venue            VARCHAR(200),
+    name             VARCHAR(500),
+    start_time       TIMESTAMPTZ,
+    end_time         TIMESTAMPTZ,              -- multi-day events: last day with the daily closing time
+    source           VARCHAR(500),
+    fetched_at       TIMESTAMPTZ,              -- last run that found the event
+    category         VARCHAR(20),              -- sport, fair, concert, city_event, seasonal
+    attendance       INTEGER,                  -- documented visitors per day, empty if unknown
+    attendance_basis TEXT,                     -- reported, expected, reported_total/<days>d:<total>, ...
+    size_class       VARCHAR(10),              -- large (5000 or more per day), medium, unknown
+    lat              DOUBLE PRECISION,         -- position of the venue (WGS84)
+    lon              DOUBLE PRECISION,
+    source_url       TEXT,                     -- one or two pages, separated by a space
+    status           VARCHAR(10)               -- held or planned
 );
 
 -------------------------------------------------------------------------------

@@ -17,3 +17,19 @@ analysis/garage_clusters.csv
 
 # macOS
 .DS_Store
+
+# Database dumps, inputs and the Moodle submission (never commit)
+*.dump
+input/
+submission/
+
+# Key numbers written by the notebooks
+analysis/results_summary.json
+
+# Local helper files
+local_tools/
+
+# Final presentation (submitted on Moodle, never committed)
+presentation/*.pptx
+presentation/*.pdf
+presentation/~$*

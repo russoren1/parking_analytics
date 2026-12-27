@@ -35,9 +35,10 @@ CROSS JOIN logged_runs AS l
 CROSS JOIN period AS p;
 
 -- query: profile
+-- Needs sql/ordinary_days.sql between the shared cohort and this query.
 , daytime_hours AS (
     SELECT *
-    FROM garage_hours
+    FROM ordinary_hours
     WHERE weekday <= 5 AND hour BETWEEN 6 AND 21
 ),
 garage_profiles AS (

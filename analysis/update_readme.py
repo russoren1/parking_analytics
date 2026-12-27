@@ -53,7 +53,7 @@ def results_section(r):
         f"| Weather | {h1['delta_r2_weather_alone']:.5f} | {h1['delta_r2_weather_after_time']:.5f} |",
         "",
         f"On the last {h1['holdout']['last_days']['test_days']} days, which the models have not seen, time lowers the RMSE from "
-        f"{holdout['garage_mean_only']['rmse_pp']:.1f} pp (mean of the garage) to {holdout['ols_t']['rmse_pp']:.1f} pp.",
+        f"{holdout['ols_0']['rmse_pp']:.1f} pp (garage average and controls) to {holdout['ols_t']['rmse_pp']:.1f} pp.",
         "",
         f"**H2 · Rain hits the centre harder: {h2['verdict']}.** Adjusted difference between rainy and dry days "
         f"({h2['garage_days']:,} garage-days, errors clustered by city and date):",
@@ -72,6 +72,7 @@ def results_section(r):
            f"The difference between centre and periphery is not significant in the main model. Without public and school holidays it is "
            f"{h2['sensitivity']['without_public_and_school_holidays']['type_gap_pp']:+.2f} pp "
            f"({p_text(h2['sensitivity']['without_public_and_school_holidays']['p_type_clustered'])}), which is also the wrong direction for H2. "
+           f"In total, {h2['difference_checks']['below_0_05']} of {h2['difference_checks']['checks']} overlapping checks are below 0.05. "
            if h2["p_type_clustered"] >= 0.05 else "") +
         f"Rainy days per city: {', '.join(f'{CITIES[c]} {n:.0f}' for c, n in h2['rainy_days_by_city'].items())}.",
         "",
@@ -86,7 +87,7 @@ def results_section(r):
         f"- **Usage profiles (k-means):** k = {r['09']['chosen_k']}: "
         + ", ".join(f"{name} ({values['garages']} garages)" for name, values in r["09"]["clusters"].items())
         + f". Link with the garage type: {p_text(r['09']['chi_squared']['p'])} "
-        "(chi-squared)" + (", but this depends on the number of clusters" if k_matters else "") + ". The names describe the shape of the profile, not the purpose of a trip.",
+        "(chi-squared)" + (", but this depends on the number of clusters and on whether public holidays are included" if k_matters else "") + ". The names describe the shape of the profile, not the purpose of a trip.",
         f"- **Events:** {r['03']['events_counted']} large events count "
         f"({', '.join(f'{CITIES[c]} {n}' for c, n in events.items())}). From Monday to Saturday, "
         f"{calendar['event_day']['all']} of {calendar['mon_sat_days']['all']} city-days have a large event, "

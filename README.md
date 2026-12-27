@@ -43,7 +43,7 @@ Data Analytics project at ZHAW: occupancy of parking garages in Swiss cities.
 | Time | 0.21200 | 0.21117 |
 | Weather | 0.00125 | 0.00041 |
 
-On the last 11 days, which the models have not seen, time lowers the RMSE from 26.5 pp (mean of the garage) to 22.3 pp.
+On the last 11 days, which the models have not seen, time lowers the RMSE from 24.6 pp (garage average and controls) to 22.3 pp.
 
 **H2 · Rain hits the centre harder: not supported.** Adjusted difference between rainy and dry days (5,074 garage-days, errors clustered by city and date):
 
@@ -53,13 +53,13 @@ On the last 11 days, which the models have not seen, time lowers the RMSE from 2
 | Periphery | -0.01 pp | -2.67 to +2.65 | p = 0.995 |
 | Centre minus periphery | -1.93 pp | -4.84 to +0.97 | p = 0.192 |
 
-Joint tests: rain × type p = 0.192, rain × city p = 0.713. The difference between centre and periphery is not significant in the main model. Without public and school holidays it is -3.75 pp (p = 0.006), which is also the wrong direction for H2. Rainy days per city: Bern 10, Basel 10, Lucerne 9, St. Gallen 10, Winterthur 11, Zurich 12.
+Joint tests: rain × type p = 0.192, rain × city p = 0.713. The difference between centre and periphery is not significant in the main model. Without public and school holidays it is -3.75 pp (p = 0.006), which is also the wrong direction for H2. In total, 2 of 13 overlapping checks are below 0.05. Rainy days per city: Bern 10, Basel 10, Lucerne 9, St. Gallen 10, Winterthur 11, Zurich 12.
 
 **Other results**
 
 - **Cities and types (ANOVA):** centre garages are 18.0 pp fuller than periphery garages (p < 0.001). The city means do not differ clearly (p = 0.641).
 - **Full garages (classification):** not better than the baseline.
-- **Usage profiles (k-means):** k = 2: All-day demand (72 garages), Commuter (weekday) (24 garages). Link with the garage type: p = 0.085 (chi-squared), but this depends on the number of clusters. The names describe the shape of the profile, not the purpose of a trip.
+- **Usage profiles (k-means):** k = 2: All-day demand (72 garages), Commuter (weekday) (24 garages). Link with the garage type: p = 0.085 (chi-squared), but this depends on the number of clusters and on whether public holidays are included. The names describe the shape of the profile, not the purpose of a trip.
 - **Events:** 58 large events count (Bern 18, Basel 5, Lucerne 5, St. Gallen 6, Winterthur 3, Zurich 21). From Monday to Saturday, 71 of 318 city-days have a large event, 34 are school holidays and 13 are public holidays.
 
 All numbers come from [results_summary.json](analysis/results_summary.json), which the notebooks write.

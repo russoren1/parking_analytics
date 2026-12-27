@@ -767,7 +767,7 @@
         "event_day": 1.2002677,
         "seasonal_event": 1.519644
       },
-      "vif_temperature_full_h1_model": 3.0462047,
+      "vif_temperature_full_h1_model": 3.1574002,
       "left_out_constant": []
     },
     "h1": {
@@ -1917,6 +1917,7 @@
     "including_public_holidays": {
       "chosen_k": 2,
       "silhouette": 0.33487269,
+      "p_garage_type": 0.022166378,
       "garages_changing_cluster": 5,
       "garages_compared": 96,
       "adjusted_rand_index": 0.78148113,
@@ -2027,44 +2028,44 @@
       "Bern": {
         "event_days": 34,
         "event_saturdays": 7,
-        "other_days": 19,
+        "other_days": 17,
         "event_occupancy_pct": 65.8,
-        "other_occupancy_pct": 63.2
+        "other_occupancy_pct": 67.1
       },
       "Basel": {
         "event_days": 12,
         "event_saturdays": 3,
-        "other_days": 41,
+        "other_days": 39,
         "event_occupancy_pct": 69.3,
-        "other_occupancy_pct": 68.9
+        "other_occupancy_pct": 70.6
       },
       "Lucerne": {
         "event_days": 3,
         "event_saturdays": 1,
-        "other_days": 50,
+        "other_days": 47,
         "event_occupancy_pct": 70.0,
-        "other_occupancy_pct": 66.6
+        "other_occupancy_pct": 68.1
       },
       "St. Gallen": {
         "event_days": 3,
         "event_saturdays": 2,
-        "other_days": 50,
+        "other_days": 48,
         "event_occupancy_pct": 68.0,
-        "other_occupancy_pct": 67.8
+        "other_occupancy_pct": 69.6
       },
       "Winterthur": {
         "event_days": 2,
         "event_saturdays": 2,
-        "other_days": 51,
+        "other_days": 49,
         "event_occupancy_pct": 68.1,
-        "other_occupancy_pct": 59.4
+        "other_occupancy_pct": 61.1
       },
       "Zurich": {
         "event_days": 17,
         "event_saturdays": 7,
-        "other_days": 36,
+        "other_days": 34,
         "event_occupancy_pct": 60.8,
-        "other_occupancy_pct": 60.7
+        "other_occupancy_pct": 62.5
       }
     },
     "event_check_against_csv": "equal"

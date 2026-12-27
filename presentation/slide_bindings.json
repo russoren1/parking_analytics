@@ -261,7 +261,7 @@
   {
    "slide": "types",
    "shape": "Cluster description",
-   "text": "Garage type: no significant link ({09/chi_squared/p|p}, chi-squared), but this depends on the number of clusters. In the concept we saw three profiles. More data changed this."
+   "text": "Garage type: no significant link ({09/chi_squared/p|p}, chi-squared), but this depends on the number of clusters and on the holidays. In the concept we saw three profiles. More data changed this."
   },
   {
    "slide": "types",
@@ -301,7 +301,7 @@
   {
    "slide": "predict",
    "shape": "notes",
-   "text": "On the last days, the baseline finds {08/last_days/threshold_95/baseline/recall|x100_0} percent of the full hours, the random forest only {08/last_days/threshold_95/forest/recall|x100_0}. Its warnings are a bit more precise, but overall our models do not beat the baseline."
+   "text": "On the last days, the baseline finds {08/last_days/threshold_95/baseline/recall|x100_0} percent of the full hours, the tree {08/last_days/threshold_95/tree/recall|x100_0} and the random forest only {08/last_days/threshold_95/forest/recall|x100_0}. Some values are a little better, but no model is better in recall, F1 and AUC together. So our models do not beat the baseline."
   },
   {
    "slide": "limits",
@@ -839,7 +839,7 @@
   {
    "slide": "ev_tests",
    "shape": "Reading",
-   "text": "It got colder over the weeks, so temperature and week share information. The chi-squared result depends on the number of clusters: {09/chi_squared/other_k/k_3/p|p} with three, {09/chi_squared/other_k/k_4/p|p} with four."
+   "text": "It got colder over the weeks, so temperature and week share information. The chi-squared result depends on the number of clusters: {09/chi_squared/other_k/k_3/p|p} with three, about {09/chi_squared/other_k/k_4/p|f3} with four, and {09/including_public_holidays/p_garage_type|p} with public holidays."
   }
  ],
  "figures": [

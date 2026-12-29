@@ -108,7 +108,7 @@ The notebook also writes two maps for a normal week without holidays and events.
 
 Some gaps remain in our data:
 
-- Two garages sent the same number of free spaces for weeks: Kreuzbleiche (St. Gallen) for the whole period and Rebgasse (Basel) for 57 of 61 days. They passed the filters we fixed in November, so we kept them. H1 and H2 have the same verdict without them, but the order of the cities changes. We therefore do not say which city is the fullest.
+- Two garages sent the same number of free spaces for weeks: Kreuzbleiche (St. Gallen) since our first measurement and Rebgasse (Basel) since 30 October. Each single measurement looks valid, so they passed the filters we fixed in November. We kept them and show the problem instead of removing them by hand afterwards. H1 and H2 have the same verdict without them, but the order of the cities changes. We therefore do not say which city is the fullest.
 - Parkhaus Messe Zürich is not in the analysis. Only 43% of its measurements are usable, and we need at least 50%.
 - Some hourly rain values are missing: 14 in Lucerne, 13 in St. Gallen and 2 in Winterthur. In St. Gallen, 22 temperature values are missing too. We did not fill these gaps.
 

@@ -76,6 +76,8 @@ The number of clusters was changed from two to three on 27 December 2026, after 
 
 **20. Nearly constant feeds.** Two sensitivity checks leave out garages whose most frequent hourly value covers at least 95% or 90% of their hours. The main analysis keeps them.
 
+Reason, added on 29 December 2026: Kreuzbleiche (St. Gallen) has sent 281 free spaces since our first measurement on 26 October. Rebgasse (Basel) changed normally until 30 October, 15:15, and has sent 0 free spaces since then. Each single measurement looks valid (open, new time stamp, valid capacity), so our filters keep it. We fixed the filters in November. To remove the two garages later by hand would be a choice after seeing the results. We therefore keep them, show the problem and repeat H1, H2 and the prediction without them.
+
 **21. Rendez-vous Bundesplatz (Bern).** The light show lasts 36 days. Like the Basel Autumn Fair (decision 11) it is a city event in one city and counts in `event_day` and `event_hour`. Because the window starts two hours before the show at 19:00, every day until 21 November is an event day in Bern. This explains most of the 34 event days in Bern. The models without calendar and event controls lead to the same verdicts.
 
 ## Forecast (Notebook 11)

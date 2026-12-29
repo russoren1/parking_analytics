@@ -54,7 +54,7 @@ services:
       PG_DATABASE: parking
       TZ: Europe/Zurich
     volumes:
-      - ../data_collection:/workspace/data_collection
+      - ../01_Data_Collection:/workspace/data_collection
       - ./scripts:/opt/scripts:ro
     working_dir: /workspace/data_collection
     entrypoint: ["bash", "/opt/scripts/run_notebook.sh"]

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Executes one data collection notebook with papermill.
 # Usage (inside the collector container): run_notebook.sh 01a_collect_parking_data
-# The executed notebook of the last run is saved in data_collection/runs/,
-# failed runs are additionally copied to data_collection/runs/failed/.
+# The executed notebook of the last run is saved in 01_Data_Collection/runs/,
+# failed runs are additionally copied to 01_Data_Collection/runs/failed/.
 set -uo pipefail
 
 NAME="${1:?notebook name missing, e.g. 01a_collect_parking_data}"

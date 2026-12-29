@@ -1,4 +1,4 @@
--- Query fragments appended to sql/usable_observations.sql by Notebook 04.
+-- Query fragments appended to ../shared/sql/usable_observations.sql by Notebook 04.
 -- query: metrics
 , measurement_stats AS (
     SELECT COUNT(DISTINCT city) AS cities,
@@ -35,7 +35,7 @@ CROSS JOIN logged_runs AS l
 CROSS JOIN period AS p;
 
 -- query: profile
--- Needs sql/ordinary_days.sql between the shared cohort and this query.
+-- Needs ../shared/sql/ordinary_days.sql between the shared cohort and this query.
 , daytime_hours AS (
     SELECT *
     FROM ordinary_hours

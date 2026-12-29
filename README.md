@@ -64,7 +64,7 @@ Joint tests: rain × type p = 0.192, rain × city p = 0.713. The difference betw
 
 <!-- RESULTS:END -->
 
-The rules behind the verdicts are in [docs/DECISIONS.md](docs/DECISIONS.md). Public holidays, school holidays and large events are control variables in all regressions. We do not interpret their coefficients, because there are only a few holidays in the window. Details are in [Notebook 07](analysis/07_regression.ipynb).
+The rules behind the verdicts are in [docs/DECISIONS.md](docs/DECISIONS.md). Public holidays, school holidays and large events are control variables in all regressions. We do not interpret their coefficients, because there are only a few holidays in the window. Details are in [Notebook 07](07_Regression/07_regression.ipynb).
 
 A possible explanation for the H2 result: some shopping trips to the centre are postponed or cancelled when it rains. The data contain no trip purposes, so we cannot test this.
 
@@ -83,7 +83,7 @@ Time adds far more R² than weather in every city and for both garage types. For
 
 ## Prediction for the next week
 
-On Sunday evening we predict every garage for every hour of the next week, from 06:00 to 22:00. [Notebook 11](analysis/11_forecast.ipynb) tests this on five weeks that the models had not seen. The table shows the mean error in percentage points:
+On Sunday evening we predict every garage for every hour of the next week, from 06:00 to 22:00. [Notebook 11](11_Forecast/11_forecast.ipynb) tests this on five weeks that the models had not seen. The table shows the mean error in percentage points:
 
 | Method | Four normal weeks | Christmas week |
 |---|---:|---:|
@@ -102,7 +102,7 @@ In Notebook 08 the models were not better than the baseline. Here they also know
 The notebook also writes two maps for a normal week without holidays and events. They do not know the last week, so their mean error is about 9 pp, the same as for the usual pattern.
 
 - `parking_forecast_map.html` (created by the notebook, not in the repository): open it in a browser with internet access. Move the slider and click on a garage.
-- [`parking_forecast_3d.kmz`](analysis/parking_forecast_3d.kmz) (in the repository): open it in Google Earth Pro. It starts in Winterthur. The height of a column is the expected occupancy, the colour is the risk that the garage is full.
+- [`parking_forecast_3d.kmz`](11_Forecast/parking_forecast_3d.kmz) (in the repository): open it in Google Earth Pro. It starts in Winterthur. The height of a column is the expected occupancy, the colour is the risk that the garage is full.
 
 ## Data quality and missing events
 
@@ -125,8 +125,8 @@ The event list is not complete:
 ```
  VPS (data collection, runs 24/7)                    GitHub Codespaces (analysis)
  ┌───────────────────────────────────────┐          ┌──────────────────────────────┐
- │ systemd timers start the notebooks    │          │ analysis/00, 02 ... 11       │
- │ in data_collection/ with papermill:   │          │ read the data with the       │
+ │ systemd timers start the notebooks    │          │ folders 00 and 02 to 11      │
+ │ in 01_Data_Collection with papermill: │          │ read the data with the       │
  │  01a parking data   every 15 minutes  │          │ read-only user "analyst"     │
  │  01b weather data   once a day        │  ─────►  │ (SQLAlchemy + pandas)        │
  │  01c holidays       once a day        │  port    │                              │
@@ -140,56 +140,34 @@ The server only collects data and stores it in PostgreSQL. The analyses run in G
 
 ## Folder Structure
 
+Each step of the project has its own numbered folder. It contains the notebook and the files that belong to it: input tables, figures and maps.
+
+| Folder | Content |
+|---|---|
+| [`00_Data_Check`](00_Data_Check) | Is the data collection running and plausible? |
+| [`01_Data_Collection`](01_Data_Collection) | Four notebooks that run on the VPS (parking, weather, holidays, events), list of the event web pages, researched events |
+| [`02_Data_Preparation`](02_Data_Preparation) | Cleaning, hourly occupancy, garage types. Tables with the garage coordinates and shopping cores |
+| [`03_Data_Enrichment`](03_Data_Enrichment) | Joins with weather, holidays and events. Creates the table for all later notebooks |
+| [`04_Exploratory_Data_Analysis`](04_Exploratory_Data_Analysis) | Descriptive statistics and daily profiles |
+| [`05_Maps`](05_Maps) | City maps and interactive map |
+| [`06_T_Tests_and_ANOVA`](06_T_Tests_and_ANOVA) | First check of H2, ANOVA between the cities |
+| [`07_Regression`](07_Regression) | Correlation, tests of H1 and H2, differences between cities and garage types |
+| [`08_Classification`](08_Classification) | Full or not full, compared with a baseline |
+| [`09_Clustering`](09_Clustering) | Usage profiles with k-means, chi-squared test |
+| [`10_SQL_Queries`](10_SQL_Queries) | Queries on PostgreSQL with joins and aggregations |
+| [`11_Forecast`](11_Forecast) | Prediction for the next week, interactive map and 3D map |
+| [`shared`](shared) | Used by all notebooks: analysis window, database connection, cleaning rules as SQL |
+| [`docs`](docs) | Our decisions and their reasons |
+| [`server`](server) | Setup of the VPS: Docker, database tables, timers |
+
+The notebooks pass their results on as files:
+
 ```
-parking_analytics/
-│
-├── .devcontainer/
-│   └── devcontainer.json              Codespaces (Python 3.11, like the course)
-├── .vscode/
-│   └── settings.json
-│
-├── data_collection/                   runs on the VPS
-│   ├── 01a_collect_parking_data.ipynb
-│   ├── 01b_collect_weather_data.ipynb
-│   ├── 01c_collect_holiday_data.ipynb
-│   ├── 01d_collect_event_data.ipynb
-│   ├── event_sources.csv              web pages of the event venues
-│   └── events_manual.csv              researched events with source and visitor number
-│
-├── analysis/                          runs in GitHub Codespaces
-│   ├── 00_check_data_collection.ipynb
-│   ├── 02_data_preparation.ipynb
-│   ├── 03_data_enrichment.ipynb
-│   ├── 04_exploratory_data_analysis.ipynb
-│   ├── 05_map_parking_garages.ipynb
-│   ├── 06_t_tests_and_anova.ipynb
-│   ├── 07_regression.ipynb
-│   ├── 08_classification.ipynb
-│   ├── 09_kmeans_clustering.ipynb
-│   ├── 10_sql_queries_postgres.ipynb
-│   ├── 11_forecast.ipynb             prediction for the next week, two maps
-│   ├── analysis_window.json           start and end of the analysis window
-│   ├── config.py                      window, database connection, saving of results
-│   └── sql/                           shared cleaning rules as SQL
-│
-├── docs/
-│   └── DECISIONS.md                   decisions and their reasons
-│
-├── server/                            setup of the VPS
-│   ├── docker-compose.yml             PostgreSQL, pgAdmin, collector
-│   ├── Dockerfile                     image of the collector (python:3.11)
-│   ├── requirements.txt               libraries of the collector
-│   ├── .env.example                   passwords (template)
-│   ├── sql/                           tables, views, read-only user
-│   ├── pgadmin/servers.json           pre-registered database in pgAdmin
-│   ├── scripts/run_notebook.sh        runs one notebook with papermill
-│   └── systemd/                       timers of the data collection
-│
-├── .gitignore
-├── AI_USAGE.md
-├── README.md
-└── requirements.txt                   libraries of the analysis (Codespaces)
+PostgreSQL ─► 02 ─► parking_data_prepared.csv ─► 03 ─► parking_data_enriched.csv ─► 04, 06, 07, 08, 10, 11
+PostgreSQL ─► 09 ─► garage_clusters.csv ─► 05
 ```
+
+These three CSV files are not in the repository, because the notebooks create them.
 
 ## Data Sources
 
@@ -249,7 +227,7 @@ docker compose run --rm -T collector 01c_collect_holiday_data
 docker compose run --rm -T collector 01d_collect_event_data
 ```
 
-The executed notebooks are saved in `data_collection/runs/`. Check the log table at the end of each notebook:
+The executed notebooks are saved in `01_Data_Collection/runs/`. Check the log table at the end of each notebook:
 all six cities should be `ok` in 01a. In 01b, the line "Stations not found" should be empty.
 In 01d, sources without events or with errors must be replaced in `event_sources.csv` (see "Events" below).
 
@@ -329,27 +307,27 @@ The notebooks are read at each run, a rebuild is only needed if `server/requirem
 
 | Notebook | Content | Output |
 |---|---|---|
-| `00_check_data_collection` | Is the data collection running? Plausibility checks | – |
-| `02_data_preparation` | Audit the observation filters, calculate hourly occupancy and assign geographic garage types | `parking_data_prepared.csv` |
-| `03_data_enrichment` | Align hourly weather, derive daily rain and join holidays and large events, with a row count for each join | `parking_data_enriched.csv` |
-| `04_exploratory_data_analysis` | Descriptive statistics, daily profiles and balanced profile for the presentation | `fig4_daily_profile.png` |
-| `06_t_tests_and_anova` | H2 first check, Levene test, ANOVA (also with HC3) with radius and distance sensitivity | – |
-| `07_regression` | Correlation and VIF, H1 and H2 with calendar and event controls, clustered inference, tests on held-out days, sensitivity checks and a comparison of the factors between cities and garage types | `fig_correlation.png`, `fig_h1_delta_r2.png`, `fig_h2_rain_effects.png`, `fig_factors_by_group.png` |
-| `08_classification` | Compare full-hour classification at 95% and 90% against a historical baseline on random and on the last days | `fig_classification.png` |
-| `09_kmeans_clustering` | Cluster normalised daily profiles, map their locations and test association with geographic type | `garage_clusters.csv`, `fig_cluster_profiles.png`, `fig_clusters_map.png` |
-| `05_map_parking_garages` | City maps of occupancy and interactive occupancy/cluster layers | `fig_map_occupancy.png`, [`parking_garages_map.html`](analysis/parking_garages_map.html) |
-| [`10_sql_queries_postgres`](analysis/10_sql_queries_postgres.ipynb) | Query PostgreSQL from Python, with joins (weather, holidays, events), aggregations and a window function | SQL and result tables in the notebook |
-| [`11_forecast`](analysis/11_forecast.ipynb) | Prediction for the next week with a rolling test, nearest free garage, interactive map and 3D map | `fig_forecast_*.png`, `fig_location_zurich.png`, `parking_forecast_map.html`, `parking_forecast_3d.kmz` |
+| [`00_check_data_collection`](00_Data_Check/00_check_data_collection.ipynb) | Is the data collection running? Plausibility checks | – |
+| [`02_data_preparation`](02_Data_Preparation/02_data_preparation.ipynb) | Audit the observation filters, calculate hourly occupancy and assign geographic garage types | `parking_data_prepared.csv` |
+| [`03_data_enrichment`](03_Data_Enrichment/03_data_enrichment.ipynb) | Align hourly weather, derive daily rain and join holidays and large events, with a row count for each join | `parking_data_enriched.csv` |
+| [`04_exploratory_data_analysis`](04_Exploratory_Data_Analysis/04_exploratory_data_analysis.ipynb) | Descriptive statistics, daily profiles and balanced profile for the presentation | `fig4_daily_profile.png` |
+| [`06_t_tests_and_anova`](06_T_Tests_and_ANOVA/06_t_tests_and_anova.ipynb) | H2 first check, Levene test, ANOVA (also with HC3) with radius and distance sensitivity | – |
+| [`07_regression`](07_Regression/07_regression.ipynb) | Correlation and VIF, H1 and H2 with calendar and event controls, clustered inference, tests on held-out days, sensitivity checks and a comparison of the factors between cities and garage types | `fig_correlation.png`, `fig_h1_delta_r2.png`, `fig_h2_rain_effects.png`, `fig_factors_by_group.png` |
+| [`08_classification`](08_Classification/08_classification.ipynb) | Compare full-hour classification at 95% and 90% against a historical baseline on random and on the last days | `fig_classification.png` |
+| [`09_kmeans_clustering`](09_Clustering/09_kmeans_clustering.ipynb) | Cluster normalised daily profiles, map their locations and test association with geographic type | `garage_clusters.csv`, `fig_cluster_profiles.png`, `fig_clusters_map.png` |
+| [`05_map_parking_garages`](05_Maps/05_map_parking_garages.ipynb) | City maps of occupancy and interactive occupancy/cluster layers | `fig_map_occupancy.png`, [`parking_garages_map.html`](05_Maps/parking_garages_map.html) |
+| [`10_sql_queries_postgres`](10_SQL_Queries/10_sql_queries_postgres.ipynb) | Query PostgreSQL from Python, with joins (weather, holidays, events), aggregations and a window function | SQL and result tables in the notebook |
+| [`11_forecast`](11_Forecast/11_forecast.ipynb) | Prediction for the next week with a rolling test, nearest free garage, interactive map and 3D map | `fig_forecast_*.png`, `fig_location_zurich.png`, `parking_forecast_map.html`, `parking_forecast_3d.kmz` |
 
-**5. Analysis window.** The window is defined only in [analysis_window.json](analysis/analysis_window.json) and read by `config.py`. All dates are local (Europe/Zurich), and the end date is exclusive. The environment variable `PARKING_END_DATE` overrides the end date, for example `PARKING_END_DATE=2026-11-28` for the autumn window. Run all notebooks again after a change, in the order above. The notebooks also save their key numbers in `analysis/results_summary.json`. Git ignores this file.
+**5. Analysis window.** The window is defined only in [analysis_window.json](shared/analysis_window.json) and read by `config.py`. `config.py` is in the folder `shared`. All dates are local (Europe/Zurich), and the end date is exclusive. The environment variable `PARKING_END_DATE` overrides the end date, for example `PARKING_END_DATE=2026-11-28` for the autumn window. Run all notebooks again after a change, in the order above. The notebooks also save their key numbers in `shared/results_summary.json`. Git ignores this file.
 
 **Public holidays.** The daily profiles, the map, the ANOVA and the clusters (Notebooks 04, 05, 06 and 09) leave out public holidays and show a comparison with them. The regressions, the classification and the prediction (07, 08 and 11) keep these days and use a control variable.
 
-**6. Garage types.** Notebook 02 classifies a garage as `centre` within 1,000 m great-circle distance of the local shopping core. [shopping_centres.csv](analysis/shopping_centres.csv) records the six fixed address anchors and their sources. [garage_info.csv](analysis/garage_info.csv) records the reviewed garage coordinates, sources and types used in the clustering analysis.
+**6. Garage types.** Notebook 02 classifies a garage as `centre` within 1,000 m great-circle distance of the local shopping core. [shopping_centres.csv](02_Data_Preparation/shopping_centres.csv) records the six fixed address anchors and their sources. [garage_info.csv](02_Data_Preparation/garage_info.csv) records the reviewed garage coordinates, sources and types used in the clustering analysis.
 
-**7. GIS and presentation figures.** Install `requirements.txt`, open Jupyter in `analysis` with the read-only `PG_*` settings above, and run Notebook 09 before Notebook 05. Both use the window from `config.py`. Notebook 09 creates the cluster assignments used by Notebook 05. The figures export at 200 dpi. `contextily` fetches basemap tiles and `pyproj` transforms WGS84 coordinates to Web Mercator. Set `CARTO_API_KEY` to use [CARTO Positron](https://carto.com/basemaps/apikey) for the static maps. With no key, the static maps use the grey swisstopo National Map. Rendering either basemap requires internet access. Matplotlib uses Inter when available, with DejaVu Sans as fallback. To use an Inter font from a separate directory, set `PARKING_FONT_DIR` to the folder with its TTF file.
+**7. GIS and presentation figures.** Install `requirements.txt`, start Jupyter with the read-only `PG_*` settings above, and run Notebook 09 before Notebook 05. Both use the window from `config.py`. Notebook 09 creates the cluster assignments used by Notebook 05. The figures export at 200 dpi. `contextily` fetches basemap tiles and `pyproj` transforms WGS84 coordinates to Web Mercator. Set `CARTO_API_KEY` to use [CARTO Positron](https://carto.com/basemaps/apikey) for the static maps. With no key, the static maps use the grey swisstopo National Map. Rendering either basemap requires internet access. Matplotlib uses Inter when available, with DejaVu Sans as fallback. To use an Inter font from a separate directory, set `PARKING_FONT_DIR` to the folder with its TTF file.
 
-[parking_garages_map.html](analysis/parking_garages_map.html) shows all 97 garages with their occupancy and usage profile. GitHub only shows the source code of an HTML file, so download it and open it in a browser. It needs internet access for the map background, but no key.
+[parking_garages_map.html](05_Maps/parking_garages_map.html) shows all 97 garages with their occupancy and usage profile. GitHub only shows the source code of an HTML file, so download it and open it in a browser. It needs internet access for the map background, but no key.
 
 **Tips for working in the group**
 

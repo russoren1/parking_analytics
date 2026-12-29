@@ -7,13 +7,13 @@ server/.env
 server/backups/
 
 # Executed notebooks of the data collection on the server
-data_collection/runs/
+01_Data_Collection/runs/
 
 # Large data files and outputs created by the analysis notebooks
-analysis/parking_data_prepared.csv
-analysis/parking_data_enriched.csv
-analysis/parking_forecast_map.html
-analysis/garage_clusters.csv
+02_Data_Preparation/parking_data_prepared.csv
+03_Data_Enrichment/parking_data_enriched.csv
+09_Clustering/garage_clusters.csv
+11_Forecast/parking_forecast_map.html
 
 # macOS
 .DS_Store
@@ -24,7 +24,7 @@ input/
 submission/
 
 # Key numbers written by the notebooks
-analysis/results_summary.json
+shared/results_summary.json
 
 # Local helper files
 local_tools/

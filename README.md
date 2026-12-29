@@ -86,10 +86,10 @@ On Sunday evening we predict every garage for every hour of the next week, from 
 
 In Notebook 08 the models were not better than the baseline. Here they also know the value of last week, and every method gets its own limit for a warning. In normal weeks the prediction is a bit too low on average (1.9 pp). The rules were written down before the calculation (decisions 22 to 30 in [docs/DECISIONS.md](docs/DECISIONS.md)).
 
-The notebook also writes two maps for a normal week without holidays and events. They do not know the last week, so their mean error is about 9 pp, the same as for the usual pattern. Git ignores both files.
+The notebook also writes two maps for a normal week without holidays and events. They do not know the last week, so their mean error is about 9 pp, the same as for the usual pattern.
 
-- `parking_forecast_map.html`: open it in a browser with internet access. Move the slider and click on a garage.
-- `parking_forecast_3d.kmz`: open it in Google Earth Pro. It starts in Winterthur. The height of a column is the expected occupancy, the colour is the risk that the garage is full.
+- `parking_forecast_map.html` (created by the notebook, not in the repository): open it in a browser with internet access. Move the slider and click on a garage.
+- [`parking_forecast_3d.kmz`](analysis/parking_forecast_3d.kmz) (in the repository): open it in Google Earth Pro. It starts in Winterthur. The height of a column is the expected occupancy, the colour is the risk that the garage is full.
 
 ## Data quality and missing events
 

@@ -121,3 +121,13 @@ The rules above are unchanged. A second calculation with separate code confirmed
 - **Events (decision 24).** An announced event without a report afterwards counts as no event. Without the event feature the error is practically the same.
 - **Value of last week (decision 26).** The value 7 days before has a smaller error (8.8) than the usual pattern (9.0). It is therefore also shown on the slide with the errors, and not only in the appendix. The comparison of decision 28 stays the same.
 - **Usual pattern in the maps (decision 30).** Only the value of last week leaves out the public holidays. The feature "usual pattern" still contains them, for example Saturday 26 December.
+
+## Differences between cities and garage types (Notebook 07)
+
+**31. Addition of 29 December 2026.** The research question also asks whether the influence of the factors differs between the cities and between centre and periphery. Until now we had compared this only for rain, and only with the same centre-periphery difference in every city. This rule was written after the results of H1 and H2 were known, but before the new models were calculated. It does not change H1, H2 or their verdicts.
+
+- **Rain.** The daily model of H2 gets the term rain × city × type. A joint Wald test (clustered by city and date) shows whether the difference between centre and periphery varies between the cities. The gap of each city is shown with its 95% interval. A second version leaves out the garages with constant data. St. Gallen then has no periphery garage and drops out.
+- **Time and temperature.** The full hourly model of H1 (time and weather) gets the interactions of three factors with city and with garage type, all in one model: core hours (10:00 to 18:00), Saturday and temperature. This gives six joint Wald tests, clustered by date. The p-values are corrected with the Holm method.
+- **Sizes.** Core hours: 10:00 to 18:00 against the other hours from 07:00 to 22:00, Monday to Friday. Saturday: against the mean of Monday to Friday, 10:00 to 18:00. Temperature: 10 °C warmer. City values give both garage types the same weight, type values give all six cities the same weight, as in H2.
+- **Time against weather.** ΔR² of time and weather is calculated again for each city and for each garage type, with the rule of decision 16.
+- **Reading.** We say that an influence differs if the (corrected) p-value is below 0.05. Otherwise we say that we cannot show a difference, which does not mean that there is none. Some cities have only one to four periphery garages, so their values are uncertain.

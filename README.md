@@ -68,6 +68,19 @@ The rules behind the verdicts are in [docs/DECISIONS.md](docs/DECISIONS.md). Pub
 
 A possible explanation for the H2 result: some shopping trips to the centre are postponed or cancelled when it rains. The data contain no trip purposes, so we cannot test this.
 
+### Do the factors work the same way everywhere?
+
+The second half of the research question. We added this comparison on 29 December, after the results of H1 and H2 were known, and wrote the rule down before calculating (decision 31). H1 and H2 do not change.
+
+| Factor | Between the cities | Between centre and periphery |
+|---|---|---|
+| Core hours (10:00 to 18:00) | differs: +16.9 pp (Zurich) to +23.8 pp (St. Gallen) | differs: +23.6 pp and +14.8 pp |
+| Saturday | differs: -10.3 pp (St. Gallen) to +3.4 pp (Lucerne) | differs: +1.0 pp and -6.1 pp |
+| 10 °C warmer | no difference shown (p = 0.566) | -3.5 pp and -0.3 pp, not stable |
+| Rainy day | no difference shown (p = 0.713) | no difference shown (p = 0.192) |
+
+Time adds far more R² than weather in every city and for both garage types. For temperature, centre and periphery differ in the main model (p = 0.028), but no longer when both types get their own effect for each week or when the holidays are left out. The gap between centre and periphery on rainy days does not differ clearly between the cities either (p = 0.347). Some cities have only one to four periphery garages, so a missing difference does not prove that there is none.
+
 ## Prediction for the next week
 
 On Sunday evening we predict every garage for every hour of the next week, from 06:00 to 22:00. [Notebook 11](analysis/11_forecast.ipynb) tests this on five weeks that the models had not seen. The table shows the mean error in percentage points:
@@ -321,10 +334,10 @@ The notebooks are read at each run, a rebuild is only needed if `server/requirem
 | `03_data_enrichment` | Align hourly weather, derive daily rain and join holidays and large events, with a row count for each join | `parking_data_enriched.csv` |
 | `04_exploratory_data_analysis` | Descriptive statistics, daily profiles and balanced profile for the presentation | `fig4_daily_profile.png` |
 | `06_t_tests_and_anova` | H2 first check, Levene test, ANOVA (also with HC3) with radius and distance sensitivity | – |
-| `07_regression` | Correlation and VIF, H1 and H2 with calendar and event controls, clustered inference, tests on held-out days and sensitivity checks | `fig_correlation.png`, `fig_h1_delta_r2.png`, `fig_h2_rain_effects.png` |
+| `07_regression` | Correlation and VIF, H1 and H2 with calendar and event controls, clustered inference, tests on held-out days, sensitivity checks and a comparison of the factors between cities and garage types | `fig_correlation.png`, `fig_h1_delta_r2.png`, `fig_h2_rain_effects.png`, `fig_factors_by_group.png` |
 | `08_classification` | Compare full-hour classification at 95% and 90% against a historical baseline on random and on the last days | `fig_classification.png` |
 | `09_kmeans_clustering` | Cluster normalised daily profiles, map their locations and test association with geographic type | `garage_clusters.csv`, `fig_cluster_profiles.png`, `fig_clusters_map.png` |
-| `05_map_parking_garages` | City maps of occupancy and interactive occupancy/cluster layers | `fig_map_occupancy.png`, `parking_garages_map.html` |
+| `05_map_parking_garages` | City maps of occupancy and interactive occupancy/cluster layers | `fig_map_occupancy.png`, [`parking_garages_map.html`](analysis/parking_garages_map.html) |
 | [`10_sql_queries_postgres`](analysis/10_sql_queries_postgres.ipynb) | Query PostgreSQL from Python, with joins (weather, holidays, events), aggregations and a window function | SQL and result tables in the notebook |
 | [`11_forecast`](analysis/11_forecast.ipynb) | Prediction for the next week with a rolling test, nearest free garage, interactive map and 3D map | `fig_forecast_*.png`, `fig_location_zurich.png`, `parking_forecast_map.html`, `parking_forecast_3d.kmz` |
 
@@ -336,7 +349,7 @@ The notebooks are read at each run, a rebuild is only needed if `server/requirem
 
 **7. GIS and presentation figures.** Install `requirements.txt`, open Jupyter in `analysis` with the read-only `PG_*` settings above, and run Notebook 09 before Notebook 05. Both use the window from `config.py`. Notebook 09 creates the cluster assignments used by Notebook 05. The figures export at 200 dpi. `contextily` fetches basemap tiles and `pyproj` transforms WGS84 coordinates to Web Mercator. Set `CARTO_API_KEY` to use [CARTO Positron](https://carto.com/basemaps/apikey) for the static maps. With no key, the static maps use the grey swisstopo National Map. Rendering either basemap requires internet access. Matplotlib uses Inter when available, with DejaVu Sans as fallback. To use an Inter font from a separate directory, set `PARKING_FONT_DIR` to the folder with its TTF file.
 
-Include the generated `analysis/parking_garages_map.html` in the Moodle ZIP. Git ignores this export. Open the HTML in a browser with internet access for Leaflet and the public swisstopo basemap. This makes the Moodle export usable without sharing a basemap key.
+[parking_garages_map.html](analysis/parking_garages_map.html) shows all 97 garages with their occupancy and usage profile. GitHub only shows the source code of an HTML file, so download it and open it in a browser. It needs internet access for the map background, but no key.
 
 **Tips for working in the group**
 

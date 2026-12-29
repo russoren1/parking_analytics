@@ -12,7 +12,6 @@ data_collection/runs/
 # Large data files and outputs created by the analysis notebooks
 analysis/parking_data_prepared.csv
 analysis/parking_data_enriched.csv
-analysis/parking_garages_map.html
 analysis/parking_forecast_map.html
 analysis/garage_clusters.csv
 

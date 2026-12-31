@@ -368,7 +368,7 @@ There is no common open source for events. `01d_collect_event_data` therefore co
 1. **Web sources** in `event_sources.csv`: structured event data (schema.org JSON-LD) or calendar files (iCal). Sources that deliver nothing usable are set to `active = 0` with the reason.
 2. **Researched events** in `events_manual.csv` (local time, format `2026-11-08 16:30`). Every row has a source URL. Visitor numbers are per day. If no number is published, the field stays empty.
 
-An event counts in the analysis only if it took place (`status = held`), has a documented visitor number of at least 5,000 per day and a known start time. Future events are `planned` and do not count. The rules are in [docs/DECISIONS.md](docs/DECISIONS.md) (6 to 11).
+An event counts in the analysis only if it took place (`status = held`), has a documented visitor number of at least 5,000 per day and a known start time. Future events are `planned` and do not count. The rules are in [docs/DECISIONS.md](docs/DECISIONS.md) (6 to 11 and 21) and in Notebook 03.
 
 The notebook adds the event columns to an existing database itself (`server/sql/03_extend_events.sql`) and can run repeatedly without creating duplicates.
 
